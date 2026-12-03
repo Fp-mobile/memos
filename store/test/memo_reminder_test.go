@@ -1,0 +1,94 @@
+package test
+
+import (
+	"context"
+	"testing"
+
+	"github.com/stretchr/testify/require"
+
+	"github.com/usememos/memos/store"
+)
+
+// TestMemoReminderStore covers reminder upsert, occurrence check-off and cascade delete.
+func TestMemoReminderStore(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	ts := NewTestingStore(ctx, t)
+	t.Cleanup(func() { require.NoError(t, ts.Close()) })
+	user, err := createTestingHostUser(ctx, ts)
+	require.NoError(t, err)
+	memo, err := ts.CreateMemo(ctx, &store.Memo{UID: "reminder-memo", CreatorID: user.ID, Content: "take meds", Visibility: store.Private})
+	require.NoError(t, err)
+
+	reminder, err := ts.UpsertMemoReminder(ctx, &store.MemoReminder{
+		MemoID: memo.ID, CreatorID: user.ID, RemindTs: 1800000000, Timezone: "America/Toronto", RecurrenceFreq: "DAILY",
+	})
+	require.NoError(t, err)
+	require.NotZero(t, reminder.ID)
+
+	until := int64(1900000000)
+	updated, err := ts.UpsertMemoReminder(ctx, &store.MemoReminder{
+		MemoID: memo.ID, CreatorID: user.ID, RemindTs: 1800003600, Timezone: "America/Toronto",
+		RecurrenceFreq: "WEEKLY", RecurrenceWeekdays: "3", RecurrenceUntilTs: &until,
+	})
+	require.NoError(t, err)
+	require.Equal(t, reminder.ID, updated.ID, "upsert keeps one reminder per memo")
+
+	list, err := ts.ListMemoReminders(ctx, &store.FindMemoReminder{MemoID: &memo.ID})
+	require.NoError(t, err)
+	require.Len(t, list, 1)
+	require.Equal(t, int64(1800003600), list[0].RemindTs)
+	require.Equal(t, "WEEKLY", list[0].RecurrenceFreq)
+	require.Equal(t, "3", list[0].RecurrenceWeekdays)
+	require.NotNil(t, list[0].RecurrenceUntilTs)
+	require.Equal(t, until, *list[0].RecurrenceUntilTs)
+	require.Nil(t, list[0].DismissedTs)
+
+	_, err = ts.CreateMemoReminderOccurrence(ctx, &store.MemoReminderOccurrence{ReminderID: reminder.ID, OccurrenceDate: "2027-01-06"})
+	require.NoError(t, err)
+	_, err = ts.CreateMemoReminderOccurrence(ctx, &store.MemoReminderOccurrence{ReminderID: reminder.ID, OccurrenceDate: "2027-01-06"})
+	require.NoError(t, err, "marking an occurrence twice is not an error")
+	occurrences, err := ts.ListMemoReminderOccurrences(ctx, &store.FindMemoReminderOccurrence{ReminderID: &reminder.ID})
+	require.NoError(t, err)
+	require.Len(t, occurrences, 1)
+
+	require.NoError(t, ts.DeleteMemoReminderOccurrence(ctx, &store.DeleteMemoReminderOccurrence{ReminderID: reminder.ID, OccurrenceDate: "2027-01-06"}))
+	occurrences, err = ts.ListMemoReminderOccurrences(ctx, &store.FindMemoReminderOccurrence{ReminderID: &reminder.ID})
+	require.NoError(t, err)
+	require.Empty(t, occurrences)
+
+	_, err = ts.CreateMemoReminderOccurrence(ctx, &store.MemoReminderOccurrence{ReminderID: reminder.ID, OccurrenceDate: "2027-01-13"})
+	require.NoError(t, err)
+	require.NoError(t, ts.DeleteMemoReminder(ctx, &store.DeleteMemoReminder{MemoID: &memo.ID}))
+	occurrences, err = ts.ListMemoReminderOccurrences(ctx, &store.FindMemoReminderOccurrence{ReminderID: &reminder.ID})
+	require.NoError(t, err)
+	require.Empty(t, occurrences, "deleting a reminder cascades to its occurrences")
+}
+
+// TestMemoReminderDeletedWithMemo checks that deleting a memo removes its reminder and occurrences.
+func TestMemoReminderDeletedWithMemo(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	ts := NewTestingStore(ctx, t)
+	t.Cleanup(func() { require.NoError(t, ts.Close()) })
+	user, err := createTestingHostUser(ctx, ts)
+	require.NoError(t, err)
+	memo, err := ts.CreateMemo(ctx, &store.Memo{UID: "reminder-memo-delete", CreatorID: user.ID, Content: "water plants", Visibility: store.Private})
+	require.NoError(t, err)
+
+	reminder, err := ts.UpsertMemoReminder(ctx, &store.MemoReminder{
+		MemoID: memo.ID, CreatorID: user.ID, RemindTs: 1800000000, Timezone: "UTC", RecurrenceFreq: "DAILY",
+	})
+	require.NoError(t, err)
+	_, err = ts.CreateMemoReminderOccurrence(ctx, &store.MemoReminderOccurrence{ReminderID: reminder.ID, OccurrenceDate: "2027-01-06"})
+	require.NoError(t, err)
+
+	require.NoError(t, ts.DeleteMemo(ctx, &store.DeleteMemo{ID: memo.ID}))
+
+	reminders, err := ts.ListMemoReminders(ctx, &store.FindMemoReminder{MemoID: &memo.ID})
+	require.NoError(t, err)
+	require.Empty(t, reminders)
+	occurrences, err := ts.ListMemoReminderOccurrences(ctx, &store.FindMemoReminderOccurrence{ReminderID: &reminder.ID})
+	require.NoError(t, err)
+	require.Empty(t, occurrences)
+}
