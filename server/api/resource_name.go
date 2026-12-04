@@ -99,6 +99,40 @@ func buildMemoName(uid string) string {
 	return MemoNamePrefix + uid
 }
 
+// memoReminderSuffix ends a memo reminder resource name: memos/{memo}/reminder.
+const memoReminderSuffix = "/reminder"
+
+// MemoReminderOccurrenceNamePrefix starts the occurrence segment of a reminder
+// occurrence name: memos/{memo}/reminderOccurrences/{date}.
+const MemoReminderOccurrenceNamePrefix = "reminderOccurrences/"
+
+// ExtractMemoUIDFromReminderName returns the memo UID from a reminder name.
+func ExtractMemoUIDFromReminderName(name string) (string, error) {
+	memoName, ok := strings.CutSuffix(name, memoReminderSuffix)
+	if !ok {
+		return "", errors.Errorf("invalid reminder name %q", name)
+	}
+	return ExtractMemoUIDFromName(memoName)
+}
+
+// ExtractMemoReminderOccurrenceFromName returns the memo UID and the occurrence
+// date from a reminder occurrence name.
+func ExtractMemoReminderOccurrenceFromName(name string) (string, string, error) {
+	tokens, err := GetNameParentTokens(name, MemoNamePrefix, MemoReminderOccurrenceNamePrefix)
+	if err != nil {
+		return "", "", err
+	}
+	return tokens[0], tokens[1], nil
+}
+
+func buildMemoReminderName(memoUID string) string {
+	return buildMemoName(memoUID) + memoReminderSuffix
+}
+
+func buildMemoReminderOccurrenceName(memoUID, date string) string {
+	return buildMemoName(memoUID) + "/" + MemoReminderOccurrenceNamePrefix + date
+}
+
 // ExtractSpaceUIDFromName returns the UID from a Space resource name.
 func ExtractSpaceUIDFromName(name string) (string, error) {
 	tokens, err := GetNameParentTokens(name, SpaceNamePrefix)

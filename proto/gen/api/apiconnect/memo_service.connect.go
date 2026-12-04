@@ -74,6 +74,27 @@ const (
 	// MemoServiceDeleteMemoShareProcedure is the fully-qualified name of the MemoService's
 	// DeleteMemoShare RPC.
 	MemoServiceDeleteMemoShareProcedure = "/memos.api.MemoService/DeleteMemoShare"
+	// MemoServiceGetMemoReminderProcedure is the fully-qualified name of the MemoService's
+	// GetMemoReminder RPC.
+	MemoServiceGetMemoReminderProcedure = "/memos.api.MemoService/GetMemoReminder"
+	// MemoServiceListMemoRemindersProcedure is the fully-qualified name of the MemoService's
+	// ListMemoReminders RPC.
+	MemoServiceListMemoRemindersProcedure = "/memos.api.MemoService/ListMemoReminders"
+	// MemoServiceUpsertMemoReminderProcedure is the fully-qualified name of the MemoService's
+	// UpsertMemoReminder RPC.
+	MemoServiceUpsertMemoReminderProcedure = "/memos.api.MemoService/UpsertMemoReminder"
+	// MemoServiceDeleteMemoReminderProcedure is the fully-qualified name of the MemoService's
+	// DeleteMemoReminder RPC.
+	MemoServiceDeleteMemoReminderProcedure = "/memos.api.MemoService/DeleteMemoReminder"
+	// MemoServiceListMemoReminderOccurrencesProcedure is the fully-qualified name of the MemoService's
+	// ListMemoReminderOccurrences RPC.
+	MemoServiceListMemoReminderOccurrencesProcedure = "/memos.api.MemoService/ListMemoReminderOccurrences"
+	// MemoServiceCreateMemoReminderOccurrenceProcedure is the fully-qualified name of the MemoService's
+	// CreateMemoReminderOccurrence RPC.
+	MemoServiceCreateMemoReminderOccurrenceProcedure = "/memos.api.MemoService/CreateMemoReminderOccurrence"
+	// MemoServiceDeleteMemoReminderOccurrenceProcedure is the fully-qualified name of the MemoService's
+	// DeleteMemoReminderOccurrence RPC.
+	MemoServiceDeleteMemoReminderOccurrenceProcedure = "/memos.api.MemoService/DeleteMemoReminderOccurrence"
 	// MemoServiceGetSharedMemoProcedure is the fully-qualified name of the MemoService's GetSharedMemo
 	// RPC.
 	MemoServiceGetSharedMemoProcedure = "/memos.api.MemoService/GetSharedMemo"
@@ -139,6 +160,29 @@ type MemoServiceClient interface {
 	// DeleteMemoShare revokes a share link. Requires the memo creator or an
 	// instance administrator.
 	DeleteMemoShare(context.Context, *connect.Request[api.DeleteMemoShareRequest]) (*connect.Response[emptypb.Empty], error)
+	// GetMemoReminder returns a memo's reminder. Requires the memo creator.
+	// Returns NOT_FOUND if the memo has no reminder.
+	GetMemoReminder(context.Context, *connect.Request[api.GetMemoReminderRequest]) (*connect.Response[api.MemoReminder], error)
+	// ListMemoReminders lists the caller's reminders across all of their memos,
+	// ordered by remind_time.
+	ListMemoReminders(context.Context, *connect.Request[api.ListMemoRemindersRequest]) (*connect.Response[api.ListMemoRemindersResponse], error)
+	// UpsertMemoReminder creates the memo's reminder, or replaces it if one
+	// exists. Requires the memo creator; instance administrators may not set
+	// reminders on other users' memos.
+	UpsertMemoReminder(context.Context, *connect.Request[api.UpsertMemoReminderRequest]) (*connect.Response[api.MemoReminder], error)
+	// DeleteMemoReminder removes a memo's reminder and its completed
+	// occurrences. Requires the memo creator.
+	DeleteMemoReminder(context.Context, *connect.Request[api.DeleteMemoReminderRequest]) (*connect.Response[emptypb.Empty], error)
+	// ListMemoReminderOccurrences lists the occurrences of a reminder that were
+	// marked done. Requires the memo creator.
+	ListMemoReminderOccurrences(context.Context, *connect.Request[api.ListMemoReminderOccurrencesRequest]) (*connect.Response[api.ListMemoReminderOccurrencesResponse], error)
+	// CreateMemoReminderOccurrence marks one occurrence of a reminder done.
+	// The date must be a scheduled occurrence and not in the future. Marking an
+	// occurrence twice returns the existing record. Requires the memo creator.
+	CreateMemoReminderOccurrence(context.Context, *connect.Request[api.CreateMemoReminderOccurrenceRequest]) (*connect.Response[api.MemoReminderOccurrence], error)
+	// DeleteMemoReminderOccurrence unmarks a completed occurrence. Requires the
+	// memo creator.
+	DeleteMemoReminderOccurrence(context.Context, *connect.Request[api.DeleteMemoReminderOccurrenceRequest]) (*connect.Response[emptypb.Empty], error)
 	// GetSharedMemo resolves a share token to its memo. No authentication is
 	// required. Returns NOT_FOUND if the token is invalid or expired.
 	GetSharedMemo(context.Context, *connect.Request[api.GetSharedMemoRequest]) (*connect.Response[api.Memo], error)
@@ -249,6 +293,48 @@ func NewMemoServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(memoServiceMethods.ByName("DeleteMemoShare")),
 			connect.WithClientOptions(opts...),
 		),
+		getMemoReminder: connect.NewClient[api.GetMemoReminderRequest, api.MemoReminder](
+			httpClient,
+			baseURL+MemoServiceGetMemoReminderProcedure,
+			connect.WithSchema(memoServiceMethods.ByName("GetMemoReminder")),
+			connect.WithClientOptions(opts...),
+		),
+		listMemoReminders: connect.NewClient[api.ListMemoRemindersRequest, api.ListMemoRemindersResponse](
+			httpClient,
+			baseURL+MemoServiceListMemoRemindersProcedure,
+			connect.WithSchema(memoServiceMethods.ByName("ListMemoReminders")),
+			connect.WithClientOptions(opts...),
+		),
+		upsertMemoReminder: connect.NewClient[api.UpsertMemoReminderRequest, api.MemoReminder](
+			httpClient,
+			baseURL+MemoServiceUpsertMemoReminderProcedure,
+			connect.WithSchema(memoServiceMethods.ByName("UpsertMemoReminder")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteMemoReminder: connect.NewClient[api.DeleteMemoReminderRequest, emptypb.Empty](
+			httpClient,
+			baseURL+MemoServiceDeleteMemoReminderProcedure,
+			connect.WithSchema(memoServiceMethods.ByName("DeleteMemoReminder")),
+			connect.WithClientOptions(opts...),
+		),
+		listMemoReminderOccurrences: connect.NewClient[api.ListMemoReminderOccurrencesRequest, api.ListMemoReminderOccurrencesResponse](
+			httpClient,
+			baseURL+MemoServiceListMemoReminderOccurrencesProcedure,
+			connect.WithSchema(memoServiceMethods.ByName("ListMemoReminderOccurrences")),
+			connect.WithClientOptions(opts...),
+		),
+		createMemoReminderOccurrence: connect.NewClient[api.CreateMemoReminderOccurrenceRequest, api.MemoReminderOccurrence](
+			httpClient,
+			baseURL+MemoServiceCreateMemoReminderOccurrenceProcedure,
+			connect.WithSchema(memoServiceMethods.ByName("CreateMemoReminderOccurrence")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteMemoReminderOccurrence: connect.NewClient[api.DeleteMemoReminderOccurrenceRequest, emptypb.Empty](
+			httpClient,
+			baseURL+MemoServiceDeleteMemoReminderOccurrenceProcedure,
+			connect.WithSchema(memoServiceMethods.ByName("DeleteMemoReminderOccurrence")),
+			connect.WithClientOptions(opts...),
+		),
 		getSharedMemo: connect.NewClient[api.GetSharedMemoRequest, api.Memo](
 			httpClient,
 			baseURL+MemoServiceGetSharedMemoProcedure,
@@ -272,24 +358,31 @@ func NewMemoServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 
 // memoServiceClient implements MemoServiceClient.
 type memoServiceClient struct {
-	listMemos            *connect.Client[api.ListMemosRequest, api.ListMemosResponse]
-	getMemo              *connect.Client[api.GetMemoRequest, api.Memo]
-	createMemo           *connect.Client[api.CreateMemoRequest, api.Memo]
-	updateMemo           *connect.Client[api.UpdateMemoRequest, api.Memo]
-	deleteMemo           *connect.Client[api.DeleteMemoRequest, emptypb.Empty]
-	listMemoAttachments  *connect.Client[api.ListMemoAttachmentsRequest, api.ListMemoAttachmentsResponse]
-	setMemoAttachments   *connect.Client[api.SetMemoAttachmentsRequest, emptypb.Empty]
-	listMemoRelations    *connect.Client[api.ListMemoRelationsRequest, api.ListMemoRelationsResponse]
-	setMemoRelations     *connect.Client[api.SetMemoRelationsRequest, emptypb.Empty]
-	listMemoReactions    *connect.Client[api.ListMemoReactionsRequest, api.ListMemoReactionsResponse]
-	deleteMemoReaction   *connect.Client[api.DeleteMemoReactionRequest, emptypb.Empty]
-	upsertMemoReaction   *connect.Client[api.UpsertMemoReactionRequest, api.Reaction]
-	listMemoShares       *connect.Client[api.ListMemoSharesRequest, api.ListMemoSharesResponse]
-	createMemoShare      *connect.Client[api.CreateMemoShareRequest, api.MemoShare]
-	deleteMemoShare      *connect.Client[api.DeleteMemoShareRequest, emptypb.Empty]
-	getSharedMemo        *connect.Client[api.GetSharedMemoRequest, api.Memo]
-	getLinkMetadata      *connect.Client[api.GetLinkMetadataRequest, api.LinkMetadata]
-	batchGetLinkMetadata *connect.Client[api.BatchGetLinkMetadataRequest, api.BatchGetLinkMetadataResponse]
+	listMemos                    *connect.Client[api.ListMemosRequest, api.ListMemosResponse]
+	getMemo                      *connect.Client[api.GetMemoRequest, api.Memo]
+	createMemo                   *connect.Client[api.CreateMemoRequest, api.Memo]
+	updateMemo                   *connect.Client[api.UpdateMemoRequest, api.Memo]
+	deleteMemo                   *connect.Client[api.DeleteMemoRequest, emptypb.Empty]
+	listMemoAttachments          *connect.Client[api.ListMemoAttachmentsRequest, api.ListMemoAttachmentsResponse]
+	setMemoAttachments           *connect.Client[api.SetMemoAttachmentsRequest, emptypb.Empty]
+	listMemoRelations            *connect.Client[api.ListMemoRelationsRequest, api.ListMemoRelationsResponse]
+	setMemoRelations             *connect.Client[api.SetMemoRelationsRequest, emptypb.Empty]
+	listMemoReactions            *connect.Client[api.ListMemoReactionsRequest, api.ListMemoReactionsResponse]
+	deleteMemoReaction           *connect.Client[api.DeleteMemoReactionRequest, emptypb.Empty]
+	upsertMemoReaction           *connect.Client[api.UpsertMemoReactionRequest, api.Reaction]
+	listMemoShares               *connect.Client[api.ListMemoSharesRequest, api.ListMemoSharesResponse]
+	createMemoShare              *connect.Client[api.CreateMemoShareRequest, api.MemoShare]
+	deleteMemoShare              *connect.Client[api.DeleteMemoShareRequest, emptypb.Empty]
+	getMemoReminder              *connect.Client[api.GetMemoReminderRequest, api.MemoReminder]
+	listMemoReminders            *connect.Client[api.ListMemoRemindersRequest, api.ListMemoRemindersResponse]
+	upsertMemoReminder           *connect.Client[api.UpsertMemoReminderRequest, api.MemoReminder]
+	deleteMemoReminder           *connect.Client[api.DeleteMemoReminderRequest, emptypb.Empty]
+	listMemoReminderOccurrences  *connect.Client[api.ListMemoReminderOccurrencesRequest, api.ListMemoReminderOccurrencesResponse]
+	createMemoReminderOccurrence *connect.Client[api.CreateMemoReminderOccurrenceRequest, api.MemoReminderOccurrence]
+	deleteMemoReminderOccurrence *connect.Client[api.DeleteMemoReminderOccurrenceRequest, emptypb.Empty]
+	getSharedMemo                *connect.Client[api.GetSharedMemoRequest, api.Memo]
+	getLinkMetadata              *connect.Client[api.GetLinkMetadataRequest, api.LinkMetadata]
+	batchGetLinkMetadata         *connect.Client[api.BatchGetLinkMetadataRequest, api.BatchGetLinkMetadataResponse]
 }
 
 // ListMemos calls memos.api.MemoService.ListMemos.
@@ -367,6 +460,41 @@ func (c *memoServiceClient) DeleteMemoShare(ctx context.Context, req *connect.Re
 	return c.deleteMemoShare.CallUnary(ctx, req)
 }
 
+// GetMemoReminder calls memos.api.MemoService.GetMemoReminder.
+func (c *memoServiceClient) GetMemoReminder(ctx context.Context, req *connect.Request[api.GetMemoReminderRequest]) (*connect.Response[api.MemoReminder], error) {
+	return c.getMemoReminder.CallUnary(ctx, req)
+}
+
+// ListMemoReminders calls memos.api.MemoService.ListMemoReminders.
+func (c *memoServiceClient) ListMemoReminders(ctx context.Context, req *connect.Request[api.ListMemoRemindersRequest]) (*connect.Response[api.ListMemoRemindersResponse], error) {
+	return c.listMemoReminders.CallUnary(ctx, req)
+}
+
+// UpsertMemoReminder calls memos.api.MemoService.UpsertMemoReminder.
+func (c *memoServiceClient) UpsertMemoReminder(ctx context.Context, req *connect.Request[api.UpsertMemoReminderRequest]) (*connect.Response[api.MemoReminder], error) {
+	return c.upsertMemoReminder.CallUnary(ctx, req)
+}
+
+// DeleteMemoReminder calls memos.api.MemoService.DeleteMemoReminder.
+func (c *memoServiceClient) DeleteMemoReminder(ctx context.Context, req *connect.Request[api.DeleteMemoReminderRequest]) (*connect.Response[emptypb.Empty], error) {
+	return c.deleteMemoReminder.CallUnary(ctx, req)
+}
+
+// ListMemoReminderOccurrences calls memos.api.MemoService.ListMemoReminderOccurrences.
+func (c *memoServiceClient) ListMemoReminderOccurrences(ctx context.Context, req *connect.Request[api.ListMemoReminderOccurrencesRequest]) (*connect.Response[api.ListMemoReminderOccurrencesResponse], error) {
+	return c.listMemoReminderOccurrences.CallUnary(ctx, req)
+}
+
+// CreateMemoReminderOccurrence calls memos.api.MemoService.CreateMemoReminderOccurrence.
+func (c *memoServiceClient) CreateMemoReminderOccurrence(ctx context.Context, req *connect.Request[api.CreateMemoReminderOccurrenceRequest]) (*connect.Response[api.MemoReminderOccurrence], error) {
+	return c.createMemoReminderOccurrence.CallUnary(ctx, req)
+}
+
+// DeleteMemoReminderOccurrence calls memos.api.MemoService.DeleteMemoReminderOccurrence.
+func (c *memoServiceClient) DeleteMemoReminderOccurrence(ctx context.Context, req *connect.Request[api.DeleteMemoReminderOccurrenceRequest]) (*connect.Response[emptypb.Empty], error) {
+	return c.deleteMemoReminderOccurrence.CallUnary(ctx, req)
+}
+
 // GetSharedMemo calls memos.api.MemoService.GetSharedMemo.
 func (c *memoServiceClient) GetSharedMemo(ctx context.Context, req *connect.Request[api.GetSharedMemoRequest]) (*connect.Response[api.Memo], error) {
 	return c.getSharedMemo.CallUnary(ctx, req)
@@ -436,6 +564,29 @@ type MemoServiceHandler interface {
 	// DeleteMemoShare revokes a share link. Requires the memo creator or an
 	// instance administrator.
 	DeleteMemoShare(context.Context, *connect.Request[api.DeleteMemoShareRequest]) (*connect.Response[emptypb.Empty], error)
+	// GetMemoReminder returns a memo's reminder. Requires the memo creator.
+	// Returns NOT_FOUND if the memo has no reminder.
+	GetMemoReminder(context.Context, *connect.Request[api.GetMemoReminderRequest]) (*connect.Response[api.MemoReminder], error)
+	// ListMemoReminders lists the caller's reminders across all of their memos,
+	// ordered by remind_time.
+	ListMemoReminders(context.Context, *connect.Request[api.ListMemoRemindersRequest]) (*connect.Response[api.ListMemoRemindersResponse], error)
+	// UpsertMemoReminder creates the memo's reminder, or replaces it if one
+	// exists. Requires the memo creator; instance administrators may not set
+	// reminders on other users' memos.
+	UpsertMemoReminder(context.Context, *connect.Request[api.UpsertMemoReminderRequest]) (*connect.Response[api.MemoReminder], error)
+	// DeleteMemoReminder removes a memo's reminder and its completed
+	// occurrences. Requires the memo creator.
+	DeleteMemoReminder(context.Context, *connect.Request[api.DeleteMemoReminderRequest]) (*connect.Response[emptypb.Empty], error)
+	// ListMemoReminderOccurrences lists the occurrences of a reminder that were
+	// marked done. Requires the memo creator.
+	ListMemoReminderOccurrences(context.Context, *connect.Request[api.ListMemoReminderOccurrencesRequest]) (*connect.Response[api.ListMemoReminderOccurrencesResponse], error)
+	// CreateMemoReminderOccurrence marks one occurrence of a reminder done.
+	// The date must be a scheduled occurrence and not in the future. Marking an
+	// occurrence twice returns the existing record. Requires the memo creator.
+	CreateMemoReminderOccurrence(context.Context, *connect.Request[api.CreateMemoReminderOccurrenceRequest]) (*connect.Response[api.MemoReminderOccurrence], error)
+	// DeleteMemoReminderOccurrence unmarks a completed occurrence. Requires the
+	// memo creator.
+	DeleteMemoReminderOccurrence(context.Context, *connect.Request[api.DeleteMemoReminderOccurrenceRequest]) (*connect.Response[emptypb.Empty], error)
 	// GetSharedMemo resolves a share token to its memo. No authentication is
 	// required. Returns NOT_FOUND if the token is invalid or expired.
 	GetSharedMemo(context.Context, *connect.Request[api.GetSharedMemoRequest]) (*connect.Response[api.Memo], error)
@@ -542,6 +693,48 @@ func NewMemoServiceHandler(svc MemoServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(memoServiceMethods.ByName("DeleteMemoShare")),
 		connect.WithHandlerOptions(opts...),
 	)
+	memoServiceGetMemoReminderHandler := connect.NewUnaryHandler(
+		MemoServiceGetMemoReminderProcedure,
+		svc.GetMemoReminder,
+		connect.WithSchema(memoServiceMethods.ByName("GetMemoReminder")),
+		connect.WithHandlerOptions(opts...),
+	)
+	memoServiceListMemoRemindersHandler := connect.NewUnaryHandler(
+		MemoServiceListMemoRemindersProcedure,
+		svc.ListMemoReminders,
+		connect.WithSchema(memoServiceMethods.ByName("ListMemoReminders")),
+		connect.WithHandlerOptions(opts...),
+	)
+	memoServiceUpsertMemoReminderHandler := connect.NewUnaryHandler(
+		MemoServiceUpsertMemoReminderProcedure,
+		svc.UpsertMemoReminder,
+		connect.WithSchema(memoServiceMethods.ByName("UpsertMemoReminder")),
+		connect.WithHandlerOptions(opts...),
+	)
+	memoServiceDeleteMemoReminderHandler := connect.NewUnaryHandler(
+		MemoServiceDeleteMemoReminderProcedure,
+		svc.DeleteMemoReminder,
+		connect.WithSchema(memoServiceMethods.ByName("DeleteMemoReminder")),
+		connect.WithHandlerOptions(opts...),
+	)
+	memoServiceListMemoReminderOccurrencesHandler := connect.NewUnaryHandler(
+		MemoServiceListMemoReminderOccurrencesProcedure,
+		svc.ListMemoReminderOccurrences,
+		connect.WithSchema(memoServiceMethods.ByName("ListMemoReminderOccurrences")),
+		connect.WithHandlerOptions(opts...),
+	)
+	memoServiceCreateMemoReminderOccurrenceHandler := connect.NewUnaryHandler(
+		MemoServiceCreateMemoReminderOccurrenceProcedure,
+		svc.CreateMemoReminderOccurrence,
+		connect.WithSchema(memoServiceMethods.ByName("CreateMemoReminderOccurrence")),
+		connect.WithHandlerOptions(opts...),
+	)
+	memoServiceDeleteMemoReminderOccurrenceHandler := connect.NewUnaryHandler(
+		MemoServiceDeleteMemoReminderOccurrenceProcedure,
+		svc.DeleteMemoReminderOccurrence,
+		connect.WithSchema(memoServiceMethods.ByName("DeleteMemoReminderOccurrence")),
+		connect.WithHandlerOptions(opts...),
+	)
 	memoServiceGetSharedMemoHandler := connect.NewUnaryHandler(
 		MemoServiceGetSharedMemoProcedure,
 		svc.GetSharedMemo,
@@ -592,6 +785,20 @@ func NewMemoServiceHandler(svc MemoServiceHandler, opts ...connect.HandlerOption
 			memoServiceCreateMemoShareHandler.ServeHTTP(w, r)
 		case MemoServiceDeleteMemoShareProcedure:
 			memoServiceDeleteMemoShareHandler.ServeHTTP(w, r)
+		case MemoServiceGetMemoReminderProcedure:
+			memoServiceGetMemoReminderHandler.ServeHTTP(w, r)
+		case MemoServiceListMemoRemindersProcedure:
+			memoServiceListMemoRemindersHandler.ServeHTTP(w, r)
+		case MemoServiceUpsertMemoReminderProcedure:
+			memoServiceUpsertMemoReminderHandler.ServeHTTP(w, r)
+		case MemoServiceDeleteMemoReminderProcedure:
+			memoServiceDeleteMemoReminderHandler.ServeHTTP(w, r)
+		case MemoServiceListMemoReminderOccurrencesProcedure:
+			memoServiceListMemoReminderOccurrencesHandler.ServeHTTP(w, r)
+		case MemoServiceCreateMemoReminderOccurrenceProcedure:
+			memoServiceCreateMemoReminderOccurrenceHandler.ServeHTTP(w, r)
+		case MemoServiceDeleteMemoReminderOccurrenceProcedure:
+			memoServiceDeleteMemoReminderOccurrenceHandler.ServeHTTP(w, r)
 		case MemoServiceGetSharedMemoProcedure:
 			memoServiceGetSharedMemoHandler.ServeHTTP(w, r)
 		case MemoServiceGetLinkMetadataProcedure:
@@ -665,6 +872,34 @@ func (UnimplementedMemoServiceHandler) CreateMemoShare(context.Context, *connect
 
 func (UnimplementedMemoServiceHandler) DeleteMemoShare(context.Context, *connect.Request[api.DeleteMemoShareRequest]) (*connect.Response[emptypb.Empty], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.MemoService.DeleteMemoShare is not implemented"))
+}
+
+func (UnimplementedMemoServiceHandler) GetMemoReminder(context.Context, *connect.Request[api.GetMemoReminderRequest]) (*connect.Response[api.MemoReminder], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.MemoService.GetMemoReminder is not implemented"))
+}
+
+func (UnimplementedMemoServiceHandler) ListMemoReminders(context.Context, *connect.Request[api.ListMemoRemindersRequest]) (*connect.Response[api.ListMemoRemindersResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.MemoService.ListMemoReminders is not implemented"))
+}
+
+func (UnimplementedMemoServiceHandler) UpsertMemoReminder(context.Context, *connect.Request[api.UpsertMemoReminderRequest]) (*connect.Response[api.MemoReminder], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.MemoService.UpsertMemoReminder is not implemented"))
+}
+
+func (UnimplementedMemoServiceHandler) DeleteMemoReminder(context.Context, *connect.Request[api.DeleteMemoReminderRequest]) (*connect.Response[emptypb.Empty], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.MemoService.DeleteMemoReminder is not implemented"))
+}
+
+func (UnimplementedMemoServiceHandler) ListMemoReminderOccurrences(context.Context, *connect.Request[api.ListMemoReminderOccurrencesRequest]) (*connect.Response[api.ListMemoReminderOccurrencesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.MemoService.ListMemoReminderOccurrences is not implemented"))
+}
+
+func (UnimplementedMemoServiceHandler) CreateMemoReminderOccurrence(context.Context, *connect.Request[api.CreateMemoReminderOccurrenceRequest]) (*connect.Response[api.MemoReminderOccurrence], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.MemoService.CreateMemoReminderOccurrence is not implemented"))
+}
+
+func (UnimplementedMemoServiceHandler) DeleteMemoReminderOccurrence(context.Context, *connect.Request[api.DeleteMemoReminderOccurrenceRequest]) (*connect.Response[emptypb.Empty], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.MemoService.DeleteMemoReminderOccurrence is not implemented"))
 }
 
 func (UnimplementedMemoServiceHandler) GetSharedMemo(context.Context, *connect.Request[api.GetSharedMemoRequest]) (*connect.Response[api.Memo], error) {

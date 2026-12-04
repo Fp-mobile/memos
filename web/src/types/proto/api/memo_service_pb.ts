@@ -20,7 +20,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file api/memo_service.proto.
  */
 export const file_api_memo_service: GenFile = /*@__PURE__*/
-  fileDesc("ChZhcGkvbWVtb19zZXJ2aWNlLnByb3RvEgltZW1vcy5hcGkiowcKBE1lbW8SEQoEbmFtZRgBIAEoCUID4EEIEicKB2NyZWF0b3IYAiABKAlCFuBBA/pBEAoObWVtb3MuYXBpL1VzZXISKwoFc3BhY2UYAyABKAlCF+BBAfpBEQoPbWVtb3MuYXBpL1NwYWNlSACIAQESFAoHY29udGVudBgEIAEoCUID4EECEi8KCGxvY2F0aW9uGAUgASgLMhMubWVtb3MuYXBpLkxvY2F0aW9uQgPgQQFIAYgBARIuCgp2aXNpYmlsaXR5GAYgASgOMhUubWVtb3MuYXBpLlZpc2liaWxpdHlCA+BBAhIkCgVzdGF0ZRgHIAEoDjIQLm1lbW9zLmFwaS5TdGF0ZUID4EECEhMKBnBpbm5lZBgIIAEoCEID4EEBEi8KC2F0dGFjaG1lbnRzGAkgAygLMhUubWVtb3MuYXBpLkF0dGFjaG1lbnRCA+BBARIvCglyZWxhdGlvbnMYCiADKAsyFy5tZW1vcy5hcGkuTWVtb1JlbGF0aW9uQgPgQQESKwoJcmVhY3Rpb25zGAsgAygLMhMubWVtb3MuYXBpLlJlYWN0aW9uQgPgQQMSLgoGcGFyZW50GAwgASgJQhngQQHgQQX6QRAKDm1lbW9zLmFwaS9NZW1vSAKIAQESEQoEdGFncxgNIAMoCUID4EEDEi8KCHByb3BlcnR5GA4gASgLMhgubWVtb3MuYXBpLk1lbW8uUHJvcGVydHlCA+BBAxIUCgdzbmlwcGV0GA8gASgJQgPgQQMSNAoLY3JlYXRlX3RpbWUYECABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgPgQQESNAoLdXBkYXRlX3RpbWUYESABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgPgQQESGgoNY29tbWVudF9jb3VudBgSIAEoBUID4EEDGowBCghQcm9wZXJ0eRINCgV0aXRsZRgBIAEoCRIQCghoYXNfbGluaxgCIAEoCBIQCghoYXNfY29kZRgDIAEoCBIVCg1oYXNfdGFza19saXN0GAQgASgIEhwKFGhhc19pbmNvbXBsZXRlX3Rhc2tzGAUgASgIEhgKEGhhc19pbmxpbmVfaW1hZ2UYBiABKAg6LupBKwoObWVtb3MuYXBpL01lbW8SDG1lbW9zL3ttZW1vfSoFbWVtb3MyBG1lbW9CCAoGX3NwYWNlQgsKCV9sb2NhdGlvbkIJCgdfcGFyZW50IrABChBMaXN0TWVtb3NSZXF1ZXN0EhYKCXBhZ2Vfc2l6ZRgBIAEoBUID4EEBEhcKCnBhZ2VfdG9rZW4YAiABKAlCA+BBARITCgZmaWx0ZXIYAyABKAlCA+BBARIVCghvcmRlcl9ieRgEIAEoCUID4EEBEhkKDHNob3dfZGVsZXRlZBgFIAEoCEID4EEBEiQKBXN0YXRlGAYgASgOMhAubWVtb3MuYXBpLlN0YXRlQgPgQQEiTAoRTGlzdE1lbW9zUmVzcG9uc2USHgoFbWVtb3MYASADKAsyDy5tZW1vcy5hcGkuTWVtbxIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkiNgoOR2V0TWVtb1JlcXVlc3QSJAoEbmFtZRgBIAEoCUIW4EEC+kEQCg5tZW1vcy5hcGkvTWVtbyJNChFDcmVhdGVNZW1vUmVxdWVzdBIiCgRtZW1vGAEgASgLMg8ubWVtb3MuYXBpLk1lbW9CA+BBAhIUCgdtZW1vX2lkGAIgASgJQgPgQQEibQoRVXBkYXRlTWVtb1JlcXVlc3QSIgoEbWVtbxgBIAEoCzIPLm1lbW9zLmFwaS5NZW1vQgPgQQISNAoLdXBkYXRlX21hc2sYAiABKAsyGi5nb29nbGUucHJvdG9idWYuRmllbGRNYXNrQgPgQQIiTQoRRGVsZXRlTWVtb1JlcXVlc3QSJAoEbmFtZRgBIAEoCUIW4EEC+kEQCg5tZW1vcy5hcGkvTWVtbxISCgVmb3JjZRgCIAEoCEID4EEBIlMKCExvY2F0aW9uEhgKC3BsYWNlaG9sZGVyGAEgASgJQgPgQQESFQoIbGF0aXR1ZGUYAiABKAFCA+BBARIWCglsb25naXR1ZGUYAyABKAFCA+BBASJ1ChpMaXN0TWVtb0F0dGFjaG1lbnRzUmVxdWVzdBImCgZwYXJlbnQYASABKAlCFuBBAvpBEAoObWVtb3MuYXBpL01lbW8SFgoJcGFnZV9zaXplGAIgASgFQgPgQQESFwoKcGFnZV90b2tlbhgDIAEoCUID4EEBImIKG0xpc3RNZW1vQXR0YWNobWVudHNSZXNwb25zZRIqCgthdHRhY2htZW50cxgBIAMoCzIVLm1lbW9zLmFwaS5BdHRhY2htZW50EhcKD25leHRfcGFnZV90b2tlbhgCIAEoCSJyChlTZXRNZW1vQXR0YWNobWVudHNSZXF1ZXN0EiQKBG5hbWUYASABKAlCFuBBAvpBEAoObWVtb3MuYXBpL01lbW8SLwoLYXR0YWNobWVudHMYAiADKAsyFS5tZW1vcy5hcGkuQXR0YWNobWVudEID4EECIrICCgxNZW1vUmVsYXRpb24SMgoEbWVtbxgBIAEoCzIfLm1lbW9zLmFwaS5NZW1vUmVsYXRpb24uTWVtb1JlZkID4EECEjoKDHJlbGF0ZWRfbWVtbxgCIAEoCzIfLm1lbW9zLmFwaS5NZW1vUmVsYXRpb24uTWVtb1JlZkID4EECEi8KBHR5cGUYAyABKA4yHC5tZW1vcy5hcGkuTWVtb1JlbGF0aW9uLlR5cGVCA+BBAhpFCgdNZW1vUmVmEiQKBG5hbWUYASABKAlCFuBBAvpBEAoObWVtb3MuYXBpL01lbW8SFAoHc25pcHBldBgCIAEoCUID4EEDIjoKBFR5cGUSFAoQVFlQRV9VTlNQRUNJRklFRBAAEg0KCVJFRkVSRU5DRRABIgQIAhACKgdDT01NRU5UInMKGExpc3RNZW1vUmVsYXRpb25zUmVxdWVzdBImCgZwYXJlbnQYASABKAlCFuBBAvpBEAoObWVtb3MuYXBpL01lbW8SFgoJcGFnZV9zaXplGAIgASgFQgPgQQESFwoKcGFnZV90b2tlbhgDIAEoCUID4EEBImAKGUxpc3RNZW1vUmVsYXRpb25zUmVzcG9uc2USKgoJcmVsYXRpb25zGAEgAygLMhcubWVtb3MuYXBpLk1lbW9SZWxhdGlvbhIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkicAoXU2V0TWVtb1JlbGF0aW9uc1JlcXVlc3QSJAoEbmFtZRgBIAEoCUIW4EEC+kEQCg5tZW1vcy5hcGkvTWVtbxIvCglyZWxhdGlvbnMYAiADKAsyFy5tZW1vcy5hcGkuTWVtb1JlbGF0aW9uQgPgQQIi7AEKCFJlYWN0aW9uEhQKBG5hbWUYASABKAlCBuBBA+BBCBInCgdjcmVhdG9yGAIgASgJQhbgQQP6QRAKDm1lbW9zLmFwaS9Vc2VyEhoKDXJlYWN0aW9uX3R5cGUYAyABKAlCA+BBAhI0CgtjcmVhdGVfdGltZRgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCA+BBAzpP6kFMChJtZW1vcy5hcGkvUmVhY3Rpb24SIW1lbW9zL3ttZW1vfS9yZWFjdGlvbnMve3JlYWN0aW9ufSoJcmVhY3Rpb25zMghyZWFjdGlvbiJzChhMaXN0TWVtb1JlYWN0aW9uc1JlcXVlc3QSJgoGcGFyZW50GAEgASgJQhbgQQL6QRAKDm1lbW9zLmFwaS9NZW1vEhYKCXBhZ2Vfc2l6ZRgCIAEoBUID4EEBEhcKCnBhZ2VfdG9rZW4YAyABKAlCA+BBASJcChlMaXN0TWVtb1JlYWN0aW9uc1Jlc3BvbnNlEiYKCXJlYWN0aW9ucxgBIAMoCzITLm1lbW9zLmFwaS5SZWFjdGlvbhIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkiRQoZRGVsZXRlTWVtb1JlYWN0aW9uUmVxdWVzdBIoCgRuYW1lGAEgASgJQhrgQQL6QRQKEm1lbW9zLmFwaS9SZWFjdGlvbiJvChlVcHNlcnRNZW1vUmVhY3Rpb25SZXF1ZXN0EiYKBnBhcmVudBgBIAEoCUIW4EEC+kEQCg5tZW1vcy5hcGkvTWVtbxIqCghyZWFjdGlvbhgCIAEoCzITLm1lbW9zLmFwaS5SZWFjdGlvbkID4EECIu0BCglNZW1vU2hhcmUSEQoEbmFtZRgBIAEoCUID4EEIEjQKC2NyZWF0ZV90aW1lGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEID4EEDEjkKC2V4cGlyZV90aW1lGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEID4EEBSACIAQE6TOpBSQoTbWVtb3MuYXBpL01lbW9TaGFyZRIbbWVtb3Mve21lbW99L3NoYXJlcy97c2hhcmV9KgptZW1vU2hhcmVzMgltZW1vU2hhcmVCDgoMX2V4cGlyZV90aW1lIj8KFUxpc3RNZW1vU2hhcmVzUmVxdWVzdBImCgZwYXJlbnQYASABKAlCFuBBAvpBEAoObWVtb3MuYXBpL01lbW8iQwoWTGlzdE1lbW9TaGFyZXNSZXNwb25zZRIpCgttZW1vX3NoYXJlcxgBIAMoCzIULm1lbW9zLmFwaS5NZW1vU2hhcmUibwoWQ3JlYXRlTWVtb1NoYXJlUmVxdWVzdBImCgZwYXJlbnQYASABKAlCFuBBAvpBEAoObWVtb3MuYXBpL01lbW8SLQoKbWVtb19zaGFyZRgCIAEoCzIULm1lbW9zLmFwaS5NZW1vU2hhcmVCA+BBAiJDChZEZWxldGVNZW1vU2hhcmVSZXF1ZXN0EikKBG5hbWUYASABKAlCG+BBAvpBFQoTbWVtb3MuYXBpL01lbW9TaGFyZSIwChRHZXRTaGFyZWRNZW1vUmVxdWVzdBIYCgtzaGFyZV90b2tlbhgBIAEoCUID4EECIk4KDExpbmtNZXRhZGF0YRILCgN1cmwYASABKAkSDQoFdGl0bGUYAiABKAkSEwoLZGVzY3JpcHRpb24YAyABKAkSDQoFaW1hZ2UYBCABKAkiKgoWR2V0TGlua01ldGFkYXRhUmVxdWVzdBIQCgN1cmwYASABKAlCA+BBAiIwChtCYXRjaEdldExpbmtNZXRhZGF0YVJlcXVlc3QSEQoEdXJscxgBIAMoCUID4EECIk4KHEJhdGNoR2V0TGlua01ldGFkYXRhUmVzcG9uc2USLgoNbGlua19tZXRhZGF0YRgBIAMoCzIXLm1lbW9zLmFwaS5MaW5rTWV0YWRhdGEqWwoKVmlzaWJpbGl0eRIaChZWSVNJQklMSVRZX1VOU1BFQ0lGSUVEEAASCwoHUFJJVkFURRABEg0KCVBST1RFQ1RFRBACEgoKBlBVQkxJQxADEgkKBVNQQUNFEAQy5hEKC01lbW9TZXJ2aWNlEl0KCUxpc3RNZW1vcxIbLm1lbW9zLmFwaS5MaXN0TWVtb3NSZXF1ZXN0GhwubWVtb3MuYXBpLkxpc3RNZW1vc1Jlc3BvbnNlIhXaQQCC0+STAgwSCi9hcGkvbWVtb3MSWQoHR2V0TWVtbxIZLm1lbW9zLmFwaS5HZXRNZW1vUmVxdWVzdBoPLm1lbW9zLmFwaS5NZW1vIiLaQQRuYW1lgtPkkwIVEhMvYXBpL3tuYW1lPW1lbW9zLyp9ElwKCkNyZWF0ZU1lbW8SHC5tZW1vcy5hcGkuQ3JlYXRlTWVtb1JlcXVlc3QaDy5tZW1vcy5hcGkuTWVtbyIf2kEEbWVtb4LT5JMCEjoEbWVtbyIKL2FwaS9tZW1vcxJ2CgpVcGRhdGVNZW1vEhwubWVtb3MuYXBpLlVwZGF0ZU1lbW9SZXF1ZXN0Gg8ubWVtb3MuYXBpLk1lbW8iOdpBEG1lbW8sdXBkYXRlX21hc2uC0+STAiA6BG1lbW8yGC9hcGkve21lbW8ubmFtZT1tZW1vcy8qfRJmCgpEZWxldGVNZW1vEhwubWVtb3MuYXBpLkRlbGV0ZU1lbW9SZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IiLaQQRuYW1lgtPkkwIVKhMvYXBpL3tuYW1lPW1lbW9zLyp9EpgBChNMaXN0TWVtb0F0dGFjaG1lbnRzEiUubWVtb3MuYXBpLkxpc3RNZW1vQXR0YWNobWVudHNSZXF1ZXN0GiYubWVtb3MuYXBpLkxpc3RNZW1vQXR0YWNobWVudHNSZXNwb25zZSIy2kEGcGFyZW50gtPkkwIjEiEvYXBpL3twYXJlbnQ9bWVtb3MvKn0vYXR0YWNobWVudHMShQEKElNldE1lbW9BdHRhY2htZW50cxIkLm1lbW9zLmFwaS5TZXRNZW1vQXR0YWNobWVudHNSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IjHaQQRuYW1lgtPkkwIkOgEqMh8vYXBpL3tuYW1lPW1lbW9zLyp9L2F0dGFjaG1lbnRzEpABChFMaXN0TWVtb1JlbGF0aW9ucxIjLm1lbW9zLmFwaS5MaXN0TWVtb1JlbGF0aW9uc1JlcXVlc3QaJC5tZW1vcy5hcGkuTGlzdE1lbW9SZWxhdGlvbnNSZXNwb25zZSIw2kEGcGFyZW50gtPkkwIhEh8vYXBpL3twYXJlbnQ9bWVtb3MvKn0vcmVsYXRpb25zEn8KEFNldE1lbW9SZWxhdGlvbnMSIi5tZW1vcy5hcGkuU2V0TWVtb1JlbGF0aW9uc1JlcXVlc3QaFi5nb29nbGUucHJvdG9idWYuRW1wdHkiL9pBBG5hbWWC0+STAiI6ASoyHS9hcGkve25hbWU9bWVtb3MvKn0vcmVsYXRpb25zEpABChFMaXN0TWVtb1JlYWN0aW9ucxIjLm1lbW9zLmFwaS5MaXN0TWVtb1JlYWN0aW9uc1JlcXVlc3QaJC5tZW1vcy5hcGkuTGlzdE1lbW9SZWFjdGlvbnNSZXNwb25zZSIw2kEGcGFyZW50gtPkkwIhEh8vYXBpL3twYXJlbnQ9bWVtb3MvKn0vcmVhY3Rpb25zEoIBChJEZWxldGVNZW1vUmVhY3Rpb24SJC5tZW1vcy5hcGkuRGVsZXRlTWVtb1JlYWN0aW9uUmVxdWVzdBoWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eSIu2kEEbmFtZYLT5JMCISofL2FwaS97bmFtZT1tZW1vcy8qL3JlYWN0aW9ucy8qfRKEAQoSVXBzZXJ0TWVtb1JlYWN0aW9uEiQubWVtb3MuYXBpLlVwc2VydE1lbW9SZWFjdGlvblJlcXVlc3QaEy5tZW1vcy5hcGkuUmVhY3Rpb24iM9pBBnBhcmVudILT5JMCJDoBKiIfL2FwaS97cGFyZW50PW1lbW9zLyp9L3JlYWN0aW9ucxKEAQoOTGlzdE1lbW9TaGFyZXMSIC5tZW1vcy5hcGkuTGlzdE1lbW9TaGFyZXNSZXF1ZXN0GiEubWVtb3MuYXBpLkxpc3RNZW1vU2hhcmVzUmVzcG9uc2UiLdpBBnBhcmVudILT5JMCHhIcL2FwaS97cGFyZW50PW1lbW9zLyp9L3NoYXJlcxKQAQoPQ3JlYXRlTWVtb1NoYXJlEiEubWVtb3MuYXBpLkNyZWF0ZU1lbW9TaGFyZVJlcXVlc3QaFC5tZW1vcy5hcGkuTWVtb1NoYXJlIkTaQRFwYXJlbnQsbWVtb19zaGFyZYLT5JMCKjoKbWVtb19zaGFyZSIcL2FwaS97cGFyZW50PW1lbW9zLyp9L3NoYXJlcxJ5Cg9EZWxldGVNZW1vU2hhcmUSIS5tZW1vcy5hcGkuRGVsZXRlTWVtb1NoYXJlUmVxdWVzdBoWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eSIr2kEEbmFtZYLT5JMCHiocL2FwaS97bmFtZT1tZW1vcy8qL3NoYXJlcy8qfRJpCg1HZXRTaGFyZWRNZW1vEh8ubWVtb3MuYXBpLkdldFNoYXJlZE1lbW9SZXF1ZXN0Gg8ubWVtb3MuYXBpLk1lbW8iJoLT5JMCIBIeL2FwaS9zaGFyZXMve3NoYXJlX3Rva2VufS9tZW1vEnAKD0dldExpbmtNZXRhZGF0YRIhLm1lbW9zLmFwaS5HZXRMaW5rTWV0YWRhdGFSZXF1ZXN0GhcubWVtb3MuYXBpLkxpbmtNZXRhZGF0YSIhgtPkkwIbEhkvYXBpL21lbW9zLy0vbGlua01ldGFkYXRhEpYBChRCYXRjaEdldExpbmtNZXRhZGF0YRImLm1lbW9zLmFwaS5CYXRjaEdldExpbmtNZXRhZGF0YVJlcXVlc3QaJy5tZW1vcy5hcGkuQmF0Y2hHZXRMaW5rTWV0YWRhdGFSZXNwb25zZSItgtPkkwInOgEqIiIvYXBpL21lbW9zLy0vbGlua01ldGFkYXRhOmJhdGNoR2V0Qo8BCg1jb20ubWVtb3MuYXBpQhBNZW1vU2VydmljZVByb3RvUAFaJ2dpdGh1Yi5jb20vdXNlbWVtb3MvbWVtb3MvcHJvdG8vZ2VuL2FwaaICA01BWKoCCU1lbW9zLkFwacoCCU1lbW9zXEFwaeICFU1lbW9zXEFwaVxHUEJNZXRhZGF0YeoCCk1lbW9zOjpBcGliBnByb3RvMw", [file_api_attachment_service, file_api_common, file_google_api_annotations, file_google_api_client, file_google_api_field_behavior, file_google_api_resource, file_google_protobuf_empty, file_google_protobuf_field_mask, file_google_protobuf_timestamp]);
+  fileDesc("ChZhcGkvbWVtb19zZXJ2aWNlLnByb3RvEgltZW1vcy5hcGkiowcKBE1lbW8SEQoEbmFtZRgBIAEoCUID4EEIEicKB2NyZWF0b3IYAiABKAlCFuBBA/pBEAoObWVtb3MuYXBpL1VzZXISKwoFc3BhY2UYAyABKAlCF+BBAfpBEQoPbWVtb3MuYXBpL1NwYWNlSACIAQESFAoHY29udGVudBgEIAEoCUID4EECEi8KCGxvY2F0aW9uGAUgASgLMhMubWVtb3MuYXBpLkxvY2F0aW9uQgPgQQFIAYgBARIuCgp2aXNpYmlsaXR5GAYgASgOMhUubWVtb3MuYXBpLlZpc2liaWxpdHlCA+BBAhIkCgVzdGF0ZRgHIAEoDjIQLm1lbW9zLmFwaS5TdGF0ZUID4EECEhMKBnBpbm5lZBgIIAEoCEID4EEBEi8KC2F0dGFjaG1lbnRzGAkgAygLMhUubWVtb3MuYXBpLkF0dGFjaG1lbnRCA+BBARIvCglyZWxhdGlvbnMYCiADKAsyFy5tZW1vcy5hcGkuTWVtb1JlbGF0aW9uQgPgQQESKwoJcmVhY3Rpb25zGAsgAygLMhMubWVtb3MuYXBpLlJlYWN0aW9uQgPgQQMSLgoGcGFyZW50GAwgASgJQhngQQHgQQX6QRAKDm1lbW9zLmFwaS9NZW1vSAKIAQESEQoEdGFncxgNIAMoCUID4EEDEi8KCHByb3BlcnR5GA4gASgLMhgubWVtb3MuYXBpLk1lbW8uUHJvcGVydHlCA+BBAxIUCgdzbmlwcGV0GA8gASgJQgPgQQMSNAoLY3JlYXRlX3RpbWUYECABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgPgQQESNAoLdXBkYXRlX3RpbWUYESABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgPgQQESGgoNY29tbWVudF9jb3VudBgSIAEoBUID4EEDGowBCghQcm9wZXJ0eRINCgV0aXRsZRgBIAEoCRIQCghoYXNfbGluaxgCIAEoCBIQCghoYXNfY29kZRgDIAEoCBIVCg1oYXNfdGFza19saXN0GAQgASgIEhwKFGhhc19pbmNvbXBsZXRlX3Rhc2tzGAUgASgIEhgKEGhhc19pbmxpbmVfaW1hZ2UYBiABKAg6LupBKwoObWVtb3MuYXBpL01lbW8SDG1lbW9zL3ttZW1vfSoFbWVtb3MyBG1lbW9CCAoGX3NwYWNlQgsKCV9sb2NhdGlvbkIJCgdfcGFyZW50IrABChBMaXN0TWVtb3NSZXF1ZXN0EhYKCXBhZ2Vfc2l6ZRgBIAEoBUID4EEBEhcKCnBhZ2VfdG9rZW4YAiABKAlCA+BBARITCgZmaWx0ZXIYAyABKAlCA+BBARIVCghvcmRlcl9ieRgEIAEoCUID4EEBEhkKDHNob3dfZGVsZXRlZBgFIAEoCEID4EEBEiQKBXN0YXRlGAYgASgOMhAubWVtb3MuYXBpLlN0YXRlQgPgQQEiTAoRTGlzdE1lbW9zUmVzcG9uc2USHgoFbWVtb3MYASADKAsyDy5tZW1vcy5hcGkuTWVtbxIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkiNgoOR2V0TWVtb1JlcXVlc3QSJAoEbmFtZRgBIAEoCUIW4EEC+kEQCg5tZW1vcy5hcGkvTWVtbyJNChFDcmVhdGVNZW1vUmVxdWVzdBIiCgRtZW1vGAEgASgLMg8ubWVtb3MuYXBpLk1lbW9CA+BBAhIUCgdtZW1vX2lkGAIgASgJQgPgQQEibQoRVXBkYXRlTWVtb1JlcXVlc3QSIgoEbWVtbxgBIAEoCzIPLm1lbW9zLmFwaS5NZW1vQgPgQQISNAoLdXBkYXRlX21hc2sYAiABKAsyGi5nb29nbGUucHJvdG9idWYuRmllbGRNYXNrQgPgQQIiTQoRRGVsZXRlTWVtb1JlcXVlc3QSJAoEbmFtZRgBIAEoCUIW4EEC+kEQCg5tZW1vcy5hcGkvTWVtbxISCgVmb3JjZRgCIAEoCEID4EEBIlMKCExvY2F0aW9uEhgKC3BsYWNlaG9sZGVyGAEgASgJQgPgQQESFQoIbGF0aXR1ZGUYAiABKAFCA+BBARIWCglsb25naXR1ZGUYAyABKAFCA+BBASJ1ChpMaXN0TWVtb0F0dGFjaG1lbnRzUmVxdWVzdBImCgZwYXJlbnQYASABKAlCFuBBAvpBEAoObWVtb3MuYXBpL01lbW8SFgoJcGFnZV9zaXplGAIgASgFQgPgQQESFwoKcGFnZV90b2tlbhgDIAEoCUID4EEBImIKG0xpc3RNZW1vQXR0YWNobWVudHNSZXNwb25zZRIqCgthdHRhY2htZW50cxgBIAMoCzIVLm1lbW9zLmFwaS5BdHRhY2htZW50EhcKD25leHRfcGFnZV90b2tlbhgCIAEoCSJyChlTZXRNZW1vQXR0YWNobWVudHNSZXF1ZXN0EiQKBG5hbWUYASABKAlCFuBBAvpBEAoObWVtb3MuYXBpL01lbW8SLwoLYXR0YWNobWVudHMYAiADKAsyFS5tZW1vcy5hcGkuQXR0YWNobWVudEID4EECIrICCgxNZW1vUmVsYXRpb24SMgoEbWVtbxgBIAEoCzIfLm1lbW9zLmFwaS5NZW1vUmVsYXRpb24uTWVtb1JlZkID4EECEjoKDHJlbGF0ZWRfbWVtbxgCIAEoCzIfLm1lbW9zLmFwaS5NZW1vUmVsYXRpb24uTWVtb1JlZkID4EECEi8KBHR5cGUYAyABKA4yHC5tZW1vcy5hcGkuTWVtb1JlbGF0aW9uLlR5cGVCA+BBAhpFCgdNZW1vUmVmEiQKBG5hbWUYASABKAlCFuBBAvpBEAoObWVtb3MuYXBpL01lbW8SFAoHc25pcHBldBgCIAEoCUID4EEDIjoKBFR5cGUSFAoQVFlQRV9VTlNQRUNJRklFRBAAEg0KCVJFRkVSRU5DRRABIgQIAhACKgdDT01NRU5UInMKGExpc3RNZW1vUmVsYXRpb25zUmVxdWVzdBImCgZwYXJlbnQYASABKAlCFuBBAvpBEAoObWVtb3MuYXBpL01lbW8SFgoJcGFnZV9zaXplGAIgASgFQgPgQQESFwoKcGFnZV90b2tlbhgDIAEoCUID4EEBImAKGUxpc3RNZW1vUmVsYXRpb25zUmVzcG9uc2USKgoJcmVsYXRpb25zGAEgAygLMhcubWVtb3MuYXBpLk1lbW9SZWxhdGlvbhIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkicAoXU2V0TWVtb1JlbGF0aW9uc1JlcXVlc3QSJAoEbmFtZRgBIAEoCUIW4EEC+kEQCg5tZW1vcy5hcGkvTWVtbxIvCglyZWxhdGlvbnMYAiADKAsyFy5tZW1vcy5hcGkuTWVtb1JlbGF0aW9uQgPgQQIi7AEKCFJlYWN0aW9uEhQKBG5hbWUYASABKAlCBuBBA+BBCBInCgdjcmVhdG9yGAIgASgJQhbgQQP6QRAKDm1lbW9zLmFwaS9Vc2VyEhoKDXJlYWN0aW9uX3R5cGUYAyABKAlCA+BBAhI0CgtjcmVhdGVfdGltZRgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCA+BBAzpP6kFMChJtZW1vcy5hcGkvUmVhY3Rpb24SIW1lbW9zL3ttZW1vfS9yZWFjdGlvbnMve3JlYWN0aW9ufSoJcmVhY3Rpb25zMghyZWFjdGlvbiJzChhMaXN0TWVtb1JlYWN0aW9uc1JlcXVlc3QSJgoGcGFyZW50GAEgASgJQhbgQQL6QRAKDm1lbW9zLmFwaS9NZW1vEhYKCXBhZ2Vfc2l6ZRgCIAEoBUID4EEBEhcKCnBhZ2VfdG9rZW4YAyABKAlCA+BBASJcChlMaXN0TWVtb1JlYWN0aW9uc1Jlc3BvbnNlEiYKCXJlYWN0aW9ucxgBIAMoCzITLm1lbW9zLmFwaS5SZWFjdGlvbhIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkiRQoZRGVsZXRlTWVtb1JlYWN0aW9uUmVxdWVzdBIoCgRuYW1lGAEgASgJQhrgQQL6QRQKEm1lbW9zLmFwaS9SZWFjdGlvbiJvChlVcHNlcnRNZW1vUmVhY3Rpb25SZXF1ZXN0EiYKBnBhcmVudBgBIAEoCUIW4EEC+kEQCg5tZW1vcy5hcGkvTWVtbxIqCghyZWFjdGlvbhgCIAEoCzITLm1lbW9zLmFwaS5SZWFjdGlvbkID4EECIu0BCglNZW1vU2hhcmUSEQoEbmFtZRgBIAEoCUID4EEIEjQKC2NyZWF0ZV90aW1lGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEID4EEDEjkKC2V4cGlyZV90aW1lGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEID4EEBSACIAQE6TOpBSQoTbWVtb3MuYXBpL01lbW9TaGFyZRIbbWVtb3Mve21lbW99L3NoYXJlcy97c2hhcmV9KgptZW1vU2hhcmVzMgltZW1vU2hhcmVCDgoMX2V4cGlyZV90aW1lIj8KFUxpc3RNZW1vU2hhcmVzUmVxdWVzdBImCgZwYXJlbnQYASABKAlCFuBBAvpBEAoObWVtb3MuYXBpL01lbW8iQwoWTGlzdE1lbW9TaGFyZXNSZXNwb25zZRIpCgttZW1vX3NoYXJlcxgBIAMoCzIULm1lbW9zLmFwaS5NZW1vU2hhcmUibwoWQ3JlYXRlTWVtb1NoYXJlUmVxdWVzdBImCgZwYXJlbnQYASABKAlCFuBBAvpBEAoObWVtb3MuYXBpL01lbW8SLQoKbWVtb19zaGFyZRgCIAEoCzIULm1lbW9zLmFwaS5NZW1vU2hhcmVCA+BBAiJDChZEZWxldGVNZW1vU2hhcmVSZXF1ZXN0EikKBG5hbWUYASABKAlCG+BBAvpBFQoTbWVtb3MuYXBpL01lbW9TaGFyZSKVBgoMTWVtb1JlbWluZGVyEhEKBG5hbWUYASABKAlCA+BBCBI0CgtyZW1pbmRfdGltZRgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCA+BBAhIWCgl0aW1lX3pvbmUYAyABKAlCA+BBARI6CgxkaXNtaXNzX3RpbWUYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgPgQQFIAIgBARJACgpyZWN1cnJlbmNlGAUgASgLMiIubWVtb3MuYXBpLk1lbW9SZW1pbmRlci5SZWN1cnJlbmNlQgPgQQFIAYgBARI+ChBuZXh0X3JlbWluZF90aW1lGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEID4EEDSAKIAQESNAoLY3JlYXRlX3RpbWUYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgPgQQMSNAoLdXBkYXRlX3RpbWUYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgPgQQMapwEKClJlY3VycmVuY2USOQoJZnJlcXVlbmN5GAEgASgOMiEubWVtb3MuYXBpLk1lbW9SZW1pbmRlci5GcmVxdWVuY3lCA+BBAhIVCgh3ZWVrZGF5cxgCIAMoBUID4EEBEjgKCnVudGlsX3RpbWUYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgPgQQFIAIgBAUINCgtfdW50aWxfdGltZSJKCglGcmVxdWVuY3kSGQoVRlJFUVVFTkNZX1VOU1BFQ0lGSUVEEAASCQoFREFJTFkQARIKCgZXRUVLTFkQAhILCgdNT05USExZEAM6T+pBTAoWbWVtb3MuYXBpL01lbW9SZW1pbmRlchIVbWVtb3Mve21lbW99L3JlbWluZGVyKg1tZW1vUmVtaW5kZXJzMgxtZW1vUmVtaW5kZXJCDwoNX2Rpc21pc3NfdGltZUINCgtfcmVjdXJyZW5jZUITChFfbmV4dF9yZW1pbmRfdGltZSKPAgoWTWVtb1JlbWluZGVyT2NjdXJyZW5jZRIRCgRuYW1lGAEgASgJQgPgQQgSHAoPb2NjdXJyZW5jZV9kYXRlGAIgASgJQgPgQQISMgoJZG9uZV90aW1lGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEID4EEDOo8B6kGLAQogbWVtb3MuYXBpL01lbW9SZW1pbmRlck9jY3VycmVuY2USNm1lbW9zL3ttZW1vfS9yZW1pbmRlck9jY3VycmVuY2VzL3tyZW1pbmRlcl9vY2N1cnJlbmNlfSoXbWVtb1JlbWluZGVyT2NjdXJyZW5jZXMyFm1lbW9SZW1pbmRlck9jY3VycmVuY2UiRgoWR2V0TWVtb1JlbWluZGVyUmVxdWVzdBIsCgRuYW1lGAEgASgJQh7gQQL6QRgKFm1lbW9zLmFwaS9NZW1vUmVtaW5kZXIiGgoYTGlzdE1lbW9SZW1pbmRlcnNSZXF1ZXN0IkcKGUxpc3RNZW1vUmVtaW5kZXJzUmVzcG9uc2USKgoJcmVtaW5kZXJzGAEgAygLMhcubWVtb3MuYXBpLk1lbW9SZW1pbmRlciJLChlVcHNlcnRNZW1vUmVtaW5kZXJSZXF1ZXN0Ei4KCHJlbWluZGVyGAEgASgLMhcubWVtb3MuYXBpLk1lbW9SZW1pbmRlckID4EECIkkKGURlbGV0ZU1lbW9SZW1pbmRlclJlcXVlc3QSLAoEbmFtZRgBIAEoCUIe4EEC+kEYChZtZW1vcy5hcGkvTWVtb1JlbWluZGVyInwKIkxpc3RNZW1vUmVtaW5kZXJPY2N1cnJlbmNlc1JlcXVlc3QSJgoGcGFyZW50GAEgASgJQhbgQQL6QRAKDm1lbW9zLmFwaS9NZW1vEhcKCnN0YXJ0X2RhdGUYAiABKAlCA+BBARIVCghlbmRfZGF0ZRgDIAEoCUID4EEBIl0KI0xpc3RNZW1vUmVtaW5kZXJPY2N1cnJlbmNlc1Jlc3BvbnNlEjYKC29jY3VycmVuY2VzGAEgAygLMiEubWVtb3MuYXBpLk1lbW9SZW1pbmRlck9jY3VycmVuY2UiiQEKI0NyZWF0ZU1lbW9SZW1pbmRlck9jY3VycmVuY2VSZXF1ZXN0EiYKBnBhcmVudBgBIAEoCUIW4EEC+kEQCg5tZW1vcy5hcGkvTWVtbxI6CgpvY2N1cnJlbmNlGAIgASgLMiEubWVtb3MuYXBpLk1lbW9SZW1pbmRlck9jY3VycmVuY2VCA+BBAiJdCiNEZWxldGVNZW1vUmVtaW5kZXJPY2N1cnJlbmNlUmVxdWVzdBI2CgRuYW1lGAEgASgJQijgQQL6QSIKIG1lbW9zLmFwaS9NZW1vUmVtaW5kZXJPY2N1cnJlbmNlIjAKFEdldFNoYXJlZE1lbW9SZXF1ZXN0EhgKC3NoYXJlX3Rva2VuGAEgASgJQgPgQQIiTgoMTGlua01ldGFkYXRhEgsKA3VybBgBIAEoCRINCgV0aXRsZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRINCgVpbWFnZRgEIAEoCSIqChZHZXRMaW5rTWV0YWRhdGFSZXF1ZXN0EhAKA3VybBgBIAEoCUID4EECIjAKG0JhdGNoR2V0TGlua01ldGFkYXRhUmVxdWVzdBIRCgR1cmxzGAEgAygJQgPgQQIiTgocQmF0Y2hHZXRMaW5rTWV0YWRhdGFSZXNwb25zZRIuCg1saW5rX21ldGFkYXRhGAEgAygLMhcubWVtb3MuYXBpLkxpbmtNZXRhZGF0YSpbCgpWaXNpYmlsaXR5EhoKFlZJU0lCSUxJVFlfVU5TUEVDSUZJRUQQABILCgdQUklWQVRFEAESDQoJUFJPVEVDVEVEEAISCgoGUFVCTElDEAMSCQoFU1BBQ0UQBDKiGgoLTWVtb1NlcnZpY2USXQoJTGlzdE1lbW9zEhsubWVtb3MuYXBpLkxpc3RNZW1vc1JlcXVlc3QaHC5tZW1vcy5hcGkuTGlzdE1lbW9zUmVzcG9uc2UiFdpBAILT5JMCDBIKL2FwaS9tZW1vcxJZCgdHZXRNZW1vEhkubWVtb3MuYXBpLkdldE1lbW9SZXF1ZXN0Gg8ubWVtb3MuYXBpLk1lbW8iItpBBG5hbWWC0+STAhUSEy9hcGkve25hbWU9bWVtb3MvKn0SXAoKQ3JlYXRlTWVtbxIcLm1lbW9zLmFwaS5DcmVhdGVNZW1vUmVxdWVzdBoPLm1lbW9zLmFwaS5NZW1vIh/aQQRtZW1vgtPkkwISOgRtZW1vIgovYXBpL21lbW9zEnYKClVwZGF0ZU1lbW8SHC5tZW1vcy5hcGkuVXBkYXRlTWVtb1JlcXVlc3QaDy5tZW1vcy5hcGkuTWVtbyI52kEQbWVtbyx1cGRhdGVfbWFza4LT5JMCIDoEbWVtbzIYL2FwaS97bWVtby5uYW1lPW1lbW9zLyp9EmYKCkRlbGV0ZU1lbW8SHC5tZW1vcy5hcGkuRGVsZXRlTWVtb1JlcXVlc3QaFi5nb29nbGUucHJvdG9idWYuRW1wdHkiItpBBG5hbWWC0+STAhUqEy9hcGkve25hbWU9bWVtb3MvKn0SmAEKE0xpc3RNZW1vQXR0YWNobWVudHMSJS5tZW1vcy5hcGkuTGlzdE1lbW9BdHRhY2htZW50c1JlcXVlc3QaJi5tZW1vcy5hcGkuTGlzdE1lbW9BdHRhY2htZW50c1Jlc3BvbnNlIjLaQQZwYXJlbnSC0+STAiMSIS9hcGkve3BhcmVudD1tZW1vcy8qfS9hdHRhY2htZW50cxKFAQoSU2V0TWVtb0F0dGFjaG1lbnRzEiQubWVtb3MuYXBpLlNldE1lbW9BdHRhY2htZW50c1JlcXVlc3QaFi5nb29nbGUucHJvdG9idWYuRW1wdHkiMdpBBG5hbWWC0+STAiQ6ASoyHy9hcGkve25hbWU9bWVtb3MvKn0vYXR0YWNobWVudHMSkAEKEUxpc3RNZW1vUmVsYXRpb25zEiMubWVtb3MuYXBpLkxpc3RNZW1vUmVsYXRpb25zUmVxdWVzdBokLm1lbW9zLmFwaS5MaXN0TWVtb1JlbGF0aW9uc1Jlc3BvbnNlIjDaQQZwYXJlbnSC0+STAiESHy9hcGkve3BhcmVudD1tZW1vcy8qfS9yZWxhdGlvbnMSfwoQU2V0TWVtb1JlbGF0aW9ucxIiLm1lbW9zLmFwaS5TZXRNZW1vUmVsYXRpb25zUmVxdWVzdBoWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eSIv2kEEbmFtZYLT5JMCIjoBKjIdL2FwaS97bmFtZT1tZW1vcy8qfS9yZWxhdGlvbnMSkAEKEUxpc3RNZW1vUmVhY3Rpb25zEiMubWVtb3MuYXBpLkxpc3RNZW1vUmVhY3Rpb25zUmVxdWVzdBokLm1lbW9zLmFwaS5MaXN0TWVtb1JlYWN0aW9uc1Jlc3BvbnNlIjDaQQZwYXJlbnSC0+STAiESHy9hcGkve3BhcmVudD1tZW1vcy8qfS9yZWFjdGlvbnMSggEKEkRlbGV0ZU1lbW9SZWFjdGlvbhIkLm1lbW9zLmFwaS5EZWxldGVNZW1vUmVhY3Rpb25SZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5Ii7aQQRuYW1lgtPkkwIhKh8vYXBpL3tuYW1lPW1lbW9zLyovcmVhY3Rpb25zLyp9EoQBChJVcHNlcnRNZW1vUmVhY3Rpb24SJC5tZW1vcy5hcGkuVXBzZXJ0TWVtb1JlYWN0aW9uUmVxdWVzdBoTLm1lbW9zLmFwaS5SZWFjdGlvbiIz2kEGcGFyZW50gtPkkwIkOgEqIh8vYXBpL3twYXJlbnQ9bWVtb3MvKn0vcmVhY3Rpb25zEoQBCg5MaXN0TWVtb1NoYXJlcxIgLm1lbW9zLmFwaS5MaXN0TWVtb1NoYXJlc1JlcXVlc3QaIS5tZW1vcy5hcGkuTGlzdE1lbW9TaGFyZXNSZXNwb25zZSIt2kEGcGFyZW50gtPkkwIeEhwvYXBpL3twYXJlbnQ9bWVtb3MvKn0vc2hhcmVzEpABCg9DcmVhdGVNZW1vU2hhcmUSIS5tZW1vcy5hcGkuQ3JlYXRlTWVtb1NoYXJlUmVxdWVzdBoULm1lbW9zLmFwaS5NZW1vU2hhcmUiRNpBEXBhcmVudCxtZW1vX3NoYXJlgtPkkwIqOgptZW1vX3NoYXJlIhwvYXBpL3twYXJlbnQ9bWVtb3MvKn0vc2hhcmVzEnkKD0RlbGV0ZU1lbW9TaGFyZRIhLm1lbW9zLmFwaS5EZWxldGVNZW1vU2hhcmVSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IivaQQRuYW1lgtPkkwIeKhwvYXBpL3tuYW1lPW1lbW9zLyovc2hhcmVzLyp9EnoKD0dldE1lbW9SZW1pbmRlchIhLm1lbW9zLmFwaS5HZXRNZW1vUmVtaW5kZXJSZXF1ZXN0GhcubWVtb3MuYXBpLk1lbW9SZW1pbmRlciIr2kEEbmFtZYLT5JMCHhIcL2FwaS97bmFtZT1tZW1vcy8qL3JlbWluZGVyfRJ+ChFMaXN0TWVtb1JlbWluZGVycxIjLm1lbW9zLmFwaS5MaXN0TWVtb1JlbWluZGVyc1JlcXVlc3QaJC5tZW1vcy5hcGkuTGlzdE1lbW9SZW1pbmRlcnNSZXNwb25zZSIegtPkkwIYEhYvYXBpL21lbW9zLy0vcmVtaW5kZXJzEpcBChJVcHNlcnRNZW1vUmVtaW5kZXISJC5tZW1vcy5hcGkuVXBzZXJ0TWVtb1JlbWluZGVyUmVxdWVzdBoXLm1lbW9zLmFwaS5NZW1vUmVtaW5kZXIiQtpBCHJlbWluZGVygtPkkwIxOghyZW1pbmRlcholL2FwaS97cmVtaW5kZXIubmFtZT1tZW1vcy8qL3JlbWluZGVyfRJ/ChJEZWxldGVNZW1vUmVtaW5kZXISJC5tZW1vcy5hcGkuRGVsZXRlTWVtb1JlbWluZGVyUmVxdWVzdBoWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eSIr2kEEbmFtZYLT5JMCHiocL2FwaS97bmFtZT1tZW1vcy8qL3JlbWluZGVyfRK4AQobTGlzdE1lbW9SZW1pbmRlck9jY3VycmVuY2VzEi0ubWVtb3MuYXBpLkxpc3RNZW1vUmVtaW5kZXJPY2N1cnJlbmNlc1JlcXVlc3QaLi5tZW1vcy5hcGkuTGlzdE1lbW9SZW1pbmRlck9jY3VycmVuY2VzUmVzcG9uc2UiOtpBBnBhcmVudILT5JMCKxIpL2FwaS97cGFyZW50PW1lbW9zLyp9L3JlbWluZGVyT2NjdXJyZW5jZXMSxAEKHENyZWF0ZU1lbW9SZW1pbmRlck9jY3VycmVuY2USLi5tZW1vcy5hcGkuQ3JlYXRlTWVtb1JlbWluZGVyT2NjdXJyZW5jZVJlcXVlc3QaIS5tZW1vcy5hcGkuTWVtb1JlbWluZGVyT2NjdXJyZW5jZSJR2kERcGFyZW50LG9jY3VycmVuY2WC0+STAjc6Cm9jY3VycmVuY2UiKS9hcGkve3BhcmVudD1tZW1vcy8qfS9yZW1pbmRlck9jY3VycmVuY2VzEqABChxEZWxldGVNZW1vUmVtaW5kZXJPY2N1cnJlbmNlEi4ubWVtb3MuYXBpLkRlbGV0ZU1lbW9SZW1pbmRlck9jY3VycmVuY2VSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IjjaQQRuYW1lgtPkkwIrKikvYXBpL3tuYW1lPW1lbW9zLyovcmVtaW5kZXJPY2N1cnJlbmNlcy8qfRJpCg1HZXRTaGFyZWRNZW1vEh8ubWVtb3MuYXBpLkdldFNoYXJlZE1lbW9SZXF1ZXN0Gg8ubWVtb3MuYXBpLk1lbW8iJoLT5JMCIBIeL2FwaS9zaGFyZXMve3NoYXJlX3Rva2VufS9tZW1vEnAKD0dldExpbmtNZXRhZGF0YRIhLm1lbW9zLmFwaS5HZXRMaW5rTWV0YWRhdGFSZXF1ZXN0GhcubWVtb3MuYXBpLkxpbmtNZXRhZGF0YSIhgtPkkwIbEhkvYXBpL21lbW9zLy0vbGlua01ldGFkYXRhEpYBChRCYXRjaEdldExpbmtNZXRhZGF0YRImLm1lbW9zLmFwaS5CYXRjaEdldExpbmtNZXRhZGF0YVJlcXVlc3QaJy5tZW1vcy5hcGkuQmF0Y2hHZXRMaW5rTWV0YWRhdGFSZXNwb25zZSItgtPkkwInOgEqIiIvYXBpL21lbW9zLy0vbGlua01ldGFkYXRhOmJhdGNoR2V0Qo8BCg1jb20ubWVtb3MuYXBpQhBNZW1vU2VydmljZVByb3RvUAFaJ2dpdGh1Yi5jb20vdXNlbWVtb3MvbWVtb3MvcHJvdG8vZ2VuL2FwaaICA01BWKoCCU1lbW9zLkFwacoCCU1lbW9zXEFwaeICFU1lbW9zXEFwaVxHUEJNZXRhZGF0YeoCCk1lbW9zOjpBcGliBnByb3RvMw", [file_api_attachment_service, file_api_common, file_google_api_annotations, file_google_api_client, file_google_api_field_behavior, file_google_api_resource, file_google_protobuf_empty, file_google_protobuf_field_mask, file_google_protobuf_timestamp]);
 
 /**
  * Memo is a Markdown note written by a user.
@@ -1073,6 +1073,406 @@ export const DeleteMemoShareRequestSchema: GenMessage<DeleteMemoShareRequest> = 
   messageDesc(file_api_memo_service, 24);
 
 /**
+ * MemoReminder is a reminder on a memo. A memo has at most one reminder. A
+ * reminder without recurrence fires once at remind_time; with recurrence it
+ * repeats, and each repeat is an occurrence that can be marked done.
+ *
+ * @generated from message memos.api.MemoReminder
+ */
+export type MemoReminder = Message<"memos.api.MemoReminder"> & {
+  /**
+   * Identifier. The resource name of the reminder.
+   * Format: memos/{memo}/reminder
+   *
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * Required. The first time the reminder fires. Its local time of day, in
+   * time_zone, is kept for every occurrence.
+   *
+   * @generated from field: google.protobuf.Timestamp remind_time = 2;
+   */
+  remindTime?: Timestamp | undefined;
+
+  /**
+   * Optional. The IANA time zone used to place occurrences on local dates,
+   * such as "America/Toronto". Defaults to "UTC".
+   *
+   * @generated from field: string time_zone = 3;
+   */
+  timeZone: string;
+
+  /**
+   * Optional. Set to dismiss the reminder. Unset while it is active.
+   *
+   * @generated from field: optional google.protobuf.Timestamp dismiss_time = 4;
+   */
+  dismissTime?: Timestamp | undefined;
+
+  /**
+   * Optional. Makes the reminder repeat. Unset for a one-time reminder.
+   *
+   * @generated from field: optional memos.api.MemoReminder.Recurrence recurrence = 5;
+   */
+  recurrence?: MemoReminder_Recurrence | undefined;
+
+  /**
+   * Output only. The next time the reminder fires after now. Unset when the
+   * reminder is dismissed or has no occurrence left.
+   *
+   * @generated from field: optional google.protobuf.Timestamp next_remind_time = 6;
+   */
+  nextRemindTime?: Timestamp | undefined;
+
+  /**
+   * Output only. The creation time.
+   *
+   * @generated from field: google.protobuf.Timestamp create_time = 7;
+   */
+  createTime?: Timestamp | undefined;
+
+  /**
+   * Output only. The last update time.
+   *
+   * @generated from field: google.protobuf.Timestamp update_time = 8;
+   */
+  updateTime?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message memos.api.MemoReminder.
+ * Use `create(MemoReminderSchema)` to create a new message.
+ */
+export const MemoReminderSchema: GenMessage<MemoReminder> = /*@__PURE__*/
+  messageDesc(file_api_memo_service, 25);
+
+/**
+ * Recurrence makes a reminder repeat.
+ *
+ * @generated from message memos.api.MemoReminder.Recurrence
+ */
+export type MemoReminder_Recurrence = Message<"memos.api.MemoReminder.Recurrence"> & {
+  /**
+   * Required. How often the reminder repeats.
+   *
+   * @generated from field: memos.api.MemoReminder.Frequency frequency = 1;
+   */
+  frequency: MemoReminder_Frequency;
+
+  /**
+   * Optional. For WEEKLY only: ISO weekdays, 1 (Monday) to 7 (Sunday).
+   * Defaults to the weekday of remind_time.
+   *
+   * @generated from field: repeated int32 weekdays = 2;
+   */
+  weekdays: number[];
+
+  /**
+   * Optional. No occurrence falls after this time. Must not be before
+   * remind_time. If unset, the reminder repeats forever.
+   *
+   * @generated from field: optional google.protobuf.Timestamp until_time = 3;
+   */
+  untilTime?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message memos.api.MemoReminder.Recurrence.
+ * Use `create(MemoReminder_RecurrenceSchema)` to create a new message.
+ */
+export const MemoReminder_RecurrenceSchema: GenMessage<MemoReminder_Recurrence> = /*@__PURE__*/
+  messageDesc(file_api_memo_service, 25, 0);
+
+/**
+ * Frequency is how often a recurring reminder repeats.
+ *
+ * @generated from enum memos.api.MemoReminder.Frequency
+ */
+export enum MemoReminder_Frequency {
+  /**
+   * @generated from enum value: FREQUENCY_UNSPECIFIED = 0;
+   */
+  FREQUENCY_UNSPECIFIED = 0,
+
+  /**
+   * Every day.
+   *
+   * @generated from enum value: DAILY = 1;
+   */
+  DAILY = 1,
+
+  /**
+   * On the weekdays listed in Recurrence.weekdays.
+   *
+   * @generated from enum value: WEEKLY = 2;
+   */
+  WEEKLY = 2,
+
+  /**
+   * On the day of the month of remind_time. In shorter months the reminder
+   * falls on the month's last day.
+   *
+   * @generated from enum value: MONTHLY = 3;
+   */
+  MONTHLY = 3,
+}
+
+/**
+ * Describes the enum memos.api.MemoReminder.Frequency.
+ */
+export const MemoReminder_FrequencySchema: GenEnum<MemoReminder_Frequency> = /*@__PURE__*/
+  enumDesc(file_api_memo_service, 25, 0);
+
+/**
+ * MemoReminderOccurrence records that one occurrence of a reminder was done.
+ *
+ * @generated from message memos.api.MemoReminderOccurrence
+ */
+export type MemoReminderOccurrence = Message<"memos.api.MemoReminderOccurrence"> & {
+  /**
+   * Identifier. The resource name of the occurrence. The
+   * {reminder_occurrence} segment is its date.
+   * Format: memos/{memo}/reminderOccurrences/{reminder_occurrence}
+   *
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * Required. The local date of the occurrence in the reminder's time zone,
+   * formatted YYYY-MM-DD.
+   *
+   * @generated from field: string occurrence_date = 2;
+   */
+  occurrenceDate: string;
+
+  /**
+   * Output only. When the occurrence was marked done.
+   *
+   * @generated from field: google.protobuf.Timestamp done_time = 3;
+   */
+  doneTime?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message memos.api.MemoReminderOccurrence.
+ * Use `create(MemoReminderOccurrenceSchema)` to create a new message.
+ */
+export const MemoReminderOccurrenceSchema: GenMessage<MemoReminderOccurrence> = /*@__PURE__*/
+  messageDesc(file_api_memo_service, 26);
+
+/**
+ * Request message for MemoService.GetMemoReminder.
+ *
+ * @generated from message memos.api.GetMemoReminderRequest
+ */
+export type GetMemoReminderRequest = Message<"memos.api.GetMemoReminderRequest"> & {
+  /**
+   * Required. The resource name of the reminder.
+   * Format: memos/{memo}/reminder
+   *
+   * @generated from field: string name = 1;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message memos.api.GetMemoReminderRequest.
+ * Use `create(GetMemoReminderRequestSchema)` to create a new message.
+ */
+export const GetMemoReminderRequestSchema: GenMessage<GetMemoReminderRequest> = /*@__PURE__*/
+  messageDesc(file_api_memo_service, 27);
+
+/**
+ * Request message for MemoService.ListMemoReminders.
+ *
+ * @generated from message memos.api.ListMemoRemindersRequest
+ */
+export type ListMemoRemindersRequest = Message<"memos.api.ListMemoRemindersRequest"> & {
+};
+
+/**
+ * Describes the message memos.api.ListMemoRemindersRequest.
+ * Use `create(ListMemoRemindersRequestSchema)` to create a new message.
+ */
+export const ListMemoRemindersRequestSchema: GenMessage<ListMemoRemindersRequest> = /*@__PURE__*/
+  messageDesc(file_api_memo_service, 28);
+
+/**
+ * Response message for MemoService.ListMemoReminders.
+ *
+ * @generated from message memos.api.ListMemoRemindersResponse
+ */
+export type ListMemoRemindersResponse = Message<"memos.api.ListMemoRemindersResponse"> & {
+  /**
+   * The caller's reminders, ordered by remind_time.
+   *
+   * @generated from field: repeated memos.api.MemoReminder reminders = 1;
+   */
+  reminders: MemoReminder[];
+};
+
+/**
+ * Describes the message memos.api.ListMemoRemindersResponse.
+ * Use `create(ListMemoRemindersResponseSchema)` to create a new message.
+ */
+export const ListMemoRemindersResponseSchema: GenMessage<ListMemoRemindersResponse> = /*@__PURE__*/
+  messageDesc(file_api_memo_service, 29);
+
+/**
+ * Request message for MemoService.UpsertMemoReminder.
+ *
+ * @generated from message memos.api.UpsertMemoReminderRequest
+ */
+export type UpsertMemoReminderRequest = Message<"memos.api.UpsertMemoReminderRequest"> & {
+  /**
+   * Required. The reminder to store. Its name identifies the memo.
+   *
+   * @generated from field: memos.api.MemoReminder reminder = 1;
+   */
+  reminder?: MemoReminder | undefined;
+};
+
+/**
+ * Describes the message memos.api.UpsertMemoReminderRequest.
+ * Use `create(UpsertMemoReminderRequestSchema)` to create a new message.
+ */
+export const UpsertMemoReminderRequestSchema: GenMessage<UpsertMemoReminderRequest> = /*@__PURE__*/
+  messageDesc(file_api_memo_service, 30);
+
+/**
+ * Request message for MemoService.DeleteMemoReminder.
+ *
+ * @generated from message memos.api.DeleteMemoReminderRequest
+ */
+export type DeleteMemoReminderRequest = Message<"memos.api.DeleteMemoReminderRequest"> & {
+  /**
+   * Required. The resource name of the reminder.
+   * Format: memos/{memo}/reminder
+   *
+   * @generated from field: string name = 1;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message memos.api.DeleteMemoReminderRequest.
+ * Use `create(DeleteMemoReminderRequestSchema)` to create a new message.
+ */
+export const DeleteMemoReminderRequestSchema: GenMessage<DeleteMemoReminderRequest> = /*@__PURE__*/
+  messageDesc(file_api_memo_service, 31);
+
+/**
+ * Request message for MemoService.ListMemoReminderOccurrences.
+ *
+ * @generated from message memos.api.ListMemoReminderOccurrencesRequest
+ */
+export type ListMemoReminderOccurrencesRequest = Message<"memos.api.ListMemoReminderOccurrencesRequest"> & {
+  /**
+   * Required. The resource name of the memo whose reminder it is.
+   * Format: memos/{memo}
+   *
+   * @generated from field: string parent = 1;
+   */
+  parent: string;
+
+  /**
+   * Optional. The earliest occurrence date to return, YYYY-MM-DD, inclusive.
+   *
+   * @generated from field: string start_date = 2;
+   */
+  startDate: string;
+
+  /**
+   * Optional. The latest occurrence date to return, YYYY-MM-DD, inclusive.
+   *
+   * @generated from field: string end_date = 3;
+   */
+  endDate: string;
+};
+
+/**
+ * Describes the message memos.api.ListMemoReminderOccurrencesRequest.
+ * Use `create(ListMemoReminderOccurrencesRequestSchema)` to create a new message.
+ */
+export const ListMemoReminderOccurrencesRequestSchema: GenMessage<ListMemoReminderOccurrencesRequest> = /*@__PURE__*/
+  messageDesc(file_api_memo_service, 32);
+
+/**
+ * Response message for MemoService.ListMemoReminderOccurrences.
+ *
+ * @generated from message memos.api.ListMemoReminderOccurrencesResponse
+ */
+export type ListMemoReminderOccurrencesResponse = Message<"memos.api.ListMemoReminderOccurrencesResponse"> & {
+  /**
+   * The completed occurrences, ordered by date.
+   *
+   * @generated from field: repeated memos.api.MemoReminderOccurrence occurrences = 1;
+   */
+  occurrences: MemoReminderOccurrence[];
+};
+
+/**
+ * Describes the message memos.api.ListMemoReminderOccurrencesResponse.
+ * Use `create(ListMemoReminderOccurrencesResponseSchema)` to create a new message.
+ */
+export const ListMemoReminderOccurrencesResponseSchema: GenMessage<ListMemoReminderOccurrencesResponse> = /*@__PURE__*/
+  messageDesc(file_api_memo_service, 33);
+
+/**
+ * Request message for MemoService.CreateMemoReminderOccurrence.
+ *
+ * @generated from message memos.api.CreateMemoReminderOccurrenceRequest
+ */
+export type CreateMemoReminderOccurrenceRequest = Message<"memos.api.CreateMemoReminderOccurrenceRequest"> & {
+  /**
+   * Required. The resource name of the memo whose reminder it is.
+   * Format: memos/{memo}
+   *
+   * @generated from field: string parent = 1;
+   */
+  parent: string;
+
+  /**
+   * Required. The occurrence to mark done.
+   *
+   * @generated from field: memos.api.MemoReminderOccurrence occurrence = 2;
+   */
+  occurrence?: MemoReminderOccurrence | undefined;
+};
+
+/**
+ * Describes the message memos.api.CreateMemoReminderOccurrenceRequest.
+ * Use `create(CreateMemoReminderOccurrenceRequestSchema)` to create a new message.
+ */
+export const CreateMemoReminderOccurrenceRequestSchema: GenMessage<CreateMemoReminderOccurrenceRequest> = /*@__PURE__*/
+  messageDesc(file_api_memo_service, 34);
+
+/**
+ * Request message for MemoService.DeleteMemoReminderOccurrence.
+ *
+ * @generated from message memos.api.DeleteMemoReminderOccurrenceRequest
+ */
+export type DeleteMemoReminderOccurrenceRequest = Message<"memos.api.DeleteMemoReminderOccurrenceRequest"> & {
+  /**
+   * Required. The resource name of the occurrence.
+   * Format: memos/{memo}/reminderOccurrences/{reminder_occurrence}
+   *
+   * @generated from field: string name = 1;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message memos.api.DeleteMemoReminderOccurrenceRequest.
+ * Use `create(DeleteMemoReminderOccurrenceRequestSchema)` to create a new message.
+ */
+export const DeleteMemoReminderOccurrenceRequestSchema: GenMessage<DeleteMemoReminderOccurrenceRequest> = /*@__PURE__*/
+  messageDesc(file_api_memo_service, 35);
+
+/**
  * Request message for MemoService.GetSharedMemo.
  *
  * @generated from message memos.api.GetSharedMemoRequest
@@ -1091,7 +1491,7 @@ export type GetSharedMemoRequest = Message<"memos.api.GetSharedMemoRequest"> & {
  * Use `create(GetSharedMemoRequestSchema)` to create a new message.
  */
 export const GetSharedMemoRequestSchema: GenMessage<GetSharedMemoRequest> = /*@__PURE__*/
-  messageDesc(file_api_memo_service, 25);
+  messageDesc(file_api_memo_service, 36);
 
 /**
  * LinkMetadata is the preview metadata of a web link.
@@ -1133,7 +1533,7 @@ export type LinkMetadata = Message<"memos.api.LinkMetadata"> & {
  * Use `create(LinkMetadataSchema)` to create a new message.
  */
 export const LinkMetadataSchema: GenMessage<LinkMetadata> = /*@__PURE__*/
-  messageDesc(file_api_memo_service, 26);
+  messageDesc(file_api_memo_service, 37);
 
 /**
  * Request message for MemoService.GetLinkMetadata.
@@ -1154,7 +1554,7 @@ export type GetLinkMetadataRequest = Message<"memos.api.GetLinkMetadataRequest">
  * Use `create(GetLinkMetadataRequestSchema)` to create a new message.
  */
 export const GetLinkMetadataRequestSchema: GenMessage<GetLinkMetadataRequest> = /*@__PURE__*/
-  messageDesc(file_api_memo_service, 27);
+  messageDesc(file_api_memo_service, 38);
 
 /**
  * Request message for MemoService.BatchGetLinkMetadata.
@@ -1175,7 +1575,7 @@ export type BatchGetLinkMetadataRequest = Message<"memos.api.BatchGetLinkMetadat
  * Use `create(BatchGetLinkMetadataRequestSchema)` to create a new message.
  */
 export const BatchGetLinkMetadataRequestSchema: GenMessage<BatchGetLinkMetadataRequest> = /*@__PURE__*/
-  messageDesc(file_api_memo_service, 28);
+  messageDesc(file_api_memo_service, 39);
 
 /**
  * Response message for MemoService.BatchGetLinkMetadata.
@@ -1196,7 +1596,7 @@ export type BatchGetLinkMetadataResponse = Message<"memos.api.BatchGetLinkMetada
  * Use `create(BatchGetLinkMetadataResponseSchema)` to create a new message.
  */
 export const BatchGetLinkMetadataResponseSchema: GenMessage<BatchGetLinkMetadataResponse> = /*@__PURE__*/
-  messageDesc(file_api_memo_service, 29);
+  messageDesc(file_api_memo_service, 40);
 
 /**
  * Visibility controls who can read a memo.
@@ -1422,6 +1822,85 @@ export const MemoService: GenService<{
   deleteMemoShare: {
     methodKind: "unary";
     input: typeof DeleteMemoShareRequestSchema;
+    output: typeof EmptySchema;
+  },
+  /**
+   * GetMemoReminder returns a memo's reminder. Requires the memo creator.
+   * Returns NOT_FOUND if the memo has no reminder.
+   *
+   * @generated from rpc memos.api.MemoService.GetMemoReminder
+   */
+  getMemoReminder: {
+    methodKind: "unary";
+    input: typeof GetMemoReminderRequestSchema;
+    output: typeof MemoReminderSchema;
+  },
+  /**
+   * ListMemoReminders lists the caller's reminders across all of their memos,
+   * ordered by remind_time.
+   *
+   * @generated from rpc memos.api.MemoService.ListMemoReminders
+   */
+  listMemoReminders: {
+    methodKind: "unary";
+    input: typeof ListMemoRemindersRequestSchema;
+    output: typeof ListMemoRemindersResponseSchema;
+  },
+  /**
+   * UpsertMemoReminder creates the memo's reminder, or replaces it if one
+   * exists. Requires the memo creator; instance administrators may not set
+   * reminders on other users' memos.
+   *
+   * @generated from rpc memos.api.MemoService.UpsertMemoReminder
+   */
+  upsertMemoReminder: {
+    methodKind: "unary";
+    input: typeof UpsertMemoReminderRequestSchema;
+    output: typeof MemoReminderSchema;
+  },
+  /**
+   * DeleteMemoReminder removes a memo's reminder and its completed
+   * occurrences. Requires the memo creator.
+   *
+   * @generated from rpc memos.api.MemoService.DeleteMemoReminder
+   */
+  deleteMemoReminder: {
+    methodKind: "unary";
+    input: typeof DeleteMemoReminderRequestSchema;
+    output: typeof EmptySchema;
+  },
+  /**
+   * ListMemoReminderOccurrences lists the occurrences of a reminder that were
+   * marked done. Requires the memo creator.
+   *
+   * @generated from rpc memos.api.MemoService.ListMemoReminderOccurrences
+   */
+  listMemoReminderOccurrences: {
+    methodKind: "unary";
+    input: typeof ListMemoReminderOccurrencesRequestSchema;
+    output: typeof ListMemoReminderOccurrencesResponseSchema;
+  },
+  /**
+   * CreateMemoReminderOccurrence marks one occurrence of a reminder done.
+   * The date must be a scheduled occurrence and not in the future. Marking an
+   * occurrence twice returns the existing record. Requires the memo creator.
+   *
+   * @generated from rpc memos.api.MemoService.CreateMemoReminderOccurrence
+   */
+  createMemoReminderOccurrence: {
+    methodKind: "unary";
+    input: typeof CreateMemoReminderOccurrenceRequestSchema;
+    output: typeof MemoReminderOccurrenceSchema;
+  },
+  /**
+   * DeleteMemoReminderOccurrence unmarks a completed occurrence. Requires the
+   * memo creator.
+   *
+   * @generated from rpc memos.api.MemoService.DeleteMemoReminderOccurrence
+   */
+  deleteMemoReminderOccurrence: {
+    methodKind: "unary";
+    input: typeof DeleteMemoReminderOccurrenceRequestSchema;
     output: typeof EmptySchema;
   },
   /**

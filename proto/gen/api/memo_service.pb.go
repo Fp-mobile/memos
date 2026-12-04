@@ -134,6 +134,63 @@ func (MemoRelation_Type) EnumDescriptor() ([]byte, []int) {
 	return file_api_memo_service_proto_rawDescGZIP(), []int{11, 0}
 }
 
+// Frequency is how often a recurring reminder repeats.
+type MemoReminder_Frequency int32
+
+const (
+	MemoReminder_FREQUENCY_UNSPECIFIED MemoReminder_Frequency = 0
+	// Every day.
+	MemoReminder_DAILY MemoReminder_Frequency = 1
+	// On the weekdays listed in Recurrence.weekdays.
+	MemoReminder_WEEKLY MemoReminder_Frequency = 2
+	// On the day of the month of remind_time. In shorter months the reminder
+	// falls on the month's last day.
+	MemoReminder_MONTHLY MemoReminder_Frequency = 3
+)
+
+// Enum value maps for MemoReminder_Frequency.
+var (
+	MemoReminder_Frequency_name = map[int32]string{
+		0: "FREQUENCY_UNSPECIFIED",
+		1: "DAILY",
+		2: "WEEKLY",
+		3: "MONTHLY",
+	}
+	MemoReminder_Frequency_value = map[string]int32{
+		"FREQUENCY_UNSPECIFIED": 0,
+		"DAILY":                 1,
+		"WEEKLY":                2,
+		"MONTHLY":               3,
+	}
+)
+
+func (x MemoReminder_Frequency) Enum() *MemoReminder_Frequency {
+	p := new(MemoReminder_Frequency)
+	*p = x
+	return p
+}
+
+func (x MemoReminder_Frequency) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MemoReminder_Frequency) Descriptor() protoreflect.EnumDescriptor {
+	return file_api_memo_service_proto_enumTypes[2].Descriptor()
+}
+
+func (MemoReminder_Frequency) Type() protoreflect.EnumType {
+	return &file_api_memo_service_proto_enumTypes[2]
+}
+
+func (x MemoReminder_Frequency) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MemoReminder_Frequency.Descriptor instead.
+func (MemoReminder_Frequency) EnumDescriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{25, 0}
+}
+
 // Memo is a Markdown note written by a user.
 type Memo struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1797,6 +1854,625 @@ func (x *DeleteMemoShareRequest) GetName() string {
 	return ""
 }
 
+// MemoReminder is a reminder on a memo. A memo has at most one reminder. A
+// reminder without recurrence fires once at remind_time; with recurrence it
+// repeats, and each repeat is an occurrence that can be marked done.
+type MemoReminder struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Identifier. The resource name of the reminder.
+	// Format: memos/{memo}/reminder
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Required. The first time the reminder fires. Its local time of day, in
+	// time_zone, is kept for every occurrence.
+	RemindTime *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=remind_time,json=remindTime,proto3" json:"remind_time,omitempty"`
+	// Optional. The IANA time zone used to place occurrences on local dates,
+	// such as "America/Toronto". Defaults to "UTC".
+	TimeZone string `protobuf:"bytes,3,opt,name=time_zone,json=timeZone,proto3" json:"time_zone,omitempty"`
+	// Optional. Set to dismiss the reminder. Unset while it is active.
+	DismissTime *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=dismiss_time,json=dismissTime,proto3,oneof" json:"dismiss_time,omitempty"`
+	// Optional. Makes the reminder repeat. Unset for a one-time reminder.
+	Recurrence *MemoReminder_Recurrence `protobuf:"bytes,5,opt,name=recurrence,proto3,oneof" json:"recurrence,omitempty"`
+	// Output only. The next time the reminder fires after now. Unset when the
+	// reminder is dismissed or has no occurrence left.
+	NextRemindTime *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=next_remind_time,json=nextRemindTime,proto3,oneof" json:"next_remind_time,omitempty"`
+	// Output only. The creation time.
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// Output only. The last update time.
+	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemoReminder) Reset() {
+	*x = MemoReminder{}
+	mi := &file_api_memo_service_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemoReminder) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemoReminder) ProtoMessage() {}
+
+func (x *MemoReminder) ProtoReflect() protoreflect.Message {
+	mi := &file_api_memo_service_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemoReminder.ProtoReflect.Descriptor instead.
+func (*MemoReminder) Descriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *MemoReminder) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *MemoReminder) GetRemindTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RemindTime
+	}
+	return nil
+}
+
+func (x *MemoReminder) GetTimeZone() string {
+	if x != nil {
+		return x.TimeZone
+	}
+	return ""
+}
+
+func (x *MemoReminder) GetDismissTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.DismissTime
+	}
+	return nil
+}
+
+func (x *MemoReminder) GetRecurrence() *MemoReminder_Recurrence {
+	if x != nil {
+		return x.Recurrence
+	}
+	return nil
+}
+
+func (x *MemoReminder) GetNextRemindTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.NextRemindTime
+	}
+	return nil
+}
+
+func (x *MemoReminder) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *MemoReminder) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+// MemoReminderOccurrence records that one occurrence of a reminder was done.
+type MemoReminderOccurrence struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Identifier. The resource name of the occurrence. The
+	// {reminder_occurrence} segment is its date.
+	// Format: memos/{memo}/reminderOccurrences/{reminder_occurrence}
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Required. The local date of the occurrence in the reminder's time zone,
+	// formatted YYYY-MM-DD.
+	OccurrenceDate string `protobuf:"bytes,2,opt,name=occurrence_date,json=occurrenceDate,proto3" json:"occurrence_date,omitempty"`
+	// Output only. When the occurrence was marked done.
+	DoneTime      *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=done_time,json=doneTime,proto3" json:"done_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemoReminderOccurrence) Reset() {
+	*x = MemoReminderOccurrence{}
+	mi := &file_api_memo_service_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemoReminderOccurrence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemoReminderOccurrence) ProtoMessage() {}
+
+func (x *MemoReminderOccurrence) ProtoReflect() protoreflect.Message {
+	mi := &file_api_memo_service_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemoReminderOccurrence.ProtoReflect.Descriptor instead.
+func (*MemoReminderOccurrence) Descriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *MemoReminderOccurrence) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *MemoReminderOccurrence) GetOccurrenceDate() string {
+	if x != nil {
+		return x.OccurrenceDate
+	}
+	return ""
+}
+
+func (x *MemoReminderOccurrence) GetDoneTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.DoneTime
+	}
+	return nil
+}
+
+// Request message for MemoService.GetMemoReminder.
+type GetMemoReminderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The resource name of the reminder.
+	// Format: memos/{memo}/reminder
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMemoReminderRequest) Reset() {
+	*x = GetMemoReminderRequest{}
+	mi := &file_api_memo_service_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMemoReminderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMemoReminderRequest) ProtoMessage() {}
+
+func (x *GetMemoReminderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_memo_service_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMemoReminderRequest.ProtoReflect.Descriptor instead.
+func (*GetMemoReminderRequest) Descriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *GetMemoReminderRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// Request message for MemoService.ListMemoReminders.
+type ListMemoRemindersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListMemoRemindersRequest) Reset() {
+	*x = ListMemoRemindersRequest{}
+	mi := &file_api_memo_service_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListMemoRemindersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListMemoRemindersRequest) ProtoMessage() {}
+
+func (x *ListMemoRemindersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_memo_service_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListMemoRemindersRequest.ProtoReflect.Descriptor instead.
+func (*ListMemoRemindersRequest) Descriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{28}
+}
+
+// Response message for MemoService.ListMemoReminders.
+type ListMemoRemindersResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The caller's reminders, ordered by remind_time.
+	Reminders     []*MemoReminder `protobuf:"bytes,1,rep,name=reminders,proto3" json:"reminders,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListMemoRemindersResponse) Reset() {
+	*x = ListMemoRemindersResponse{}
+	mi := &file_api_memo_service_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListMemoRemindersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListMemoRemindersResponse) ProtoMessage() {}
+
+func (x *ListMemoRemindersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_memo_service_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListMemoRemindersResponse.ProtoReflect.Descriptor instead.
+func (*ListMemoRemindersResponse) Descriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ListMemoRemindersResponse) GetReminders() []*MemoReminder {
+	if x != nil {
+		return x.Reminders
+	}
+	return nil
+}
+
+// Request message for MemoService.UpsertMemoReminder.
+type UpsertMemoReminderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The reminder to store. Its name identifies the memo.
+	Reminder      *MemoReminder `protobuf:"bytes,1,opt,name=reminder,proto3" json:"reminder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpsertMemoReminderRequest) Reset() {
+	*x = UpsertMemoReminderRequest{}
+	mi := &file_api_memo_service_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpsertMemoReminderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpsertMemoReminderRequest) ProtoMessage() {}
+
+func (x *UpsertMemoReminderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_memo_service_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpsertMemoReminderRequest.ProtoReflect.Descriptor instead.
+func (*UpsertMemoReminderRequest) Descriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *UpsertMemoReminderRequest) GetReminder() *MemoReminder {
+	if x != nil {
+		return x.Reminder
+	}
+	return nil
+}
+
+// Request message for MemoService.DeleteMemoReminder.
+type DeleteMemoReminderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The resource name of the reminder.
+	// Format: memos/{memo}/reminder
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteMemoReminderRequest) Reset() {
+	*x = DeleteMemoReminderRequest{}
+	mi := &file_api_memo_service_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteMemoReminderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteMemoReminderRequest) ProtoMessage() {}
+
+func (x *DeleteMemoReminderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_memo_service_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteMemoReminderRequest.ProtoReflect.Descriptor instead.
+func (*DeleteMemoReminderRequest) Descriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *DeleteMemoReminderRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// Request message for MemoService.ListMemoReminderOccurrences.
+type ListMemoReminderOccurrencesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The resource name of the memo whose reminder it is.
+	// Format: memos/{memo}
+	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
+	// Optional. The earliest occurrence date to return, YYYY-MM-DD, inclusive.
+	StartDate string `protobuf:"bytes,2,opt,name=start_date,json=startDate,proto3" json:"start_date,omitempty"`
+	// Optional. The latest occurrence date to return, YYYY-MM-DD, inclusive.
+	EndDate       string `protobuf:"bytes,3,opt,name=end_date,json=endDate,proto3" json:"end_date,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListMemoReminderOccurrencesRequest) Reset() {
+	*x = ListMemoReminderOccurrencesRequest{}
+	mi := &file_api_memo_service_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListMemoReminderOccurrencesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListMemoReminderOccurrencesRequest) ProtoMessage() {}
+
+func (x *ListMemoReminderOccurrencesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_memo_service_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListMemoReminderOccurrencesRequest.ProtoReflect.Descriptor instead.
+func (*ListMemoReminderOccurrencesRequest) Descriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *ListMemoReminderOccurrencesRequest) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *ListMemoReminderOccurrencesRequest) GetStartDate() string {
+	if x != nil {
+		return x.StartDate
+	}
+	return ""
+}
+
+func (x *ListMemoReminderOccurrencesRequest) GetEndDate() string {
+	if x != nil {
+		return x.EndDate
+	}
+	return ""
+}
+
+// Response message for MemoService.ListMemoReminderOccurrences.
+type ListMemoReminderOccurrencesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The completed occurrences, ordered by date.
+	Occurrences   []*MemoReminderOccurrence `protobuf:"bytes,1,rep,name=occurrences,proto3" json:"occurrences,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListMemoReminderOccurrencesResponse) Reset() {
+	*x = ListMemoReminderOccurrencesResponse{}
+	mi := &file_api_memo_service_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListMemoReminderOccurrencesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListMemoReminderOccurrencesResponse) ProtoMessage() {}
+
+func (x *ListMemoReminderOccurrencesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_memo_service_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListMemoReminderOccurrencesResponse.ProtoReflect.Descriptor instead.
+func (*ListMemoReminderOccurrencesResponse) Descriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *ListMemoReminderOccurrencesResponse) GetOccurrences() []*MemoReminderOccurrence {
+	if x != nil {
+		return x.Occurrences
+	}
+	return nil
+}
+
+// Request message for MemoService.CreateMemoReminderOccurrence.
+type CreateMemoReminderOccurrenceRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The resource name of the memo whose reminder it is.
+	// Format: memos/{memo}
+	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
+	// Required. The occurrence to mark done.
+	Occurrence    *MemoReminderOccurrence `protobuf:"bytes,2,opt,name=occurrence,proto3" json:"occurrence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateMemoReminderOccurrenceRequest) Reset() {
+	*x = CreateMemoReminderOccurrenceRequest{}
+	mi := &file_api_memo_service_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateMemoReminderOccurrenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateMemoReminderOccurrenceRequest) ProtoMessage() {}
+
+func (x *CreateMemoReminderOccurrenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_memo_service_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateMemoReminderOccurrenceRequest.ProtoReflect.Descriptor instead.
+func (*CreateMemoReminderOccurrenceRequest) Descriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *CreateMemoReminderOccurrenceRequest) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *CreateMemoReminderOccurrenceRequest) GetOccurrence() *MemoReminderOccurrence {
+	if x != nil {
+		return x.Occurrence
+	}
+	return nil
+}
+
+// Request message for MemoService.DeleteMemoReminderOccurrence.
+type DeleteMemoReminderOccurrenceRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The resource name of the occurrence.
+	// Format: memos/{memo}/reminderOccurrences/{reminder_occurrence}
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteMemoReminderOccurrenceRequest) Reset() {
+	*x = DeleteMemoReminderOccurrenceRequest{}
+	mi := &file_api_memo_service_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteMemoReminderOccurrenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteMemoReminderOccurrenceRequest) ProtoMessage() {}
+
+func (x *DeleteMemoReminderOccurrenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_memo_service_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteMemoReminderOccurrenceRequest.ProtoReflect.Descriptor instead.
+func (*DeleteMemoReminderOccurrenceRequest) Descriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *DeleteMemoReminderOccurrenceRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 // Request message for MemoService.GetSharedMemo.
 type GetSharedMemoRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1808,7 +2484,7 @@ type GetSharedMemoRequest struct {
 
 func (x *GetSharedMemoRequest) Reset() {
 	*x = GetSharedMemoRequest{}
-	mi := &file_api_memo_service_proto_msgTypes[25]
+	mi := &file_api_memo_service_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1820,7 +2496,7 @@ func (x *GetSharedMemoRequest) String() string {
 func (*GetSharedMemoRequest) ProtoMessage() {}
 
 func (x *GetSharedMemoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_memo_service_proto_msgTypes[25]
+	mi := &file_api_memo_service_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1833,7 +2509,7 @@ func (x *GetSharedMemoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSharedMemoRequest.ProtoReflect.Descriptor instead.
 func (*GetSharedMemoRequest) Descriptor() ([]byte, []int) {
-	return file_api_memo_service_proto_rawDescGZIP(), []int{25}
+	return file_api_memo_service_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetSharedMemoRequest) GetShareToken() string {
@@ -1860,7 +2536,7 @@ type LinkMetadata struct {
 
 func (x *LinkMetadata) Reset() {
 	*x = LinkMetadata{}
-	mi := &file_api_memo_service_proto_msgTypes[26]
+	mi := &file_api_memo_service_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1872,7 +2548,7 @@ func (x *LinkMetadata) String() string {
 func (*LinkMetadata) ProtoMessage() {}
 
 func (x *LinkMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_api_memo_service_proto_msgTypes[26]
+	mi := &file_api_memo_service_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1885,7 +2561,7 @@ func (x *LinkMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LinkMetadata.ProtoReflect.Descriptor instead.
 func (*LinkMetadata) Descriptor() ([]byte, []int) {
-	return file_api_memo_service_proto_rawDescGZIP(), []int{26}
+	return file_api_memo_service_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *LinkMetadata) GetUrl() string {
@@ -1927,7 +2603,7 @@ type GetLinkMetadataRequest struct {
 
 func (x *GetLinkMetadataRequest) Reset() {
 	*x = GetLinkMetadataRequest{}
-	mi := &file_api_memo_service_proto_msgTypes[27]
+	mi := &file_api_memo_service_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1939,7 +2615,7 @@ func (x *GetLinkMetadataRequest) String() string {
 func (*GetLinkMetadataRequest) ProtoMessage() {}
 
 func (x *GetLinkMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_memo_service_proto_msgTypes[27]
+	mi := &file_api_memo_service_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1952,7 +2628,7 @@ func (x *GetLinkMetadataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLinkMetadataRequest.ProtoReflect.Descriptor instead.
 func (*GetLinkMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_api_memo_service_proto_rawDescGZIP(), []int{27}
+	return file_api_memo_service_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *GetLinkMetadataRequest) GetUrl() string {
@@ -1973,7 +2649,7 @@ type BatchGetLinkMetadataRequest struct {
 
 func (x *BatchGetLinkMetadataRequest) Reset() {
 	*x = BatchGetLinkMetadataRequest{}
-	mi := &file_api_memo_service_proto_msgTypes[28]
+	mi := &file_api_memo_service_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1985,7 +2661,7 @@ func (x *BatchGetLinkMetadataRequest) String() string {
 func (*BatchGetLinkMetadataRequest) ProtoMessage() {}
 
 func (x *BatchGetLinkMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_memo_service_proto_msgTypes[28]
+	mi := &file_api_memo_service_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1998,7 +2674,7 @@ func (x *BatchGetLinkMetadataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetLinkMetadataRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetLinkMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_api_memo_service_proto_rawDescGZIP(), []int{28}
+	return file_api_memo_service_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *BatchGetLinkMetadataRequest) GetUrls() []string {
@@ -2019,7 +2695,7 @@ type BatchGetLinkMetadataResponse struct {
 
 func (x *BatchGetLinkMetadataResponse) Reset() {
 	*x = BatchGetLinkMetadataResponse{}
-	mi := &file_api_memo_service_proto_msgTypes[29]
+	mi := &file_api_memo_service_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2031,7 +2707,7 @@ func (x *BatchGetLinkMetadataResponse) String() string {
 func (*BatchGetLinkMetadataResponse) ProtoMessage() {}
 
 func (x *BatchGetLinkMetadataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_memo_service_proto_msgTypes[29]
+	mi := &file_api_memo_service_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2044,7 +2720,7 @@ func (x *BatchGetLinkMetadataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetLinkMetadataResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetLinkMetadataResponse) Descriptor() ([]byte, []int) {
-	return file_api_memo_service_proto_rawDescGZIP(), []int{29}
+	return file_api_memo_service_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *BatchGetLinkMetadataResponse) GetLinkMetadata() []*LinkMetadata {
@@ -2075,7 +2751,7 @@ type Memo_Property struct {
 
 func (x *Memo_Property) Reset() {
 	*x = Memo_Property{}
-	mi := &file_api_memo_service_proto_msgTypes[30]
+	mi := &file_api_memo_service_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2087,7 +2763,7 @@ func (x *Memo_Property) String() string {
 func (*Memo_Property) ProtoMessage() {}
 
 func (x *Memo_Property) ProtoReflect() protoreflect.Message {
-	mi := &file_api_memo_service_proto_msgTypes[30]
+	mi := &file_api_memo_service_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2160,7 +2836,7 @@ type MemoRelation_MemoRef struct {
 
 func (x *MemoRelation_MemoRef) Reset() {
 	*x = MemoRelation_MemoRef{}
-	mi := &file_api_memo_service_proto_msgTypes[31]
+	mi := &file_api_memo_service_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2172,7 +2848,7 @@ func (x *MemoRelation_MemoRef) String() string {
 func (*MemoRelation_MemoRef) ProtoMessage() {}
 
 func (x *MemoRelation_MemoRef) ProtoReflect() protoreflect.Message {
-	mi := &file_api_memo_service_proto_msgTypes[31]
+	mi := &file_api_memo_service_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2200,6 +2876,72 @@ func (x *MemoRelation_MemoRef) GetSnippet() string {
 		return x.Snippet
 	}
 	return ""
+}
+
+// Recurrence makes a reminder repeat.
+type MemoReminder_Recurrence struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. How often the reminder repeats.
+	Frequency MemoReminder_Frequency `protobuf:"varint,1,opt,name=frequency,proto3,enum=memos.api.MemoReminder_Frequency" json:"frequency,omitempty"`
+	// Optional. For WEEKLY only: ISO weekdays, 1 (Monday) to 7 (Sunday).
+	// Defaults to the weekday of remind_time.
+	Weekdays []int32 `protobuf:"varint,2,rep,packed,name=weekdays,proto3" json:"weekdays,omitempty"`
+	// Optional. No occurrence falls after this time. Must not be before
+	// remind_time. If unset, the reminder repeats forever.
+	UntilTime     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=until_time,json=untilTime,proto3,oneof" json:"until_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemoReminder_Recurrence) Reset() {
+	*x = MemoReminder_Recurrence{}
+	mi := &file_api_memo_service_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemoReminder_Recurrence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemoReminder_Recurrence) ProtoMessage() {}
+
+func (x *MemoReminder_Recurrence) ProtoReflect() protoreflect.Message {
+	mi := &file_api_memo_service_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemoReminder_Recurrence.ProtoReflect.Descriptor instead.
+func (*MemoReminder_Recurrence) Descriptor() ([]byte, []int) {
+	return file_api_memo_service_proto_rawDescGZIP(), []int{25, 0}
+}
+
+func (x *MemoReminder_Recurrence) GetFrequency() MemoReminder_Frequency {
+	if x != nil {
+		return x.Frequency
+	}
+	return MemoReminder_FREQUENCY_UNSPECIFIED
+}
+
+func (x *MemoReminder_Recurrence) GetWeekdays() []int32 {
+	if x != nil {
+		return x.Weekdays
+	}
+	return nil
+}
+
+func (x *MemoReminder_Recurrence) GetUntilTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UntilTime
+	}
+	return nil
 }
 
 var File_api_memo_service_proto protoreflect.FileDescriptor
@@ -2357,7 +3099,71 @@ const file_api_memo_service_proto_rawDesc = "" +
 	"memo_share\x18\x02 \x01(\v2\x14.memos.api.MemoShareB\x03\xe0A\x02R\tmemoShare\"I\n" +
 	"\x16DeleteMemoShareRequest\x12/\n" +
 	"\x04name\x18\x01 \x01(\tB\x1b\xe0A\x02\xfaA\x15\n" +
-	"\x13memos.api/MemoShareR\x04name\"<\n" +
+	"\x13memos.api/MemoShareR\x04name\"\x92\a\n" +
+	"\fMemoReminder\x12\x17\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12@\n" +
+	"\vremind_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x02R\n" +
+	"remindTime\x12 \n" +
+	"\ttime_zone\x18\x03 \x01(\tB\x03\xe0A\x01R\btimeZone\x12G\n" +
+	"\fdismiss_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x01H\x00R\vdismissTime\x88\x01\x01\x12L\n" +
+	"\n" +
+	"recurrence\x18\x05 \x01(\v2\".memos.api.MemoReminder.RecurrenceB\x03\xe0A\x01H\x01R\n" +
+	"recurrence\x88\x01\x01\x12N\n" +
+	"\x10next_remind_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03H\x02R\x0enextRemindTime\x88\x01\x01\x12@\n" +
+	"\vcreate_time\x18\a \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
+	"createTime\x12@\n" +
+	"\vupdate_time\x18\b \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
+	"updateTime\x1a\xc7\x01\n" +
+	"\n" +
+	"Recurrence\x12D\n" +
+	"\tfrequency\x18\x01 \x01(\x0e2!.memos.api.MemoReminder.FrequencyB\x03\xe0A\x02R\tfrequency\x12\x1f\n" +
+	"\bweekdays\x18\x02 \x03(\x05B\x03\xe0A\x01R\bweekdays\x12C\n" +
+	"\n" +
+	"until_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x01H\x00R\tuntilTime\x88\x01\x01B\r\n" +
+	"\v_until_time\"J\n" +
+	"\tFrequency\x12\x19\n" +
+	"\x15FREQUENCY_UNSPECIFIED\x10\x00\x12\t\n" +
+	"\x05DAILY\x10\x01\x12\n" +
+	"\n" +
+	"\x06WEEKLY\x10\x02\x12\v\n" +
+	"\aMONTHLY\x10\x03:O\xeaAL\n" +
+	"\x16memos.api/MemoReminder\x12\x15memos/{memo}/reminder*\rmemoReminders2\fmemoReminderB\x0f\n" +
+	"\r_dismiss_timeB\r\n" +
+	"\v_recurrenceB\x13\n" +
+	"\x11_next_remind_time\"\xaf\x02\n" +
+	"\x16MemoReminderOccurrence\x12\x17\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12,\n" +
+	"\x0foccurrence_date\x18\x02 \x01(\tB\x03\xe0A\x02R\x0eoccurrenceDate\x12<\n" +
+	"\tdone_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\bdoneTime:\x8f\x01\xeaA\x8b\x01\n" +
+	" memos.api/MemoReminderOccurrence\x126memos/{memo}/reminderOccurrences/{reminder_occurrence}*\x17memoReminderOccurrences2\x16memoReminderOccurrence\"L\n" +
+	"\x16GetMemoReminderRequest\x122\n" +
+	"\x04name\x18\x01 \x01(\tB\x1e\xe0A\x02\xfaA\x18\n" +
+	"\x16memos.api/MemoReminderR\x04name\"\x1a\n" +
+	"\x18ListMemoRemindersRequest\"R\n" +
+	"\x19ListMemoRemindersResponse\x125\n" +
+	"\treminders\x18\x01 \x03(\v2\x17.memos.api.MemoReminderR\treminders\"U\n" +
+	"\x19UpsertMemoReminderRequest\x128\n" +
+	"\breminder\x18\x01 \x01(\v2\x17.memos.api.MemoReminderB\x03\xe0A\x02R\breminder\"O\n" +
+	"\x19DeleteMemoReminderRequest\x122\n" +
+	"\x04name\x18\x01 \x01(\tB\x1e\xe0A\x02\xfaA\x18\n" +
+	"\x16memos.api/MemoReminderR\x04name\"\x98\x01\n" +
+	"\"ListMemoReminderOccurrencesRequest\x12.\n" +
+	"\x06parent\x18\x01 \x01(\tB\x16\xe0A\x02\xfaA\x10\n" +
+	"\x0ememos.api/MemoR\x06parent\x12\"\n" +
+	"\n" +
+	"start_date\x18\x02 \x01(\tB\x03\xe0A\x01R\tstartDate\x12\x1e\n" +
+	"\bend_date\x18\x03 \x01(\tB\x03\xe0A\x01R\aendDate\"j\n" +
+	"#ListMemoReminderOccurrencesResponse\x12C\n" +
+	"\voccurrences\x18\x01 \x03(\v2!.memos.api.MemoReminderOccurrenceR\voccurrences\"\x9d\x01\n" +
+	"#CreateMemoReminderOccurrenceRequest\x12.\n" +
+	"\x06parent\x18\x01 \x01(\tB\x16\xe0A\x02\xfaA\x10\n" +
+	"\x0ememos.api/MemoR\x06parent\x12F\n" +
+	"\n" +
+	"occurrence\x18\x02 \x01(\v2!.memos.api.MemoReminderOccurrenceB\x03\xe0A\x02R\n" +
+	"occurrence\"c\n" +
+	"#DeleteMemoReminderOccurrenceRequest\x12<\n" +
+	"\x04name\x18\x01 \x01(\tB(\xe0A\x02\xfaA\"\n" +
+	" memos.api/MemoReminderOccurrenceR\x04name\"<\n" +
 	"\x14GetSharedMemoRequest\x12$\n" +
 	"\vshare_token\x18\x01 \x01(\tB\x03\xe0A\x02R\n" +
 	"shareToken\"n\n" +
@@ -2379,7 +3185,7 @@ const file_api_memo_service_proto_rawDesc = "" +
 	"\tPROTECTED\x10\x02\x12\n" +
 	"\n" +
 	"\x06PUBLIC\x10\x03\x12\t\n" +
-	"\x05SPACE\x10\x042\xe6\x11\n" +
+	"\x05SPACE\x10\x042\xa2\x1a\n" +
 	"\vMemoService\x12]\n" +
 	"\tListMemos\x12\x1b.memos.api.ListMemosRequest\x1a\x1c.memos.api.ListMemosResponse\"\x15\xdaA\x00\x82\xd3\xe4\x93\x02\f\x12\n" +
 	"/api/memos\x12Y\n" +
@@ -2401,7 +3207,15 @@ const file_api_memo_service_proto_rawDesc = "" +
 	"\x0eListMemoShares\x12 .memos.api.ListMemoSharesRequest\x1a!.memos.api.ListMemoSharesResponse\"-\xdaA\x06parent\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/{parent=memos/*}/shares\x12\x90\x01\n" +
 	"\x0fCreateMemoShare\x12!.memos.api.CreateMemoShareRequest\x1a\x14.memos.api.MemoShare\"D\xdaA\x11parent,memo_share\x82\xd3\xe4\x93\x02*:\n" +
 	"memo_share\"\x1c/api/{parent=memos/*}/shares\x12y\n" +
-	"\x0fDeleteMemoShare\x12!.memos.api.DeleteMemoShareRequest\x1a\x16.google.protobuf.Empty\"+\xdaA\x04name\x82\xd3\xe4\x93\x02\x1e*\x1c/api/{name=memos/*/shares/*}\x12i\n" +
+	"\x0fDeleteMemoShare\x12!.memos.api.DeleteMemoShareRequest\x1a\x16.google.protobuf.Empty\"+\xdaA\x04name\x82\xd3\xe4\x93\x02\x1e*\x1c/api/{name=memos/*/shares/*}\x12z\n" +
+	"\x0fGetMemoReminder\x12!.memos.api.GetMemoReminderRequest\x1a\x17.memos.api.MemoReminder\"+\xdaA\x04name\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/{name=memos/*/reminder}\x12~\n" +
+	"\x11ListMemoReminders\x12#.memos.api.ListMemoRemindersRequest\x1a$.memos.api.ListMemoRemindersResponse\"\x1e\x82\xd3\xe4\x93\x02\x18\x12\x16/api/memos/-/reminders\x12\x97\x01\n" +
+	"\x12UpsertMemoReminder\x12$.memos.api.UpsertMemoReminderRequest\x1a\x17.memos.api.MemoReminder\"B\xdaA\breminder\x82\xd3\xe4\x93\x021:\breminder\x1a%/api/{reminder.name=memos/*/reminder}\x12\x7f\n" +
+	"\x12DeleteMemoReminder\x12$.memos.api.DeleteMemoReminderRequest\x1a\x16.google.protobuf.Empty\"+\xdaA\x04name\x82\xd3\xe4\x93\x02\x1e*\x1c/api/{name=memos/*/reminder}\x12\xb8\x01\n" +
+	"\x1bListMemoReminderOccurrences\x12-.memos.api.ListMemoReminderOccurrencesRequest\x1a..memos.api.ListMemoReminderOccurrencesResponse\":\xdaA\x06parent\x82\xd3\xe4\x93\x02+\x12)/api/{parent=memos/*}/reminderOccurrences\x12\xc4\x01\n" +
+	"\x1cCreateMemoReminderOccurrence\x12..memos.api.CreateMemoReminderOccurrenceRequest\x1a!.memos.api.MemoReminderOccurrence\"Q\xdaA\x11parent,occurrence\x82\xd3\xe4\x93\x027:\n" +
+	"occurrence\")/api/{parent=memos/*}/reminderOccurrences\x12\xa0\x01\n" +
+	"\x1cDeleteMemoReminderOccurrence\x12..memos.api.DeleteMemoReminderOccurrenceRequest\x1a\x16.google.protobuf.Empty\"8\xdaA\x04name\x82\xd3\xe4\x93\x02+*)/api/{name=memos/*/reminderOccurrences/*}\x12i\n" +
 	"\rGetSharedMemo\x12\x1f.memos.api.GetSharedMemoRequest\x1a\x0f.memos.api.Memo\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/shares/{share_token}/memo\x12p\n" +
 	"\x0fGetLinkMetadata\x12!.memos.api.GetLinkMetadataRequest\x1a\x17.memos.api.LinkMetadata\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/memos/-/linkMetadata\x12\x96\x01\n" +
 	"\x14BatchGetLinkMetadata\x12&.memos.api.BatchGetLinkMetadataRequest\x1a'.memos.api.BatchGetLinkMetadataResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/memos/-/linkMetadata:batchGetB\x8f\x01\n" +
@@ -2420,120 +3234,160 @@ func file_api_memo_service_proto_rawDescGZIP() []byte {
 	return file_api_memo_service_proto_rawDescData
 }
 
-var file_api_memo_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_api_memo_service_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
+var file_api_memo_service_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_api_memo_service_proto_msgTypes = make([]protoimpl.MessageInfo, 44)
 var file_api_memo_service_proto_goTypes = []any{
-	(Visibility)(0),                      // 0: memos.api.Visibility
-	(MemoRelation_Type)(0),               // 1: memos.api.MemoRelation.Type
-	(*Memo)(nil),                         // 2: memos.api.Memo
-	(*ListMemosRequest)(nil),             // 3: memos.api.ListMemosRequest
-	(*ListMemosResponse)(nil),            // 4: memos.api.ListMemosResponse
-	(*GetMemoRequest)(nil),               // 5: memos.api.GetMemoRequest
-	(*CreateMemoRequest)(nil),            // 6: memos.api.CreateMemoRequest
-	(*UpdateMemoRequest)(nil),            // 7: memos.api.UpdateMemoRequest
-	(*DeleteMemoRequest)(nil),            // 8: memos.api.DeleteMemoRequest
-	(*Location)(nil),                     // 9: memos.api.Location
-	(*ListMemoAttachmentsRequest)(nil),   // 10: memos.api.ListMemoAttachmentsRequest
-	(*ListMemoAttachmentsResponse)(nil),  // 11: memos.api.ListMemoAttachmentsResponse
-	(*SetMemoAttachmentsRequest)(nil),    // 12: memos.api.SetMemoAttachmentsRequest
-	(*MemoRelation)(nil),                 // 13: memos.api.MemoRelation
-	(*ListMemoRelationsRequest)(nil),     // 14: memos.api.ListMemoRelationsRequest
-	(*ListMemoRelationsResponse)(nil),    // 15: memos.api.ListMemoRelationsResponse
-	(*SetMemoRelationsRequest)(nil),      // 16: memos.api.SetMemoRelationsRequest
-	(*Reaction)(nil),                     // 17: memos.api.Reaction
-	(*ListMemoReactionsRequest)(nil),     // 18: memos.api.ListMemoReactionsRequest
-	(*ListMemoReactionsResponse)(nil),    // 19: memos.api.ListMemoReactionsResponse
-	(*DeleteMemoReactionRequest)(nil),    // 20: memos.api.DeleteMemoReactionRequest
-	(*UpsertMemoReactionRequest)(nil),    // 21: memos.api.UpsertMemoReactionRequest
-	(*MemoShare)(nil),                    // 22: memos.api.MemoShare
-	(*ListMemoSharesRequest)(nil),        // 23: memos.api.ListMemoSharesRequest
-	(*ListMemoSharesResponse)(nil),       // 24: memos.api.ListMemoSharesResponse
-	(*CreateMemoShareRequest)(nil),       // 25: memos.api.CreateMemoShareRequest
-	(*DeleteMemoShareRequest)(nil),       // 26: memos.api.DeleteMemoShareRequest
-	(*GetSharedMemoRequest)(nil),         // 27: memos.api.GetSharedMemoRequest
-	(*LinkMetadata)(nil),                 // 28: memos.api.LinkMetadata
-	(*GetLinkMetadataRequest)(nil),       // 29: memos.api.GetLinkMetadataRequest
-	(*BatchGetLinkMetadataRequest)(nil),  // 30: memos.api.BatchGetLinkMetadataRequest
-	(*BatchGetLinkMetadataResponse)(nil), // 31: memos.api.BatchGetLinkMetadataResponse
-	(*Memo_Property)(nil),                // 32: memos.api.Memo.Property
-	(*MemoRelation_MemoRef)(nil),         // 33: memos.api.MemoRelation.MemoRef
-	(State)(0),                           // 34: memos.api.State
-	(*Attachment)(nil),                   // 35: memos.api.Attachment
-	(*timestamppb.Timestamp)(nil),        // 36: google.protobuf.Timestamp
-	(*fieldmaskpb.FieldMask)(nil),        // 37: google.protobuf.FieldMask
-	(*emptypb.Empty)(nil),                // 38: google.protobuf.Empty
+	(Visibility)(0),                             // 0: memos.api.Visibility
+	(MemoRelation_Type)(0),                      // 1: memos.api.MemoRelation.Type
+	(MemoReminder_Frequency)(0),                 // 2: memos.api.MemoReminder.Frequency
+	(*Memo)(nil),                                // 3: memos.api.Memo
+	(*ListMemosRequest)(nil),                    // 4: memos.api.ListMemosRequest
+	(*ListMemosResponse)(nil),                   // 5: memos.api.ListMemosResponse
+	(*GetMemoRequest)(nil),                      // 6: memos.api.GetMemoRequest
+	(*CreateMemoRequest)(nil),                   // 7: memos.api.CreateMemoRequest
+	(*UpdateMemoRequest)(nil),                   // 8: memos.api.UpdateMemoRequest
+	(*DeleteMemoRequest)(nil),                   // 9: memos.api.DeleteMemoRequest
+	(*Location)(nil),                            // 10: memos.api.Location
+	(*ListMemoAttachmentsRequest)(nil),          // 11: memos.api.ListMemoAttachmentsRequest
+	(*ListMemoAttachmentsResponse)(nil),         // 12: memos.api.ListMemoAttachmentsResponse
+	(*SetMemoAttachmentsRequest)(nil),           // 13: memos.api.SetMemoAttachmentsRequest
+	(*MemoRelation)(nil),                        // 14: memos.api.MemoRelation
+	(*ListMemoRelationsRequest)(nil),            // 15: memos.api.ListMemoRelationsRequest
+	(*ListMemoRelationsResponse)(nil),           // 16: memos.api.ListMemoRelationsResponse
+	(*SetMemoRelationsRequest)(nil),             // 17: memos.api.SetMemoRelationsRequest
+	(*Reaction)(nil),                            // 18: memos.api.Reaction
+	(*ListMemoReactionsRequest)(nil),            // 19: memos.api.ListMemoReactionsRequest
+	(*ListMemoReactionsResponse)(nil),           // 20: memos.api.ListMemoReactionsResponse
+	(*DeleteMemoReactionRequest)(nil),           // 21: memos.api.DeleteMemoReactionRequest
+	(*UpsertMemoReactionRequest)(nil),           // 22: memos.api.UpsertMemoReactionRequest
+	(*MemoShare)(nil),                           // 23: memos.api.MemoShare
+	(*ListMemoSharesRequest)(nil),               // 24: memos.api.ListMemoSharesRequest
+	(*ListMemoSharesResponse)(nil),              // 25: memos.api.ListMemoSharesResponse
+	(*CreateMemoShareRequest)(nil),              // 26: memos.api.CreateMemoShareRequest
+	(*DeleteMemoShareRequest)(nil),              // 27: memos.api.DeleteMemoShareRequest
+	(*MemoReminder)(nil),                        // 28: memos.api.MemoReminder
+	(*MemoReminderOccurrence)(nil),              // 29: memos.api.MemoReminderOccurrence
+	(*GetMemoReminderRequest)(nil),              // 30: memos.api.GetMemoReminderRequest
+	(*ListMemoRemindersRequest)(nil),            // 31: memos.api.ListMemoRemindersRequest
+	(*ListMemoRemindersResponse)(nil),           // 32: memos.api.ListMemoRemindersResponse
+	(*UpsertMemoReminderRequest)(nil),           // 33: memos.api.UpsertMemoReminderRequest
+	(*DeleteMemoReminderRequest)(nil),           // 34: memos.api.DeleteMemoReminderRequest
+	(*ListMemoReminderOccurrencesRequest)(nil),  // 35: memos.api.ListMemoReminderOccurrencesRequest
+	(*ListMemoReminderOccurrencesResponse)(nil), // 36: memos.api.ListMemoReminderOccurrencesResponse
+	(*CreateMemoReminderOccurrenceRequest)(nil), // 37: memos.api.CreateMemoReminderOccurrenceRequest
+	(*DeleteMemoReminderOccurrenceRequest)(nil), // 38: memos.api.DeleteMemoReminderOccurrenceRequest
+	(*GetSharedMemoRequest)(nil),                // 39: memos.api.GetSharedMemoRequest
+	(*LinkMetadata)(nil),                        // 40: memos.api.LinkMetadata
+	(*GetLinkMetadataRequest)(nil),              // 41: memos.api.GetLinkMetadataRequest
+	(*BatchGetLinkMetadataRequest)(nil),         // 42: memos.api.BatchGetLinkMetadataRequest
+	(*BatchGetLinkMetadataResponse)(nil),        // 43: memos.api.BatchGetLinkMetadataResponse
+	(*Memo_Property)(nil),                       // 44: memos.api.Memo.Property
+	(*MemoRelation_MemoRef)(nil),                // 45: memos.api.MemoRelation.MemoRef
+	(*MemoReminder_Recurrence)(nil),             // 46: memos.api.MemoReminder.Recurrence
+	(State)(0),                                  // 47: memos.api.State
+	(*Attachment)(nil),                          // 48: memos.api.Attachment
+	(*timestamppb.Timestamp)(nil),               // 49: google.protobuf.Timestamp
+	(*fieldmaskpb.FieldMask)(nil),               // 50: google.protobuf.FieldMask
+	(*emptypb.Empty)(nil),                       // 51: google.protobuf.Empty
 }
 var file_api_memo_service_proto_depIdxs = []int32{
-	9,  // 0: memos.api.Memo.location:type_name -> memos.api.Location
+	10, // 0: memos.api.Memo.location:type_name -> memos.api.Location
 	0,  // 1: memos.api.Memo.visibility:type_name -> memos.api.Visibility
-	34, // 2: memos.api.Memo.state:type_name -> memos.api.State
-	35, // 3: memos.api.Memo.attachments:type_name -> memos.api.Attachment
-	13, // 4: memos.api.Memo.relations:type_name -> memos.api.MemoRelation
-	17, // 5: memos.api.Memo.reactions:type_name -> memos.api.Reaction
-	32, // 6: memos.api.Memo.property:type_name -> memos.api.Memo.Property
-	36, // 7: memos.api.Memo.create_time:type_name -> google.protobuf.Timestamp
-	36, // 8: memos.api.Memo.update_time:type_name -> google.protobuf.Timestamp
-	34, // 9: memos.api.ListMemosRequest.state:type_name -> memos.api.State
-	2,  // 10: memos.api.ListMemosResponse.memos:type_name -> memos.api.Memo
-	2,  // 11: memos.api.CreateMemoRequest.memo:type_name -> memos.api.Memo
-	2,  // 12: memos.api.UpdateMemoRequest.memo:type_name -> memos.api.Memo
-	37, // 13: memos.api.UpdateMemoRequest.update_mask:type_name -> google.protobuf.FieldMask
-	35, // 14: memos.api.ListMemoAttachmentsResponse.attachments:type_name -> memos.api.Attachment
-	35, // 15: memos.api.SetMemoAttachmentsRequest.attachments:type_name -> memos.api.Attachment
-	33, // 16: memos.api.MemoRelation.memo:type_name -> memos.api.MemoRelation.MemoRef
-	33, // 17: memos.api.MemoRelation.related_memo:type_name -> memos.api.MemoRelation.MemoRef
+	47, // 2: memos.api.Memo.state:type_name -> memos.api.State
+	48, // 3: memos.api.Memo.attachments:type_name -> memos.api.Attachment
+	14, // 4: memos.api.Memo.relations:type_name -> memos.api.MemoRelation
+	18, // 5: memos.api.Memo.reactions:type_name -> memos.api.Reaction
+	44, // 6: memos.api.Memo.property:type_name -> memos.api.Memo.Property
+	49, // 7: memos.api.Memo.create_time:type_name -> google.protobuf.Timestamp
+	49, // 8: memos.api.Memo.update_time:type_name -> google.protobuf.Timestamp
+	47, // 9: memos.api.ListMemosRequest.state:type_name -> memos.api.State
+	3,  // 10: memos.api.ListMemosResponse.memos:type_name -> memos.api.Memo
+	3,  // 11: memos.api.CreateMemoRequest.memo:type_name -> memos.api.Memo
+	3,  // 12: memos.api.UpdateMemoRequest.memo:type_name -> memos.api.Memo
+	50, // 13: memos.api.UpdateMemoRequest.update_mask:type_name -> google.protobuf.FieldMask
+	48, // 14: memos.api.ListMemoAttachmentsResponse.attachments:type_name -> memos.api.Attachment
+	48, // 15: memos.api.SetMemoAttachmentsRequest.attachments:type_name -> memos.api.Attachment
+	45, // 16: memos.api.MemoRelation.memo:type_name -> memos.api.MemoRelation.MemoRef
+	45, // 17: memos.api.MemoRelation.related_memo:type_name -> memos.api.MemoRelation.MemoRef
 	1,  // 18: memos.api.MemoRelation.type:type_name -> memos.api.MemoRelation.Type
-	13, // 19: memos.api.ListMemoRelationsResponse.relations:type_name -> memos.api.MemoRelation
-	13, // 20: memos.api.SetMemoRelationsRequest.relations:type_name -> memos.api.MemoRelation
-	36, // 21: memos.api.Reaction.create_time:type_name -> google.protobuf.Timestamp
-	17, // 22: memos.api.ListMemoReactionsResponse.reactions:type_name -> memos.api.Reaction
-	17, // 23: memos.api.UpsertMemoReactionRequest.reaction:type_name -> memos.api.Reaction
-	36, // 24: memos.api.MemoShare.create_time:type_name -> google.protobuf.Timestamp
-	36, // 25: memos.api.MemoShare.expire_time:type_name -> google.protobuf.Timestamp
-	22, // 26: memos.api.ListMemoSharesResponse.memo_shares:type_name -> memos.api.MemoShare
-	22, // 27: memos.api.CreateMemoShareRequest.memo_share:type_name -> memos.api.MemoShare
-	28, // 28: memos.api.BatchGetLinkMetadataResponse.link_metadata:type_name -> memos.api.LinkMetadata
-	3,  // 29: memos.api.MemoService.ListMemos:input_type -> memos.api.ListMemosRequest
-	5,  // 30: memos.api.MemoService.GetMemo:input_type -> memos.api.GetMemoRequest
-	6,  // 31: memos.api.MemoService.CreateMemo:input_type -> memos.api.CreateMemoRequest
-	7,  // 32: memos.api.MemoService.UpdateMemo:input_type -> memos.api.UpdateMemoRequest
-	8,  // 33: memos.api.MemoService.DeleteMemo:input_type -> memos.api.DeleteMemoRequest
-	10, // 34: memos.api.MemoService.ListMemoAttachments:input_type -> memos.api.ListMemoAttachmentsRequest
-	12, // 35: memos.api.MemoService.SetMemoAttachments:input_type -> memos.api.SetMemoAttachmentsRequest
-	14, // 36: memos.api.MemoService.ListMemoRelations:input_type -> memos.api.ListMemoRelationsRequest
-	16, // 37: memos.api.MemoService.SetMemoRelations:input_type -> memos.api.SetMemoRelationsRequest
-	18, // 38: memos.api.MemoService.ListMemoReactions:input_type -> memos.api.ListMemoReactionsRequest
-	20, // 39: memos.api.MemoService.DeleteMemoReaction:input_type -> memos.api.DeleteMemoReactionRequest
-	21, // 40: memos.api.MemoService.UpsertMemoReaction:input_type -> memos.api.UpsertMemoReactionRequest
-	23, // 41: memos.api.MemoService.ListMemoShares:input_type -> memos.api.ListMemoSharesRequest
-	25, // 42: memos.api.MemoService.CreateMemoShare:input_type -> memos.api.CreateMemoShareRequest
-	26, // 43: memos.api.MemoService.DeleteMemoShare:input_type -> memos.api.DeleteMemoShareRequest
-	27, // 44: memos.api.MemoService.GetSharedMemo:input_type -> memos.api.GetSharedMemoRequest
-	29, // 45: memos.api.MemoService.GetLinkMetadata:input_type -> memos.api.GetLinkMetadataRequest
-	30, // 46: memos.api.MemoService.BatchGetLinkMetadata:input_type -> memos.api.BatchGetLinkMetadataRequest
-	4,  // 47: memos.api.MemoService.ListMemos:output_type -> memos.api.ListMemosResponse
-	2,  // 48: memos.api.MemoService.GetMemo:output_type -> memos.api.Memo
-	2,  // 49: memos.api.MemoService.CreateMemo:output_type -> memos.api.Memo
-	2,  // 50: memos.api.MemoService.UpdateMemo:output_type -> memos.api.Memo
-	38, // 51: memos.api.MemoService.DeleteMemo:output_type -> google.protobuf.Empty
-	11, // 52: memos.api.MemoService.ListMemoAttachments:output_type -> memos.api.ListMemoAttachmentsResponse
-	38, // 53: memos.api.MemoService.SetMemoAttachments:output_type -> google.protobuf.Empty
-	15, // 54: memos.api.MemoService.ListMemoRelations:output_type -> memos.api.ListMemoRelationsResponse
-	38, // 55: memos.api.MemoService.SetMemoRelations:output_type -> google.protobuf.Empty
-	19, // 56: memos.api.MemoService.ListMemoReactions:output_type -> memos.api.ListMemoReactionsResponse
-	38, // 57: memos.api.MemoService.DeleteMemoReaction:output_type -> google.protobuf.Empty
-	17, // 58: memos.api.MemoService.UpsertMemoReaction:output_type -> memos.api.Reaction
-	24, // 59: memos.api.MemoService.ListMemoShares:output_type -> memos.api.ListMemoSharesResponse
-	22, // 60: memos.api.MemoService.CreateMemoShare:output_type -> memos.api.MemoShare
-	38, // 61: memos.api.MemoService.DeleteMemoShare:output_type -> google.protobuf.Empty
-	2,  // 62: memos.api.MemoService.GetSharedMemo:output_type -> memos.api.Memo
-	28, // 63: memos.api.MemoService.GetLinkMetadata:output_type -> memos.api.LinkMetadata
-	31, // 64: memos.api.MemoService.BatchGetLinkMetadata:output_type -> memos.api.BatchGetLinkMetadataResponse
-	47, // [47:65] is the sub-list for method output_type
-	29, // [29:47] is the sub-list for method input_type
-	29, // [29:29] is the sub-list for extension type_name
-	29, // [29:29] is the sub-list for extension extendee
-	0,  // [0:29] is the sub-list for field type_name
+	14, // 19: memos.api.ListMemoRelationsResponse.relations:type_name -> memos.api.MemoRelation
+	14, // 20: memos.api.SetMemoRelationsRequest.relations:type_name -> memos.api.MemoRelation
+	49, // 21: memos.api.Reaction.create_time:type_name -> google.protobuf.Timestamp
+	18, // 22: memos.api.ListMemoReactionsResponse.reactions:type_name -> memos.api.Reaction
+	18, // 23: memos.api.UpsertMemoReactionRequest.reaction:type_name -> memos.api.Reaction
+	49, // 24: memos.api.MemoShare.create_time:type_name -> google.protobuf.Timestamp
+	49, // 25: memos.api.MemoShare.expire_time:type_name -> google.protobuf.Timestamp
+	23, // 26: memos.api.ListMemoSharesResponse.memo_shares:type_name -> memos.api.MemoShare
+	23, // 27: memos.api.CreateMemoShareRequest.memo_share:type_name -> memos.api.MemoShare
+	49, // 28: memos.api.MemoReminder.remind_time:type_name -> google.protobuf.Timestamp
+	49, // 29: memos.api.MemoReminder.dismiss_time:type_name -> google.protobuf.Timestamp
+	46, // 30: memos.api.MemoReminder.recurrence:type_name -> memos.api.MemoReminder.Recurrence
+	49, // 31: memos.api.MemoReminder.next_remind_time:type_name -> google.protobuf.Timestamp
+	49, // 32: memos.api.MemoReminder.create_time:type_name -> google.protobuf.Timestamp
+	49, // 33: memos.api.MemoReminder.update_time:type_name -> google.protobuf.Timestamp
+	49, // 34: memos.api.MemoReminderOccurrence.done_time:type_name -> google.protobuf.Timestamp
+	28, // 35: memos.api.ListMemoRemindersResponse.reminders:type_name -> memos.api.MemoReminder
+	28, // 36: memos.api.UpsertMemoReminderRequest.reminder:type_name -> memos.api.MemoReminder
+	29, // 37: memos.api.ListMemoReminderOccurrencesResponse.occurrences:type_name -> memos.api.MemoReminderOccurrence
+	29, // 38: memos.api.CreateMemoReminderOccurrenceRequest.occurrence:type_name -> memos.api.MemoReminderOccurrence
+	40, // 39: memos.api.BatchGetLinkMetadataResponse.link_metadata:type_name -> memos.api.LinkMetadata
+	2,  // 40: memos.api.MemoReminder.Recurrence.frequency:type_name -> memos.api.MemoReminder.Frequency
+	49, // 41: memos.api.MemoReminder.Recurrence.until_time:type_name -> google.protobuf.Timestamp
+	4,  // 42: memos.api.MemoService.ListMemos:input_type -> memos.api.ListMemosRequest
+	6,  // 43: memos.api.MemoService.GetMemo:input_type -> memos.api.GetMemoRequest
+	7,  // 44: memos.api.MemoService.CreateMemo:input_type -> memos.api.CreateMemoRequest
+	8,  // 45: memos.api.MemoService.UpdateMemo:input_type -> memos.api.UpdateMemoRequest
+	9,  // 46: memos.api.MemoService.DeleteMemo:input_type -> memos.api.DeleteMemoRequest
+	11, // 47: memos.api.MemoService.ListMemoAttachments:input_type -> memos.api.ListMemoAttachmentsRequest
+	13, // 48: memos.api.MemoService.SetMemoAttachments:input_type -> memos.api.SetMemoAttachmentsRequest
+	15, // 49: memos.api.MemoService.ListMemoRelations:input_type -> memos.api.ListMemoRelationsRequest
+	17, // 50: memos.api.MemoService.SetMemoRelations:input_type -> memos.api.SetMemoRelationsRequest
+	19, // 51: memos.api.MemoService.ListMemoReactions:input_type -> memos.api.ListMemoReactionsRequest
+	21, // 52: memos.api.MemoService.DeleteMemoReaction:input_type -> memos.api.DeleteMemoReactionRequest
+	22, // 53: memos.api.MemoService.UpsertMemoReaction:input_type -> memos.api.UpsertMemoReactionRequest
+	24, // 54: memos.api.MemoService.ListMemoShares:input_type -> memos.api.ListMemoSharesRequest
+	26, // 55: memos.api.MemoService.CreateMemoShare:input_type -> memos.api.CreateMemoShareRequest
+	27, // 56: memos.api.MemoService.DeleteMemoShare:input_type -> memos.api.DeleteMemoShareRequest
+	30, // 57: memos.api.MemoService.GetMemoReminder:input_type -> memos.api.GetMemoReminderRequest
+	31, // 58: memos.api.MemoService.ListMemoReminders:input_type -> memos.api.ListMemoRemindersRequest
+	33, // 59: memos.api.MemoService.UpsertMemoReminder:input_type -> memos.api.UpsertMemoReminderRequest
+	34, // 60: memos.api.MemoService.DeleteMemoReminder:input_type -> memos.api.DeleteMemoReminderRequest
+	35, // 61: memos.api.MemoService.ListMemoReminderOccurrences:input_type -> memos.api.ListMemoReminderOccurrencesRequest
+	37, // 62: memos.api.MemoService.CreateMemoReminderOccurrence:input_type -> memos.api.CreateMemoReminderOccurrenceRequest
+	38, // 63: memos.api.MemoService.DeleteMemoReminderOccurrence:input_type -> memos.api.DeleteMemoReminderOccurrenceRequest
+	39, // 64: memos.api.MemoService.GetSharedMemo:input_type -> memos.api.GetSharedMemoRequest
+	41, // 65: memos.api.MemoService.GetLinkMetadata:input_type -> memos.api.GetLinkMetadataRequest
+	42, // 66: memos.api.MemoService.BatchGetLinkMetadata:input_type -> memos.api.BatchGetLinkMetadataRequest
+	5,  // 67: memos.api.MemoService.ListMemos:output_type -> memos.api.ListMemosResponse
+	3,  // 68: memos.api.MemoService.GetMemo:output_type -> memos.api.Memo
+	3,  // 69: memos.api.MemoService.CreateMemo:output_type -> memos.api.Memo
+	3,  // 70: memos.api.MemoService.UpdateMemo:output_type -> memos.api.Memo
+	51, // 71: memos.api.MemoService.DeleteMemo:output_type -> google.protobuf.Empty
+	12, // 72: memos.api.MemoService.ListMemoAttachments:output_type -> memos.api.ListMemoAttachmentsResponse
+	51, // 73: memos.api.MemoService.SetMemoAttachments:output_type -> google.protobuf.Empty
+	16, // 74: memos.api.MemoService.ListMemoRelations:output_type -> memos.api.ListMemoRelationsResponse
+	51, // 75: memos.api.MemoService.SetMemoRelations:output_type -> google.protobuf.Empty
+	20, // 76: memos.api.MemoService.ListMemoReactions:output_type -> memos.api.ListMemoReactionsResponse
+	51, // 77: memos.api.MemoService.DeleteMemoReaction:output_type -> google.protobuf.Empty
+	18, // 78: memos.api.MemoService.UpsertMemoReaction:output_type -> memos.api.Reaction
+	25, // 79: memos.api.MemoService.ListMemoShares:output_type -> memos.api.ListMemoSharesResponse
+	23, // 80: memos.api.MemoService.CreateMemoShare:output_type -> memos.api.MemoShare
+	51, // 81: memos.api.MemoService.DeleteMemoShare:output_type -> google.protobuf.Empty
+	28, // 82: memos.api.MemoService.GetMemoReminder:output_type -> memos.api.MemoReminder
+	32, // 83: memos.api.MemoService.ListMemoReminders:output_type -> memos.api.ListMemoRemindersResponse
+	28, // 84: memos.api.MemoService.UpsertMemoReminder:output_type -> memos.api.MemoReminder
+	51, // 85: memos.api.MemoService.DeleteMemoReminder:output_type -> google.protobuf.Empty
+	36, // 86: memos.api.MemoService.ListMemoReminderOccurrences:output_type -> memos.api.ListMemoReminderOccurrencesResponse
+	29, // 87: memos.api.MemoService.CreateMemoReminderOccurrence:output_type -> memos.api.MemoReminderOccurrence
+	51, // 88: memos.api.MemoService.DeleteMemoReminderOccurrence:output_type -> google.protobuf.Empty
+	3,  // 89: memos.api.MemoService.GetSharedMemo:output_type -> memos.api.Memo
+	40, // 90: memos.api.MemoService.GetLinkMetadata:output_type -> memos.api.LinkMetadata
+	43, // 91: memos.api.MemoService.BatchGetLinkMetadata:output_type -> memos.api.BatchGetLinkMetadataResponse
+	67, // [67:92] is the sub-list for method output_type
+	42, // [42:67] is the sub-list for method input_type
+	42, // [42:42] is the sub-list for extension type_name
+	42, // [42:42] is the sub-list for extension extendee
+	0,  // [0:42] is the sub-list for field type_name
 }
 
 func init() { file_api_memo_service_proto_init() }
@@ -2545,13 +3399,15 @@ func file_api_memo_service_proto_init() {
 	file_api_common_proto_init()
 	file_api_memo_service_proto_msgTypes[0].OneofWrappers = []any{}
 	file_api_memo_service_proto_msgTypes[20].OneofWrappers = []any{}
+	file_api_memo_service_proto_msgTypes[25].OneofWrappers = []any{}
+	file_api_memo_service_proto_msgTypes[43].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_memo_service_proto_rawDesc), len(file_api_memo_service_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   32,
+			NumEnums:      3,
+			NumMessages:   44,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

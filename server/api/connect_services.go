@@ -501,6 +501,62 @@ func (s *ConnectServiceHandler) DeleteMemoShare(ctx context.Context, req *connec
 	return connect.NewResponse(resp), nil
 }
 
+func (s *ConnectServiceHandler) GetMemoReminder(ctx context.Context, req *connect.Request[apipb.GetMemoReminderRequest]) (*connect.Response[apipb.MemoReminder], error) {
+	resp, err := s.APIService.GetMemoReminder(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) ListMemoReminders(ctx context.Context, req *connect.Request[apipb.ListMemoRemindersRequest]) (*connect.Response[apipb.ListMemoRemindersResponse], error) {
+	resp, err := s.APIService.ListMemoReminders(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpsertMemoReminder(ctx context.Context, req *connect.Request[apipb.UpsertMemoReminderRequest]) (*connect.Response[apipb.MemoReminder], error) {
+	resp, err := s.APIService.UpsertMemoReminder(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) DeleteMemoReminder(ctx context.Context, req *connect.Request[apipb.DeleteMemoReminderRequest]) (*connect.Response[emptypb.Empty], error) {
+	resp, err := s.APIService.DeleteMemoReminder(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) ListMemoReminderOccurrences(ctx context.Context, req *connect.Request[apipb.ListMemoReminderOccurrencesRequest]) (*connect.Response[apipb.ListMemoReminderOccurrencesResponse], error) {
+	resp, err := s.APIService.ListMemoReminderOccurrences(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) CreateMemoReminderOccurrence(ctx context.Context, req *connect.Request[apipb.CreateMemoReminderOccurrenceRequest]) (*connect.Response[apipb.MemoReminderOccurrence], error) {
+	resp, err := s.APIService.CreateMemoReminderOccurrence(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) DeleteMemoReminderOccurrence(ctx context.Context, req *connect.Request[apipb.DeleteMemoReminderOccurrenceRequest]) (*connect.Response[emptypb.Empty], error) {
+	resp, err := s.APIService.DeleteMemoReminderOccurrence(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
 func (s *ConnectServiceHandler) GetSharedMemo(ctx context.Context, req *connect.Request[apipb.GetSharedMemoRequest]) (*connect.Response[apipb.Memo], error) {
 	resp, err := s.APIService.GetSharedMemo(ctx, req.Msg)
 	if err != nil {
