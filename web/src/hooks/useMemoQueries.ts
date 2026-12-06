@@ -34,6 +34,7 @@ export const memoKeys = {
   details: () => [...memoKeys.all, "detail"] as const,
   detail: (name: string) => [...memoKeys.details(), name] as const,
   comments: (name: string) => [...memoKeys.all, "comments", name] as const,
+  versions: (name: string) => [...memoKeys.all, "versions", name] as const,
   lookup: (name: string) => [...memoKeys.all, "lookup", name] as const,
   linkMetadata: (url: string) => [...memoKeys.all, "linkMetadata", url] as const,
 };
@@ -604,5 +605,15 @@ export function useInfiniteMemoComments(name: string, options?: { enabled?: bool
     select: (data) => data.pages.flatMap((page) => page.memos),
     enabled: options?.enabled ?? true,
     staleTime: 1000 * 60, // 1 minute
+  });
+}
+
+export function useMemoVersions(name: string, options?: { enabled?: boolean }) {
+  return useQuery({
+    queryKey: memoKeys.versions(name),
+    queryFn: async ({ signal }) => {
+      return memoServiceClient.listMemoVersions({ parent: name }, { signal });
+    },
+    enabled: options?.enabled ?? true,
   });
 }
