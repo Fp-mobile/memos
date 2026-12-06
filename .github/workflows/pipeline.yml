@@ -1,0 +1,265 @@
+# The team's CI/CD pipeline: install → lint → docs and test → build → deploy.
+#
+# Pull requests run every stage up to build, without publishing or deploying. A push to main
+# also publishes the image to GHCR and deploys it to each team member's EC2 server, through
+# the self-hosted runner installed there. The repository variable DEPLOY_RUNNERS lists those
+# runners' labels as JSON, for example ["ec2-serena", "ec2-rohina"]. Setup: docs/deploy/ec2.md.
+name: Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # Both actions restore their caches, which the later stages reuse.
+      - name: Setup Go
+        uses: ./.github/actions/setup-go
+
+      - name: Download Go modules
+        run: go mod download && go mod verify
+
+      - name: Setup web and install dependencies
+        uses: ./.github/actions/setup-web
+
+  lint:
+    name: Lint
+    needs: install
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Go
+        uses: ./.github/actions/setup-go
+
+      - name: Verify go.mod is tidy
+        run: |
+          go mod tidy
+          git diff --exit-code
+
+      - name: Verify go fix
+        run: go fix -diff ./...
+
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.14.0
+          args: --timeout=5m
+
+      - name: Setup web
+        uses: ./.github/actions/setup-web
+
+      - name: Type check and Biome
+        working-directory: web
+        run: pnpm lint
+
+      - name: Setup buf
+        uses: bufbuild/buf-setup-action@v1
+        with:
+          github_token: ${{ github.token }}
+
+      - name: Lint and format-check protos
+        working-directory: proto
+        run: |
+          buf lint
+          buf format --diff --exit-code
+
+  docs:
+    name: Docs
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      # The API reference is generated from the comments in proto/api/*.proto, through the
+      # OpenAPI file buf generates, so it documents every route, the reminder routes included.
+      - name: Generate API reference
+        run: |
+          mkdir -p site
+          npx --yes @redocly/cli@1 build-docs proto/gen/openapi.yaml --output site/index.html \
+            --title "Memos API reference"
+
+      - name: Add the feature design
+        run: cp docs/design/memo-reminders.md site/
+
+      - name: Upload documentation
+        uses: actions/upload-artifact@v6
+        with:
+          name: documentation
+          path: site/
+
+  test:
+    name: Test (${{ matrix.group }})
+    needs: lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [feature, store, server, internal, other, web]
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Go
+        if: matrix.group != 'web'
+        uses: ./.github/actions/setup-go
+
+      - name: Setup web
+        if: matrix.group == 'web' || matrix.group == 'feature'
+        uses: ./.github/actions/setup-web
+
+      # gotestsum runs go test and writes each test case to a JUnit XML file.
+      - name: Run tests
+        env:
+          GOTESTSUM: go run gotest.tools/gotestsum@v1.12.0 --format testname
+        run: |
+          mkdir -p test-results
+          case "${{ matrix.group }}" in
+            feature)
+              # The memo reminder feature: schedule and notification rules, storage, and the API.
+              DRIVER=sqlite $GOTESTSUM --junitfile test-results/feature-go.xml -- \
+                -run 'MemoReminder|DueOccurrence|Schedule|Normalize|CanManage|ParseDate' \
+                ./core/memoreminder/ ./store/test/ ./server/api/test/
+              (cd web && pnpm exec vitest run tests/memo-reminder.test.ts \
+                --reporter=default --reporter=junit --outputFile.junit=../test-results/feature-web.xml)
+              ;;
+            store)
+              # Every database target: SQLite, MySQL, MariaDB and PostgreSQL (through Testcontainers).
+              DRIVER= $GOTESTSUM --junitfile test-results/store.xml -- ./store/...
+              ;;
+            server)
+              $GOTESTSUM --junitfile test-results/server.xml -- -race ./server/...
+              ;;
+            internal)
+              $GOTESTSUM --junitfile test-results/internal.xml -- -race ./internal/...
+              ;;
+            other)
+              $GOTESTSUM --junitfile test-results/other.xml -- -race \
+                ./cmd/... ./core/... ./markdown/... ./filter/... ./provider/... ./proto/...
+              ;;
+            web)
+              (cd web && pnpm exec vitest run \
+                --reporter=default --reporter=junit --outputFile.junit=../test-results/web.xml)
+              ;;
+          esac
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-results-${{ matrix.group }}
+          path: test-results/
+
+  build:
+    name: Build
+    needs: [docs, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup web
+        uses: ./.github/actions/setup-web
+
+      # go:embed bakes this build into the server binary.
+      - name: Build the web app into the server
+        working-directory: web
+        run: pnpm release
+
+      - name: Name the image
+        id: image
+        run: |
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+          echo "version=$(bash scripts/release_version.sh development-version)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GitHub Container Registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # A pull request builds the image to prove it builds; only main publishes it.
+      - name: Build and publish the image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./scripts/Dockerfile
+          platforms: linux/amd64
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.image.outputs.image }}
+          build-args: |
+            VERSION=${{ steps.image.outputs.version }}
+            COMMIT=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy (${{ matrix.runner }})
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DEPLOY_RUNNERS != ''
+    runs-on: [self-hosted, linux, x64, "${{ matrix.runner }}"]
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-${{ matrix.runner }}
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJSON(vars.DEPLOY_RUNNERS || '["none"]') }}
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Deploy to EC2
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MEMOS_IMAGE: ${{ needs.build.outputs.image }}
+        run: |
+          set -euo pipefail
+          deploy_dir="$HOME/memos-deploy"
+          mkdir -p "$deploy_dir"
+          cp scripts/compose.deploy.yaml "$deploy_dir/"
+          cd "$deploy_dir"
+          printf 'MEMOS_IMAGE=%s\n' "$MEMOS_IMAGE" > .env
+
+          # Log in with a throwaway config, so the token never stays on the server.
+          docker_config="$(mktemp -d)"
+          trap 'sudo -n rm -f -- "$docker_config/config.json"; rmdir -- "$docker_config"' EXIT
+          printf '%s' "$GHCR_TOKEN" | sudo -n docker --config "$docker_config" \
+            login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          sudo -n docker --config "$docker_config" compose -f compose.deploy.yaml \
+            up -d --pull always --wait --wait-timeout 120
+          curl -fsS --retry 5 --retry-all-errors http://127.0.0.1/healthz
+          echo "Deployed $MEMOS_IMAGE"
