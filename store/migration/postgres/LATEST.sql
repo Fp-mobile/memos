@@ -170,6 +170,13 @@ CREATE TABLE memo_reminder_occurrence (
   FOREIGN KEY (reminder_id) REFERENCES memo_reminder(id) ON DELETE CASCADE
 );
 
+-- memo_reminder_notification
+CREATE TABLE memo_reminder_notification (
+  reminder_id INTEGER NOT NULL PRIMARY KEY,
+  notified_ts BIGINT  NOT NULL,
+  FOREIGN KEY (reminder_id) REFERENCES memo_reminder(id) ON DELETE CASCADE
+);
+
 -- user_identity
 CREATE TABLE user_identity (
   id         SERIAL  PRIMARY KEY,

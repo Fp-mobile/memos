@@ -26,6 +26,9 @@ type MemoReminder struct {
 
 	CreatedTs int64
 	UpdatedTs int64
+	// NotifiedTs is the due time of the last occurrence a notification was sent
+	// for, or nil when none was. It is read only; see ClaimMemoReminderNotification.
+	NotifiedTs *int64
 }
 
 // FindMemoReminder is used to filter reminders in list queries.
@@ -101,6 +104,16 @@ func (s *Store) DeleteMemoReminder(ctx context.Context, delete *DeleteMemoRemind
 		return errors.New("memo reminder deletion requires id or memo")
 	}
 	return s.driver.DeleteMemoReminder(ctx, delete)
+}
+
+// ClaimMemoReminderNotification records that the occurrence due at dueTs is
+// being notified. It reports false when that occurrence, or a later one, was
+// already claimed, so each occurrence is notified once.
+func (s *Store) ClaimMemoReminderNotification(ctx context.Context, id int32, dueTs int64) (bool, error) {
+	if id <= 0 || dueTs <= 0 {
+		return false, errors.New("memo reminder notification claim requires reminder and due time")
+	}
+	return s.driver.ClaimMemoReminderNotification(ctx, id, dueTs)
 }
 
 // CreateMemoReminderOccurrence marks an occurrence done. Marking it twice is not an error.

@@ -25,6 +25,26 @@ func (d *DB) UpsertMemoReminder(ctx context.Context, upsert *store.MemoReminder)
 	return upsert, nil
 }
 
+func (d *DB) ClaimMemoReminderNotification(ctx context.Context, id int32, dueTs int64) (bool, error) {
+	result, err := d.db.ExecContext(ctx,
+		"INSERT INTO memo_reminder_notification (reminder_id, notified_ts) VALUES ($1, $2) ON CONFLICT (reminder_id) DO NOTHING",
+		id, dueTs)
+	if err != nil {
+		return false, err
+	}
+	if rows, err := result.RowsAffected(); err != nil || rows > 0 {
+		return rows > 0, err
+	}
+	result, err = d.db.ExecContext(ctx,
+		"UPDATE memo_reminder_notification SET notified_ts = $1 WHERE reminder_id = $2 AND notified_ts < $1",
+		dueTs, id)
+	if err != nil {
+		return false, err
+	}
+	rows, err := result.RowsAffected()
+	return rows > 0, err
+}
+
 func (d *DB) ListMemoReminders(ctx context.Context, find *store.FindMemoReminder) ([]*store.MemoReminder, error) {
 	where, args := []string{"1 = 1"}, []any{}
 
@@ -50,8 +70,10 @@ func (d *DB) ListMemoReminders(ctx context.Context, find *store.FindMemoReminder
 			recurrence_weekdays,
 			recurrence_until_ts,
 			created_ts,
-			updated_ts
+			updated_ts,
+			memo_reminder_notification.notified_ts
 		FROM memo_reminder
+		LEFT JOIN memo_reminder_notification ON memo_reminder_notification.reminder_id = memo_reminder.id
 		WHERE `+strings.Join(where, " AND ")+`
 		ORDER BY remind_ts ASC`, args...)
 	if err != nil {
@@ -74,6 +96,7 @@ func (d *DB) ListMemoReminders(ctx context.Context, find *store.FindMemoReminder
 			&reminder.RecurrenceUntilTs,
 			&reminder.CreatedTs,
 			&reminder.UpdatedTs,
+			&reminder.NotifiedTs,
 		); err != nil {
 			return nil, err
 		}

@@ -216,6 +216,11 @@ func (s *Schedule) CheckCompletable(date time.Time, now time.Time) error {
 	return nil
 }
 
+// LocalDate returns the date of t in the reminder's time zone, in DateLayout form.
+func (s *Schedule) LocalDate(t time.Time) string {
+	return t.In(s.loc).Format(DateLayout)
+}
+
 // at returns the instant of the occurrence on a local date.
 func (s *Schedule) at(date time.Time) time.Time {
 	return time.Date(date.Year(), date.Month(), date.Day(), s.start.Hour(), s.start.Minute(), s.start.Second(), 0, s.loc)
@@ -239,7 +244,7 @@ func civilDate(t time.Time) time.Time {
 }
 
 func daysIn(year int, month time.Month) int {
-	return time.Date(year, month+1, 0, 0, 0, 0, 0, time.UTC).Day()
+	return time.Date(year, month+1, 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, -1).Day()
 }
 
 func isoWeekday(weekday time.Weekday) int {

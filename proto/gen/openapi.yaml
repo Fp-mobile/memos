@@ -6064,6 +6064,7 @@ components:
                         - MEMO_COMMENT
                         - MEMO_MENTION
                         - SPACE_INVITATION
+                        - MEMO_REMINDER
                     type: string
                     description: Output only. The type of the notification.
                     format: enum
@@ -6082,6 +6083,11 @@ components:
                     allOf:
                         - $ref: '#/components/schemas/UserNotification_SpaceInvitationPayload'
                     description: Output only. Details of a SPACE_INVITATION notification.
+                memoReminder:
+                    readOnly: true
+                    allOf:
+                        - $ref: '#/components/schemas/UserNotification_MemoReminderPayload'
+                    description: Output only. Details of a MEMO_REMINDER notification.
                 status:
                     enum:
                         - STATUS_UNSPECIFIED
@@ -6136,6 +6142,22 @@ components:
                     type: string
                     description: Preview text of the related parent memo.
             description: MemoMentionPayload holds the details of a MEMO_MENTION notification.
+        UserNotification_MemoReminderPayload:
+            type: object
+            properties:
+                memo:
+                    type: string
+                    description: |-
+                        The memo the reminder is set on.
+                         Format: memos/{memo}
+                memoSnippet:
+                    type: string
+                    description: Preview text of the memo.
+                remindTime:
+                    type: string
+                    description: The occurrence that came due.
+                    format: date-time
+            description: MemoReminderPayload holds the details of a MEMO_REMINDER notification.
         UserNotification_SpaceInvitationPayload:
             type: object
             properties:

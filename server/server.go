@@ -15,6 +15,7 @@ import (
 	"github.com/pkg/errors"
 
 	"github.com/usememos/memos/core/memopayload"
+	"github.com/usememos/memos/core/memoreminder"
 	"github.com/usememos/memos/internal/clientip"
 	"github.com/usememos/memos/internal/httphandler"
 	"github.com/usememos/memos/internal/profile"
@@ -165,7 +166,8 @@ func (s *Server) Start() error {
 	return nil
 }
 
-// startBackgroundJobs runs one-off data jobs that must not delay serving.
+// startBackgroundJobs runs data jobs that must not delay serving, and the
+// memo reminder notifier.
 func (s *Server) startBackgroundJobs() {
 	ctx, cancel := context.WithCancel(context.Background())
 	s.backgroundCancel = cancel
@@ -174,6 +176,11 @@ func (s *Server) startBackgroundJobs() {
 		if err := runner.Backfill(ctx); err != nil && ctx.Err() == nil {
 			slog.Error("failed to rebuild memo payloads; retrying on next start", slog.String("error", err.Error()))
 		}
+	})
+	// Reminders that come due land in their creator's inbox.
+	notifier := memoreminder.NewNotifier(s.Store)
+	s.backgroundJobs.Go(func() {
+		notifier.Run(ctx)
 	})
 }
 

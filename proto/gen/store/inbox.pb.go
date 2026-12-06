@@ -31,6 +31,8 @@ const (
 	InboxMessage_MEMO_MENTION InboxMessage_Type = 2
 	// Space invitation notification.
 	InboxMessage_SPACE_INVITATION InboxMessage_Type = 3
+	// Memo reminder notification.
+	InboxMessage_MEMO_REMINDER InboxMessage_Type = 4
 )
 
 // Enum value maps for InboxMessage_Type.
@@ -40,12 +42,14 @@ var (
 		1: "MEMO_COMMENT",
 		2: "MEMO_MENTION",
 		3: "SPACE_INVITATION",
+		4: "MEMO_REMINDER",
 	}
 	InboxMessage_Type_value = map[string]int32{
 		"TYPE_UNSPECIFIED": 0,
 		"MEMO_COMMENT":     1,
 		"MEMO_MENTION":     2,
 		"SPACE_INVITATION": 3,
+		"MEMO_REMINDER":    4,
 	}
 )
 
@@ -85,6 +89,7 @@ type InboxMessage struct {
 	//	*InboxMessage_MemoComment
 	//	*InboxMessage_MemoMention
 	//	*InboxMessage_SpaceInvitation
+	//	*InboxMessage_MemoReminder
 	Payload       isInboxMessage_Payload `protobuf_oneof:"payload"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -161,6 +166,15 @@ func (x *InboxMessage) GetSpaceInvitation() *InboxMessage_SpaceInvitationPayload
 	return nil
 }
 
+func (x *InboxMessage) GetMemoReminder() *InboxMessage_MemoReminderPayload {
+	if x != nil {
+		if x, ok := x.Payload.(*InboxMessage_MemoReminder); ok {
+			return x.MemoReminder
+		}
+	}
+	return nil
+}
+
 type isInboxMessage_Payload interface {
 	isInboxMessage_Payload()
 }
@@ -177,11 +191,17 @@ type InboxMessage_SpaceInvitation struct {
 	SpaceInvitation *InboxMessage_SpaceInvitationPayload `protobuf:"bytes,4,opt,name=space_invitation,json=spaceInvitation,proto3,oneof"`
 }
 
+type InboxMessage_MemoReminder struct {
+	MemoReminder *InboxMessage_MemoReminderPayload `protobuf:"bytes,5,opt,name=memo_reminder,json=memoReminder,proto3,oneof"`
+}
+
 func (*InboxMessage_MemoComment) isInboxMessage_Payload() {}
 
 func (*InboxMessage_MemoMention) isInboxMessage_Payload() {}
 
 func (*InboxMessage_SpaceInvitation) isInboxMessage_Payload() {}
+
+func (*InboxMessage_MemoReminder) isInboxMessage_Payload() {}
 
 type InboxMessage_MemoCommentPayload struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -333,16 +353,71 @@ func (x *InboxMessage_SpaceInvitationPayload) GetSpaceId() int32 {
 	return 0
 }
 
+type InboxMessage_MemoReminderPayload struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The memo the reminder belongs to.
+	MemoId int32 `protobuf:"varint,1,opt,name=memo_id,json=memoId,proto3" json:"memo_id,omitempty"`
+	// The occurrence that came due, in unix seconds.
+	RemindTs      int64 `protobuf:"varint,2,opt,name=remind_ts,json=remindTs,proto3" json:"remind_ts,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InboxMessage_MemoReminderPayload) Reset() {
+	*x = InboxMessage_MemoReminderPayload{}
+	mi := &file_store_inbox_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InboxMessage_MemoReminderPayload) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InboxMessage_MemoReminderPayload) ProtoMessage() {}
+
+func (x *InboxMessage_MemoReminderPayload) ProtoReflect() protoreflect.Message {
+	mi := &file_store_inbox_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InboxMessage_MemoReminderPayload.ProtoReflect.Descriptor instead.
+func (*InboxMessage_MemoReminderPayload) Descriptor() ([]byte, []int) {
+	return file_store_inbox_proto_rawDescGZIP(), []int{0, 3}
+}
+
+func (x *InboxMessage_MemoReminderPayload) GetMemoId() int32 {
+	if x != nil {
+		return x.MemoId
+	}
+	return 0
+}
+
+func (x *InboxMessage_MemoReminderPayload) GetRemindTs() int64 {
+	if x != nil {
+		return x.RemindTs
+	}
+	return 0
+}
+
 var File_store_inbox_proto protoreflect.FileDescriptor
 
 const file_store_inbox_proto_rawDesc = "" +
 	"\n" +
-	"\x11store/inbox.proto\x12\vmemos.store\"\x8d\x05\n" +
+	"\x11store/inbox.proto\x12\vmemos.store\"\xc3\x06\n" +
 	"\fInboxMessage\x122\n" +
 	"\x04type\x18\x01 \x01(\x0e2\x1e.memos.store.InboxMessage.TypeR\x04type\x12Q\n" +
 	"\fmemo_comment\x18\x02 \x01(\v2,.memos.store.InboxMessage.MemoCommentPayloadH\x00R\vmemoComment\x12Q\n" +
 	"\fmemo_mention\x18\x03 \x01(\v2,.memos.store.InboxMessage.MemoMentionPayloadH\x00R\vmemoMention\x12]\n" +
-	"\x10space_invitation\x18\x04 \x01(\v20.memos.store.InboxMessage.SpaceInvitationPayloadH\x00R\x0fspaceInvitation\x1aU\n" +
+	"\x10space_invitation\x18\x04 \x01(\v20.memos.store.InboxMessage.SpaceInvitationPayloadH\x00R\x0fspaceInvitation\x12T\n" +
+	"\rmemo_reminder\x18\x05 \x01(\v2-.memos.store.InboxMessage.MemoReminderPayloadH\x00R\fmemoReminder\x1aU\n" +
 	"\x12MemoCommentPayload\x12\x17\n" +
 	"\amemo_id\x18\x01 \x01(\x05R\x06memoId\x12&\n" +
 	"\x0frelated_memo_id\x18\x02 \x01(\x05R\rrelatedMemoId\x1aU\n" +
@@ -350,12 +425,16 @@ const file_store_inbox_proto_rawDesc = "" +
 	"\amemo_id\x18\x01 \x01(\x05R\x06memoId\x12&\n" +
 	"\x0frelated_memo_id\x18\x02 \x01(\x05R\rrelatedMemoId\x1a3\n" +
 	"\x16SpaceInvitationPayload\x12\x19\n" +
-	"\bspace_id\x18\x01 \x01(\x05R\aspaceId\"V\n" +
+	"\bspace_id\x18\x01 \x01(\x05R\aspaceId\x1aK\n" +
+	"\x13MemoReminderPayload\x12\x17\n" +
+	"\amemo_id\x18\x01 \x01(\x05R\x06memoId\x12\x1b\n" +
+	"\tremind_ts\x18\x02 \x01(\x03R\bremindTs\"i\n" +
 	"\x04Type\x12\x14\n" +
 	"\x10TYPE_UNSPECIFIED\x10\x00\x12\x10\n" +
 	"\fMEMO_COMMENT\x10\x01\x12\x10\n" +
 	"\fMEMO_MENTION\x10\x02\x12\x14\n" +
-	"\x10SPACE_INVITATION\x10\x03B\t\n" +
+	"\x10SPACE_INVITATION\x10\x03\x12\x11\n" +
+	"\rMEMO_REMINDER\x10\x04B\t\n" +
 	"\apayloadB\x95\x01\n" +
 	"\x0fcom.memos.storeB\n" +
 	"InboxProtoP\x01Z)github.com/usememos/memos/proto/gen/store\xa2\x02\x03MSX\xaa\x02\vMemos.Store\xca\x02\vMemos\\Store\xe2\x02\x17Memos\\Store\\GPBMetadata\xea\x02\fMemos::Storeb\x06proto3"
@@ -373,24 +452,26 @@ func file_store_inbox_proto_rawDescGZIP() []byte {
 }
 
 var file_store_inbox_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_store_inbox_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_store_inbox_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_store_inbox_proto_goTypes = []any{
 	(InboxMessage_Type)(0),                      // 0: memos.store.InboxMessage.Type
 	(*InboxMessage)(nil),                        // 1: memos.store.InboxMessage
 	(*InboxMessage_MemoCommentPayload)(nil),     // 2: memos.store.InboxMessage.MemoCommentPayload
 	(*InboxMessage_MemoMentionPayload)(nil),     // 3: memos.store.InboxMessage.MemoMentionPayload
 	(*InboxMessage_SpaceInvitationPayload)(nil), // 4: memos.store.InboxMessage.SpaceInvitationPayload
+	(*InboxMessage_MemoReminderPayload)(nil),    // 5: memos.store.InboxMessage.MemoReminderPayload
 }
 var file_store_inbox_proto_depIdxs = []int32{
 	0, // 0: memos.store.InboxMessage.type:type_name -> memos.store.InboxMessage.Type
 	2, // 1: memos.store.InboxMessage.memo_comment:type_name -> memos.store.InboxMessage.MemoCommentPayload
 	3, // 2: memos.store.InboxMessage.memo_mention:type_name -> memos.store.InboxMessage.MemoMentionPayload
 	4, // 3: memos.store.InboxMessage.space_invitation:type_name -> memos.store.InboxMessage.SpaceInvitationPayload
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	5, // 4: memos.store.InboxMessage.memo_reminder:type_name -> memos.store.InboxMessage.MemoReminderPayload
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_store_inbox_proto_init() }
@@ -402,6 +483,7 @@ func file_store_inbox_proto_init() {
 		(*InboxMessage_MemoComment)(nil),
 		(*InboxMessage_MemoMention)(nil),
 		(*InboxMessage_SpaceInvitation)(nil),
+		(*InboxMessage_MemoReminder)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -409,7 +491,7 @@ func file_store_inbox_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_store_inbox_proto_rawDesc), len(file_store_inbox_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   4,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

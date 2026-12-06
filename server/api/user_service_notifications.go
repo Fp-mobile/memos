@@ -272,6 +272,10 @@ func collectInboxMemoIDs(inboxes []*store.Inbox) []int32 {
 					memoIDs = append(memoIDs, payload.RelatedMemoId)
 				}
 			}
+		case storepb.InboxMessage_MEMO_REMINDER:
+			if payload := inbox.Message.GetMemoReminder(); payload != nil && payload.MemoId > 0 {
+				memoIDs = append(memoIDs, payload.MemoId)
+			}
 		default:
 			// Ignore notification types without memo references.
 		}
@@ -337,6 +341,18 @@ func (s *APIService) convertInboxToUserNotificationWithUsersAndMemos(ctx context
 				notification.Payload = &apipb.UserNotification_MemoMention{
 					MemoMention: payload,
 				}
+			}
+		case storepb.InboxMessage_MEMO_REMINDER:
+			payload, err := s.convertMemoReminderNotificationPayload(inbox.Message, memosByID)
+			if err != nil {
+				return nil, err
+			}
+			if payload == nil {
+				return nil, nil
+			}
+			notification.Type = apipb.UserNotification_MEMO_REMINDER
+			notification.Payload = &apipb.UserNotification_MemoReminder{
+				MemoReminder: payload,
 			}
 		case storepb.InboxMessage_SPACE_INVITATION:
 			payload := convertSpaceInvitationNotificationPayload(inbox, viewer, spaceContext)
@@ -408,6 +424,12 @@ func (s *APIService) canAccessNotification(ctx context.Context, viewer *store.Us
 			return canReadMemo, err
 		}
 		return check(payload.RelatedMemoId)
+	case storepb.InboxMessage_MEMO_REMINDER:
+		payload := inbox.Message.GetMemoReminder()
+		if payload == nil {
+			return false, nil
+		}
+		return check(payload.MemoId)
 	case storepb.InboxMessage_SPACE_INVITATION:
 		space, _, state := spaceContext.resolve(inbox.Message.GetSpaceInvitation().GetSpaceId())
 		return space != nil && state != apipb.UserNotification_SpaceInvitationPayload_STATE_UNSPECIFIED, nil
@@ -484,4 +506,24 @@ func (s *APIService) convertMemoMentionNotificationPayload(message *storepb.Inbo
 	}
 
 	return payload, nil
+}
+
+func (s *APIService) convertMemoReminderNotificationPayload(message *storepb.InboxMessage, memosByID map[int32]*store.Memo) (*apipb.UserNotification_MemoReminderPayload, error) {
+	memoReminder := message.GetMemoReminder()
+	if memoReminder == nil {
+		return nil, nil
+	}
+	memo := memosByID[memoReminder.MemoId]
+	if memo == nil {
+		return nil, nil
+	}
+	memoSnippet, err := s.memoNotificationSnippet(memo)
+	if err != nil {
+		return nil, errors.Wrap(err, "failed to get reminder memo snippet")
+	}
+	return &apipb.UserNotification_MemoReminderPayload{
+		Memo:        fmt.Sprintf("%s%s", MemoNamePrefix, memo.UID),
+		MemoSnippet: memoSnippet,
+		RemindTime:  timestamppb.New(time.Unix(memoReminder.RemindTs, 0)),
+	}, nil
 }

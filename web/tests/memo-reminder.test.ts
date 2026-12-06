@@ -2,7 +2,9 @@ import { create } from "@bufbuild/protobuf";
 import { timestampFromDate } from "@bufbuild/protobuf/wkt";
 import { describe, expect, it } from "vitest";
 import { formatDateInTimeZone, occursToday } from "@/hooks/useMemoReminderQueries";
+import { isFreshReminder } from "@/lib/reminder-alerts";
 import { MemoReminder_Frequency, MemoReminder_RecurrenceSchema, MemoReminderSchema } from "@/types/proto/api/memo_service_pb";
+import { UserNotification_Status, UserNotification_Type, UserNotificationSchema } from "@/types/proto/api/user_service_pb";
 
 // 2027-01-31 13:30 UTC is 08:30 on Sunday 31 January in Toronto.
 const start = new Date(Date.UTC(2027, 0, 31, 13, 30));
@@ -62,5 +64,30 @@ describe("occursToday", () => {
     const ending = reminder({ frequency: MemoReminder_Frequency.DAILY, until: new Date(Date.UTC(2027, 1, 2, 0, 0)) });
     expect(occursToday(ending, on("2027-02-01"))).toBe(true);
     expect(occursToday(ending, on("2027-02-05"))).toBe(false);
+  });
+});
+
+describe("isFreshReminder", () => {
+  const now = Date.UTC(2027, 1, 1, 14, 0);
+  const notification = (overrides: { type?: UserNotification_Type; status?: UserNotification_Status; minutesAgo?: number } = {}) =>
+    create(UserNotificationSchema, {
+      name: "users/serena/notifications/7",
+      type: overrides.type ?? UserNotification_Type.MEMO_REMINDER,
+      status: overrides.status ?? UserNotification_Status.UNREAD,
+      createTime: timestampFromDate(new Date(now - (overrides.minutesAgo ?? 1) * 60 * 1000)),
+    });
+
+  it("announces an unread reminder that just arrived", () => {
+    expect(isFreshReminder(notification(), new Set(), now)).toBe(true);
+  });
+
+  it("announces each reminder once", () => {
+    expect(isFreshReminder(notification(), new Set(["users/serena/notifications/7"]), now)).toBe(false);
+  });
+
+  it("leaves old, read and other notifications to the inbox", () => {
+    expect(isFreshReminder(notification({ minutesAgo: 30 }), new Set(), now)).toBe(false);
+    expect(isFreshReminder(notification({ status: UserNotification_Status.ARCHIVED }), new Set(), now)).toBe(false);
+    expect(isFreshReminder(notification({ type: UserNotification_Type.MEMO_COMMENT }), new Set(), now)).toBe(false);
   });
 });

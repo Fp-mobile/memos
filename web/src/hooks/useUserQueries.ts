@@ -132,6 +132,8 @@ export function useNotifications() {
     },
     enabled: !!currentUser?.name,
     staleTime: 1000 * 30, // 30 seconds - notifications should update frequently
+    // Reminders arrive on the server's schedule with no live event, so look for them every minute.
+    refetchInterval: 1000 * 60,
   });
 }
 

@@ -92,3 +92,45 @@ func TestMemoReminderDeletedWithMemo(t *testing.T) {
 	require.NoError(t, err)
 	require.Empty(t, occurrences)
 }
+
+func TestMemoReminderClaimNotification(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	ts := NewTestingStore(ctx, t)
+	t.Cleanup(func() { require.NoError(t, ts.Close()) })
+	user, err := createTestingHostUser(ctx, ts)
+	require.NoError(t, err)
+	memo, err := ts.CreateMemo(ctx, &store.Memo{UID: "reminder-claim", CreatorID: user.ID, Content: "stretch", Visibility: store.Private})
+	require.NoError(t, err)
+	reminder, err := ts.UpsertMemoReminder(ctx, &store.MemoReminder{
+		MemoID: memo.ID, CreatorID: user.ID, RemindTs: 1800000000, Timezone: "UTC", RecurrenceFreq: "DAILY",
+	})
+	require.NoError(t, err)
+
+	stored, err := ts.GetMemoReminder(ctx, &store.FindMemoReminder{ID: &reminder.ID})
+	require.NoError(t, err)
+	require.Nil(t, stored.NotifiedTs)
+
+	claimed, err := ts.ClaimMemoReminderNotification(ctx, reminder.ID, 1800000000)
+	require.NoError(t, err)
+	require.True(t, claimed)
+	claimed, err = ts.ClaimMemoReminderNotification(ctx, reminder.ID, 1800000000)
+	require.NoError(t, err)
+	require.False(t, claimed, "an occurrence is claimed once")
+	claimed, err = ts.ClaimMemoReminderNotification(ctx, reminder.ID, 1799999999)
+	require.NoError(t, err)
+	require.False(t, claimed, "an earlier occurrence cannot be claimed after a later one")
+	claimed, err = ts.ClaimMemoReminderNotification(ctx, reminder.ID, 1800086400)
+	require.NoError(t, err)
+	require.True(t, claimed)
+
+	stored, err = ts.GetMemoReminder(ctx, &store.FindMemoReminder{ID: &reminder.ID})
+	require.NoError(t, err)
+	require.NotNil(t, stored.NotifiedTs)
+	require.Equal(t, int64(1800086400), *stored.NotifiedTs)
+
+	require.NoError(t, ts.DeleteMemo(ctx, &store.DeleteMemo{ID: memo.ID}))
+	var remaining int
+	require.NoError(t, ts.GetDriver().GetDB().QueryRowContext(ctx, "SELECT COUNT(*) FROM memo_reminder_notification").Scan(&remaining))
+	require.Zero(t, remaining, "deleting the memo removes its notification mark")
+}

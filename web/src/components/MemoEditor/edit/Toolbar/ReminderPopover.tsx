@@ -3,6 +3,7 @@ import { BellIcon } from "lucide-react";
 import { type FC, useState } from "react";
 import { ReminderFields, useReminderFields, useReminderSummary } from "@/components/MemoReminder/ReminderFields";
 import type { MemoReminderInput } from "@/hooks/useMemoReminderQueries";
+import { askForReminderAlertPermission } from "@/lib/reminder-alerts";
 import { useTranslate } from "@/utils/i18n";
 import { useEditorContext, useEditorSelector } from "../state";
 
@@ -15,6 +16,7 @@ const ReminderForm: FC<{ reminder?: MemoReminderInput; onDone: () => void }> = (
   const handleSet = () => {
     const input = fields.toInput();
     if (!input) return;
+    askForReminderAlertPermission();
     dispatch(actions.setReminder(input));
     onDone();
   };

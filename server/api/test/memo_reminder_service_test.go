@@ -10,10 +10,11 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"github.com/usememos/memos/core/memoreminder"
 	apipb "github.com/usememos/memos/proto/gen/api"
 )
 
-func createReminderTestMemo(ctx context.Context, t *testing.T, ts *TestService, userCtx context.Context) *apipb.Memo {
+func createReminderTestMemo(userCtx context.Context, t *testing.T, ts *TestService) *apipb.Memo {
 	t.Helper()
 	memo, err := ts.Service.CreateMemo(userCtx, &apipb.CreateMemoRequest{
 		Memo: &apipb.Memo{Content: "take meds", Visibility: apipb.Visibility_PRIVATE},
@@ -36,7 +37,7 @@ func TestMemoReminder_RecurringLifecycle(t *testing.T) {
 	owner, err := ts.CreateRegularUser(ctx, "reminder-owner")
 	require.NoError(t, err)
 	ownerCtx := ts.CreateUserContext(ctx, owner.ID)
-	memo := createReminderTestMemo(ctx, t, ts, ownerCtx)
+	memo := createReminderTestMemo(ownerCtx, t, ts)
 	reminderName := memo.Name + "/reminder"
 
 	_, err = ts.Service.GetMemoReminder(ownerCtx, &apipb.GetMemoReminderRequest{Name: reminderName})
@@ -115,7 +116,7 @@ func TestMemoReminder_UpsertReplacesAndDismisses(t *testing.T) {
 	owner, err := ts.CreateRegularUser(ctx, "reminder-replace")
 	require.NoError(t, err)
 	ownerCtx := ts.CreateUserContext(ctx, owner.ID)
-	memo := createReminderTestMemo(ctx, t, ts, ownerCtx)
+	memo := createReminderTestMemo(ownerCtx, t, ts)
 	reminderName := memo.Name + "/reminder"
 
 	remindTime := time.Now().Add(48 * time.Hour).Truncate(time.Second)
@@ -156,7 +157,7 @@ func TestMemoReminder_WeeklyWeekdaysNormalized(t *testing.T) {
 	owner, err := ts.CreateRegularUser(ctx, "reminder-weekly")
 	require.NoError(t, err)
 	ownerCtx := ts.CreateUserContext(ctx, owner.ID)
-	memo := createReminderTestMemo(ctx, t, ts, ownerCtx)
+	memo := createReminderTestMemo(ownerCtx, t, ts)
 
 	reminder, err := ts.Service.UpsertMemoReminder(ownerCtx, &apipb.UpsertMemoReminderRequest{
 		Reminder: &apipb.MemoReminder{
@@ -177,7 +178,7 @@ func TestMemoReminder_InvalidInput(t *testing.T) {
 	owner, err := ts.CreateRegularUser(ctx, "reminder-invalid")
 	require.NoError(t, err)
 	ownerCtx := ts.CreateUserContext(ctx, owner.ID)
-	memo := createReminderTestMemo(ctx, t, ts, ownerCtx)
+	memo := createReminderTestMemo(ownerCtx, t, ts)
 	reminderName := memo.Name + "/reminder"
 
 	tests := []struct {
@@ -213,7 +214,7 @@ func TestMemoReminder_OnlyTheMemoCreator(t *testing.T) {
 	admin, err := ts.CreateHostUser(ctx, "reminder-admin")
 	require.NoError(t, err)
 	ownerCtx := ts.CreateUserContext(ctx, owner.ID)
-	memo := createReminderTestMemo(ctx, t, ts, ownerCtx)
+	memo := createReminderTestMemo(ownerCtx, t, ts)
 	reminderName := memo.Name + "/reminder"
 
 	_, err = ts.Service.UpsertMemoReminder(ownerCtx, &apipb.UpsertMemoReminderRequest{
@@ -246,4 +247,54 @@ func TestMemoReminder_OnlyTheMemoCreator(t *testing.T) {
 
 	_, err = ts.Service.ListMemoReminders(ctx, &apipb.ListMemoRemindersRequest{})
 	requireCode(t, err, codes.Unauthenticated)
+}
+
+func TestMemoReminder_NotifiesCreatorWhenDue(t *testing.T) {
+	ctx := context.Background()
+	ts := NewTestService(t)
+	defer ts.Cleanup()
+
+	owner, err := ts.CreateRegularUser(ctx, "reminder-notified")
+	require.NoError(t, err)
+	ownerCtx := ts.CreateUserContext(ctx, owner.ID)
+	memo := createReminderTestMemo(ownerCtx, t, ts)
+
+	remindAt := time.Now().UTC().Add(time.Hour).Truncate(time.Minute)
+	_, err = ts.Service.UpsertMemoReminder(ownerCtx, &apipb.UpsertMemoReminderRequest{
+		Reminder: &apipb.MemoReminder{
+			Name:       memo.Name + "/reminder",
+			RemindTime: timestamppb.New(remindAt),
+			Recurrence: &apipb.MemoReminder_Recurrence{Frequency: apipb.MemoReminder_DAILY},
+		},
+	})
+	require.NoError(t, err)
+
+	notifier := memoreminder.NewNotifier(ts.Store)
+	sent, err := notifier.NotifyDue(ctx, time.Now())
+	require.NoError(t, err)
+	require.Zero(t, sent, "nothing is due before the remind time")
+
+	sent, err = notifier.NotifyDue(ctx, remindAt.Add(time.Minute))
+	require.NoError(t, err)
+	require.Equal(t, 1, sent)
+	sent, err = notifier.NotifyDue(ctx, remindAt.Add(2*time.Minute))
+	require.NoError(t, err)
+	require.Zero(t, sent, "an occurrence is notified once")
+
+	notifications, err := ts.Service.ListUserNotifications(ownerCtx, &apipb.ListUserNotificationsRequest{Parent: "users/" + owner.Username})
+	require.NoError(t, err)
+	require.Len(t, notifications.Notifications, 1)
+	notification := notifications.Notifications[0]
+	require.Equal(t, apipb.UserNotification_MEMO_REMINDER, notification.Type)
+	require.Equal(t, apipb.UserNotification_UNREAD, notification.Status)
+	payload := notification.GetMemoReminder()
+	require.NotNil(t, payload)
+	require.Equal(t, memo.Name, payload.Memo)
+	require.Equal(t, "take meds", payload.MemoSnippet)
+	require.True(t, payload.RemindTime.AsTime().Equal(remindAt))
+
+	// The next day's occurrence comes due again.
+	sent, err = notifier.NotifyDue(ctx, remindAt.Add(24*time.Hour))
+	require.NoError(t, err)
+	require.Equal(t, 1, sent)
 }

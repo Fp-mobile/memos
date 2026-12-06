@@ -11,6 +11,7 @@ import {
   useToggleMemoReminderOccurrence,
   useUpsertMemoReminder,
 } from "@/hooks/useMemoReminderQueries";
+import { askForReminderAlertPermission } from "@/lib/reminder-alerts";
 import { showErrorToast, toast } from "@/lib/toast";
 import type { MemoReminder } from "@/types/proto/api/memo_service_pb";
 import { useTranslate } from "@/utils/i18n";
@@ -34,6 +35,7 @@ function ReminderForm({ memoName, reminder, onClose }: ReminderFormProps) {
   const handleSave = async () => {
     const input = fields.toInput();
     if (!input) return;
+    askForReminderAlertPermission();
     try {
       await upsertReminder.mutateAsync({ memoName, input });
       toast.add({ title: t("memo.reminder.saved"), type: "success" });

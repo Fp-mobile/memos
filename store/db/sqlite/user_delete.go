@@ -302,12 +302,15 @@ func deleteReactionsByMemoIDsTx(ctx context.Context, tx dbExecutor, memoIDs []in
 	return nil
 }
 
-// deleteMemoRemindersByMemoIDsTx removes reminders and their occurrences by hand,
+// deleteMemoRemindersByMemoIDsTx removes reminders, their occurrences and notification marks by hand,
 // because SQLite connections run with foreign_keys off and never cascade.
 func deleteMemoRemindersByMemoIDsTx(ctx context.Context, tx dbExecutor, memoIDs []int32) error {
 	for _, batch := range deleteUserBatches(memoIDs, deleteUserBatchSize) {
 		clause, args := deleteUserInClause(1, batch)
 		if _, err := tx.ExecContext(ctx, `DELETE FROM memo_reminder_occurrence WHERE reminder_id IN (SELECT id FROM memo_reminder WHERE memo_id IN `+clause+`)`, args...); err != nil {
+			return err
+		}
+		if _, err := tx.ExecContext(ctx, `DELETE FROM memo_reminder_notification WHERE reminder_id IN (SELECT id FROM memo_reminder WHERE memo_id IN `+clause+`)`, args...); err != nil {
 			return err
 		}
 		if _, err := tx.ExecContext(ctx, `DELETE FROM memo_reminder WHERE memo_id IN `+clause, args...); err != nil {
