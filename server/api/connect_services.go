@@ -437,6 +437,14 @@ func (s *ConnectServiceHandler) ListMemoAttachments(ctx context.Context, req *co
 	return connect.NewResponse(resp), nil
 }
 
+func (s *ConnectServiceHandler) ListMemoVersions(ctx context.Context, req *connect.Request[apipb.ListMemoVersionsRequest]) (*connect.Response[apipb.ListMemoVersionsResponse], error) {
+	resp, err := s.APIService.ListMemoVersions(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
 func (s *ConnectServiceHandler) SetMemoRelations(ctx context.Context, req *connect.Request[apipb.SetMemoRelationsRequest]) (*connect.Response[emptypb.Empty], error) {
 	resp, err := s.APIService.SetMemoRelations(ctx, req.Msg)
 	if err != nil {

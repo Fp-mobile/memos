@@ -38,6 +38,9 @@ const (
 	MemoServiceListMemosProcedure = "/memos.api.MemoService/ListMemos"
 	// MemoServiceGetMemoProcedure is the fully-qualified name of the MemoService's GetMemo RPC.
 	MemoServiceGetMemoProcedure = "/memos.api.MemoService/GetMemo"
+	// MemoServiceListMemoVersionsProcedure is the fully-qualified name of the MemoService's
+	// ListMemoVersions RPC.
+	MemoServiceListMemoVersionsProcedure = "/memos.api.MemoService/ListMemoVersions"
 	// MemoServiceCreateMemoProcedure is the fully-qualified name of the MemoService's CreateMemo RPC.
 	MemoServiceCreateMemoProcedure = "/memos.api.MemoService/CreateMemo"
 	// MemoServiceUpdateMemoProcedure is the fully-qualified name of the MemoService's UpdateMemo RPC.
@@ -93,6 +96,9 @@ type MemoServiceClient interface {
 	ListMemos(context.Context, *connect.Request[api.ListMemosRequest]) (*connect.Response[api.ListMemosResponse], error)
 	// GetMemo gets a memo. Requires read access to the memo.
 	GetMemo(context.Context, *connect.Request[api.GetMemoRequest]) (*connect.Response[api.Memo], error)
+	// ListMemoVersions lists the previous versions of a memo.
+	// Requires read access to the memo.
+	ListMemoVersions(context.Context, *connect.Request[api.ListMemoVersionsRequest]) (*connect.Response[api.ListMemoVersionsResponse], error)
 	// CreateMemo creates a memo owned by the authenticated user. The request body
 	// is a Memo; set its Markdown content and visibility (defaults to PRIVATE).
 	// Set memo.parent to create a comment on that memo, which must be readable by
@@ -169,6 +175,12 @@ func NewMemoServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			httpClient,
 			baseURL+MemoServiceGetMemoProcedure,
 			connect.WithSchema(memoServiceMethods.ByName("GetMemo")),
+			connect.WithClientOptions(opts...),
+		),
+		listMemoVersions: connect.NewClient[api.ListMemoVersionsRequest, api.ListMemoVersionsResponse](
+			httpClient,
+			baseURL+MemoServiceListMemoVersionsProcedure,
+			connect.WithSchema(memoServiceMethods.ByName("ListMemoVersions")),
 			connect.WithClientOptions(opts...),
 		),
 		createMemo: connect.NewClient[api.CreateMemoRequest, api.Memo](
@@ -274,6 +286,7 @@ func NewMemoServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 type memoServiceClient struct {
 	listMemos            *connect.Client[api.ListMemosRequest, api.ListMemosResponse]
 	getMemo              *connect.Client[api.GetMemoRequest, api.Memo]
+	listMemoVersions     *connect.Client[api.ListMemoVersionsRequest, api.ListMemoVersionsResponse]
 	createMemo           *connect.Client[api.CreateMemoRequest, api.Memo]
 	updateMemo           *connect.Client[api.UpdateMemoRequest, api.Memo]
 	deleteMemo           *connect.Client[api.DeleteMemoRequest, emptypb.Empty]
@@ -300,6 +313,11 @@ func (c *memoServiceClient) ListMemos(ctx context.Context, req *connect.Request[
 // GetMemo calls memos.api.MemoService.GetMemo.
 func (c *memoServiceClient) GetMemo(ctx context.Context, req *connect.Request[api.GetMemoRequest]) (*connect.Response[api.Memo], error) {
 	return c.getMemo.CallUnary(ctx, req)
+}
+
+// ListMemoVersions calls memos.api.MemoService.ListMemoVersions.
+func (c *memoServiceClient) ListMemoVersions(ctx context.Context, req *connect.Request[api.ListMemoVersionsRequest]) (*connect.Response[api.ListMemoVersionsResponse], error) {
+	return c.listMemoVersions.CallUnary(ctx, req)
 }
 
 // CreateMemo calls memos.api.MemoService.CreateMemo.
@@ -390,6 +408,9 @@ type MemoServiceHandler interface {
 	ListMemos(context.Context, *connect.Request[api.ListMemosRequest]) (*connect.Response[api.ListMemosResponse], error)
 	// GetMemo gets a memo. Requires read access to the memo.
 	GetMemo(context.Context, *connect.Request[api.GetMemoRequest]) (*connect.Response[api.Memo], error)
+	// ListMemoVersions lists the previous versions of a memo.
+	// Requires read access to the memo.
+	ListMemoVersions(context.Context, *connect.Request[api.ListMemoVersionsRequest]) (*connect.Response[api.ListMemoVersionsResponse], error)
 	// CreateMemo creates a memo owned by the authenticated user. The request body
 	// is a Memo; set its Markdown content and visibility (defaults to PRIVATE).
 	// Set memo.parent to create a comment on that memo, which must be readable by
@@ -462,6 +483,12 @@ func NewMemoServiceHandler(svc MemoServiceHandler, opts ...connect.HandlerOption
 		MemoServiceGetMemoProcedure,
 		svc.GetMemo,
 		connect.WithSchema(memoServiceMethods.ByName("GetMemo")),
+		connect.WithHandlerOptions(opts...),
+	)
+	memoServiceListMemoVersionsHandler := connect.NewUnaryHandler(
+		MemoServiceListMemoVersionsProcedure,
+		svc.ListMemoVersions,
+		connect.WithSchema(memoServiceMethods.ByName("ListMemoVersions")),
 		connect.WithHandlerOptions(opts...),
 	)
 	memoServiceCreateMemoHandler := connect.NewUnaryHandler(
@@ -566,6 +593,8 @@ func NewMemoServiceHandler(svc MemoServiceHandler, opts ...connect.HandlerOption
 			memoServiceListMemosHandler.ServeHTTP(w, r)
 		case MemoServiceGetMemoProcedure:
 			memoServiceGetMemoHandler.ServeHTTP(w, r)
+		case MemoServiceListMemoVersionsProcedure:
+			memoServiceListMemoVersionsHandler.ServeHTTP(w, r)
 		case MemoServiceCreateMemoProcedure:
 			memoServiceCreateMemoHandler.ServeHTTP(w, r)
 		case MemoServiceUpdateMemoProcedure:
@@ -613,6 +642,10 @@ func (UnimplementedMemoServiceHandler) ListMemos(context.Context, *connect.Reque
 
 func (UnimplementedMemoServiceHandler) GetMemo(context.Context, *connect.Request[api.GetMemoRequest]) (*connect.Response[api.Memo], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.MemoService.GetMemo is not implemented"))
+}
+
+func (UnimplementedMemoServiceHandler) ListMemoVersions(context.Context, *connect.Request[api.ListMemoVersionsRequest]) (*connect.Response[api.ListMemoVersionsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.MemoService.ListMemoVersions is not implemented"))
 }
 
 func (UnimplementedMemoServiceHandler) CreateMemo(context.Context, *connect.Request[api.CreateMemoRequest]) (*connect.Response[api.Memo], error) {
