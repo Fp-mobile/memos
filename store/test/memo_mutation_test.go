@@ -546,3 +546,87 @@ func TestMemoMutationReferenceReplacementPreservesCommentAndIncomingRelations(t 
 		})
 	}
 }
+
+// TestMemoMutationSavesPreviousContent verifies that editing a memo saves
+// its previous content as a version.
+func TestMemoMutationSavesPreviousContent(t *testing.T) {
+	f := newMemoMutationFixture(t)
+
+	mutation := f.mutation()
+	require.NoError(t, f.store.ApplyMemoMutation(f.ctx, mutation))
+
+	versions, err := f.store.ListMemoVersions(f.ctx, &store.FindMemoVersion{
+		MemoID: f.memo.ID,
+	})
+	require.NoError(t, err)
+	require.Len(t, versions, 1)
+
+	require.Equal(t, f.memo.ID, versions[0].MemoID)
+	require.Equal(t, f.owner.ID, versions[0].CreatorID)
+	require.Equal(t, f.memo.Content, versions[0].Content)
+	require.NotZero(t, versions[0].CreatedTs)
+
+	got, err := f.store.GetMemo(f.ctx, &store.FindMemo{ID: &f.memo.ID})
+	require.NoError(t, err)
+	require.Equal(t, "updated content", got.Content)
+}
+
+// TestMemoMutationDoesNotSaveUnchangedContent verifies that no version
+// is created when the memo content has not changed.
+func TestMemoMutationDoesNotSaveUnchangedContent(t *testing.T) {
+	tests := []struct {
+		name   string
+		update *store.UpdateMemo
+	}{
+		{
+			name: "same content",
+			update: &store.UpdateMemo{
+				Content: new("mutation-source"),
+			},
+		},
+		{
+			name:   "metadata only",
+			update: &store.UpdateMemo{Pinned: new(true)},
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			f := newMemoMutationFixture(t)
+
+			mutation := f.mutation()
+			tc.update.ID = f.memo.ID
+			mutation.MemoUpdate = tc.update
+			require.NoError(t, f.store.ApplyMemoMutation(f.ctx, mutation))
+
+			versions, err := f.store.ListMemoVersions(f.ctx, &store.FindMemoVersion{
+				MemoID: f.memo.ID,
+			})
+			require.NoError(t, err)
+			require.Empty(t, versions)
+		})
+	}
+}
+
+// TestMemoMutationRollsBackVersionAfterFailedUpdate verifies that a version
+// record is rolled back when the memo update fails.
+func TestMemoMutationRollsBackVersionAfterFailedUpdate(t *testing.T) {
+	f := newMemoMutationFixture(t)
+
+	mutation := f.mutation()
+	// Use another memo's UID to force the memo update to fail after
+	// the previous content has been inserted into memo_version.
+	mutation.MemoUpdate.UID = new(f.target.UID)
+
+	require.Error(t, f.store.ApplyMemoMutation(f.ctx, mutation))
+
+	versions, err := f.store.ListMemoVersions(f.ctx, &store.FindMemoVersion{
+		MemoID: f.memo.ID,
+	})
+	require.NoError(t, err)
+	require.Empty(t, versions)
+
+	got, err := f.store.GetMemo(f.ctx, &store.FindMemo{ID: &f.memo.ID})
+	require.NoError(t, err)
+	require.Equal(t, f.memo.Content, got.Content)
+}

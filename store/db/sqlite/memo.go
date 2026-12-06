@@ -309,6 +309,50 @@ func (d *DB) ListMemoIDs(ctx context.Context) ([]int32, error) {
 	return ids, nil
 }
 
+// ListMemoVersions lists previous versions of a memo, newest first.
+func (d *DB) ListMemoVersions(ctx context.Context, find *store.FindMemoVersion) ([]*store.MemoVersion, error) {
+	query := `
+		SELECT id, memo_id, creator_id, content, created_ts
+		FROM memo_version
+		WHERE memo_id = ?
+		ORDER BY created_ts DESC, id DESC
+	`
+
+	if find.Limit != nil {
+		query = fmt.Sprintf("%s LIMIT %d", query, *find.Limit)
+		if find.Offset != nil {
+			query = fmt.Sprintf("%s OFFSET %d", query, *find.Offset)
+		}
+	}
+
+	rows, err := d.db.QueryContext(ctx, query, find.MemoID)
+	if err != nil {
+		return nil, errors.Wrap(err, "failed to list memo versions")
+	}
+	defer rows.Close()
+
+	list := make([]*store.MemoVersion, 0)
+	for rows.Next() {
+		version := &store.MemoVersion{}
+		if err := rows.Scan(
+			&version.ID,
+			&version.MemoID,
+			&version.CreatorID,
+			&version.Content,
+			&version.CreatedTs,
+		); err != nil {
+			return nil, errors.Wrap(err, "failed to scan memo version")
+		}
+		list = append(list, version)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, errors.Wrap(err, "failed to list memo versions")
+	}
+
+	return list, nil
+}
+
 func (d *DB) UpdateMemo(ctx context.Context, update *store.UpdateMemo) error {
 	if update.Policy == nil {
 		return applyMemoUpdate(ctx, d.db, update)

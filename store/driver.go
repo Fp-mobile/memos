@@ -31,6 +31,7 @@ type Driver interface {
 	// Memo model related methods.
 	CreateMemo(ctx context.Context, create *Memo) (*Memo, error)
 	ListMemos(ctx context.Context, find *FindMemo) ([]*Memo, error)
+	ListMemoVersions(ctx context.Context, find *FindMemoVersion) ([]*MemoVersion, error)
 	UpdateMemo(ctx context.Context, update *UpdateMemo) error
 	RefreshMemoDerivedPayload(ctx context.Context, refresh *RefreshMemoDerivedPayload) error
 	DeleteMemo(ctx context.Context, delete *DeleteMemo) error
