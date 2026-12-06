@@ -474,6 +474,7 @@
     "reminder": {
       "title": "Påmindelse",
       "description": "Få en påmindelse om dette notat én gang eller efter en plan.",
+      "composer-description": "Den føjes til notatet, når du gemmer det.",
       "remind-at": "Påmind mig kl.",
       "repeat": "Gentag",
       "repeat-never": "Gentages ikke",
@@ -486,6 +487,7 @@
       "next": "Næste påmindelse: {{time}}",
       "done-today": "Udført i dag",
       "save": "Gem påmindelse",
+      "set": "Indstil påmindelse",
       "remove": "Fjern påmindelse",
       "saved": "Påmindelse gemt",
       "removed": "Påmindelse fjernet",

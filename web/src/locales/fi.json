@@ -474,6 +474,7 @@
     "reminder": {
       "title": "Muistutus",
       "description": "Saat muistutuksen tästä muistiinpanosta kerran tai aikataulun mukaan.",
+      "composer-description": "Se lisätään muistiinpanoon, kun tallennat sen.",
       "remind-at": "Muistuta klo",
       "repeat": "Toisto",
       "repeat-never": "Ei toistu",
@@ -486,6 +487,7 @@
       "next": "Seuraava muistutus: {{time}}",
       "done-today": "Tehty tänään",
       "save": "Tallenna muistutus",
+      "set": "Aseta muistutus",
       "remove": "Poista muistutus",
       "saved": "Muistutus tallennettu",
       "removed": "Muistutus poistettu",

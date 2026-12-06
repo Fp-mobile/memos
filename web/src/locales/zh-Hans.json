@@ -461,6 +461,7 @@
     "reminder": {
       "title": "提醒",
       "description": "为这条备忘录设置一次性或按计划重复的提醒。",
+      "composer-description": "保存备忘录时会添加此提醒。",
       "remind-at": "提醒时间",
       "repeat": "重复",
       "repeat-never": "不重复",
@@ -473,6 +474,7 @@
       "next": "下次提醒：{{time}}",
       "done-today": "今天已完成",
       "save": "保存提醒",
+      "set": "设置提醒",
       "remove": "移除提醒",
       "saved": "提醒已保存",
       "removed": "提醒已移除",

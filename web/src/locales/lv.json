@@ -475,6 +475,7 @@
     "reminder": {
       "title": "Atgādinājums",
       "description": "Saņemiet atgādinājumu par šo piezīmi vienreiz vai pēc grafika.",
+      "composer-description": "Tas tiek pievienots piezīmei, kad to saglabājat.",
       "remind-at": "Atgādināt",
       "repeat": "Atkārtot",
       "repeat-never": "Neatkārtojas",
@@ -487,6 +488,7 @@
       "next": "Nākamais atgādinājums: {{time}}",
       "done-today": "Šodien izpildīts",
       "save": "Saglabāt atgādinājumu",
+      "set": "Iestatīt atgādinājumu",
       "remove": "Noņemt atgādinājumu",
       "saved": "Atgādinājums saglabāts",
       "removed": "Atgādinājums noņemts",

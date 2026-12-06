@@ -433,6 +433,7 @@
     "reminder": {
       "title": "Recordatorio",
       "description": "Recibe un recordatorio desta nota unha vez ou segundo unha programación.",
+      "composer-description": "Engádese á nota ao gardala.",
       "remind-at": "Lembrarme ás",
       "repeat": "Repetir",
       "repeat-never": "Non se repite",
@@ -445,6 +446,7 @@
       "next": "Próximo recordatorio: {{time}}",
       "done-today": "Feito hoxe",
       "save": "Gardar recordatorio",
+      "set": "Establecer recordatorio",
       "remove": "Quitar recordatorio",
       "saved": "Recordatorio gardado",
       "removed": "Recordatorio quitado",

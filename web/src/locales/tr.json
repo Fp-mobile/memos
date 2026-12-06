@@ -481,6 +481,7 @@
     "reminder": {
       "title": "Hatırlatıcı",
       "description": "Bu not için bir kez veya bir plana göre hatırlatma alın.",
+      "composer-description": "Notu kaydettiğinizde nota eklenir.",
       "remind-at": "Bana şu saatte hatırlat",
       "repeat": "Tekrarla",
       "repeat-never": "Tekrarlanmaz",
@@ -493,6 +494,7 @@
       "next": "Sonraki hatırlatma: {{time}}",
       "done-today": "Bugün tamamlandı",
       "save": "Hatırlatıcıyı kaydet",
+      "set": "Hatırlatıcı ayarla",
       "remove": "Hatırlatıcıyı kaldır",
       "saved": "Hatırlatıcı kaydedildi",
       "removed": "Hatırlatıcı kaldırıldı",

@@ -476,6 +476,7 @@
     "reminder": {
       "title": "Pripomienka",
       "description": "Nechajte si túto poznámku pripomenúť raz alebo podľa plánu.",
+      "composer-description": "Pridá sa k poznámke, keď ju uložíte.",
       "remind-at": "Pripomenúť o",
       "repeat": "Opakovanie",
       "repeat-never": "Neopakuje sa",
@@ -488,6 +489,7 @@
       "next": "Ďalšia pripomienka: {{time}}",
       "done-today": "Dnes hotové",
       "save": "Uložiť pripomienku",
+      "set": "Nastaviť pripomienku",
       "remove": "Odstrániť pripomienku",
       "saved": "Pripomienka uložená",
       "removed": "Pripomienka odstránená",

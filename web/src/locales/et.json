@@ -474,6 +474,7 @@
     "reminder": {
       "title": "Meeldetuletus",
       "description": "Saa selle märkme kohta meeldetuletus üks kord või ajakava järgi.",
+      "composer-description": "See lisatakse märkmele, kui selle salvestad.",
       "remind-at": "Tuleta meelde kell",
       "repeat": "Kordus",
       "repeat-never": "Ei kordu",
@@ -486,6 +487,7 @@
       "next": "Järgmine meeldetuletus: {{time}}",
       "done-today": "Täna tehtud",
       "save": "Salvesta meeldetuletus",
+      "set": "Määra meeldetuletus",
       "remove": "Eemalda meeldetuletus",
       "saved": "Meeldetuletus salvestatud",
       "removed": "Meeldetuletus eemaldatud",

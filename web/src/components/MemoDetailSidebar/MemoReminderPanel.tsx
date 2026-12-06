@@ -1,12 +1,9 @@
 import { timestampDate } from "@bufbuild/protobuf/wkt";
-import { Button, Checkbox, Dialog, Field, Input, Select, Skeleton, Toggle, ToggleGroup } from "@usememos/ui";
-import dayjs from "dayjs";
+import { Button, Checkbox, Dialog, Field, Skeleton } from "@usememos/ui";
 import { BellIcon } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ReminderFields, reminderInputOf, useReminderFields } from "@/components/MemoReminder/ReminderFields";
 import {
-  browserTimeZone,
   formatDateInTimeZone,
-  type MemoReminderInput,
   occursToday,
   useDeleteMemoReminder,
   useMemoReminder,
@@ -15,41 +12,8 @@ import {
   useUpsertMemoReminder,
 } from "@/hooks/useMemoReminderQueries";
 import { showErrorToast, toast } from "@/lib/toast";
-import { type MemoReminder, MemoReminder_Frequency } from "@/types/proto/api/memo_service_pb";
+import type { MemoReminder } from "@/types/proto/api/memo_service_pb";
 import { useTranslate } from "@/utils/i18n";
-
-// The value format of a datetime-local input.
-const LOCAL_DATE_TIME_FORMAT = "YYYY-MM-DDTHH:mm";
-
-// ISO weekdays, Monday first.
-const ISO_WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
-
-type RepeatOption = "never" | "daily" | "weekly" | "monthly";
-
-const REPEAT_TO_FREQUENCY: Record<RepeatOption, MemoReminder_Frequency> = {
-  never: MemoReminder_Frequency.FREQUENCY_UNSPECIFIED,
-  daily: MemoReminder_Frequency.DAILY,
-  weekly: MemoReminder_Frequency.WEEKLY,
-  monthly: MemoReminder_Frequency.MONTHLY,
-};
-
-const repeatFromReminder = (reminder: MemoReminder | null | undefined): RepeatOption => {
-  switch (reminder?.recurrence?.frequency) {
-    case MemoReminder_Frequency.DAILY:
-      return "daily";
-    case MemoReminder_Frequency.WEEKLY:
-      return "weekly";
-    case MemoReminder_Frequency.MONTHLY:
-      return "monthly";
-    default:
-      return "never";
-  }
-};
-
-const isoWeekdayOf = (date: Date) => date.getDay() || 7;
-
-// A short weekday name in the viewer's language. 2024-01-01 was a Monday.
-const weekdayLabel = (isoWeekday: number) => new Intl.DateTimeFormat(undefined, { weekday: "short" }).format(new Date(2024, 0, isoWeekday));
 
 const formatDateTime = (date: Date) => date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 
@@ -65,36 +29,11 @@ function ReminderForm({ memoName, reminder, onClose }: ReminderFormProps) {
   const upsertReminder = useUpsertMemoReminder();
   const deleteReminder = useDeleteMemoReminder();
 
-  const initialTime = reminder?.remindTime ? timestampDate(reminder.remindTime) : dayjs().add(1, "hour").startOf("hour").toDate();
-  const [remindAt, setRemindAt] = useState(dayjs(initialTime).format(LOCAL_DATE_TIME_FORMAT));
-  const [repeat, setRepeat] = useState<RepeatOption>(repeatFromReminder(reminder));
-  const [weekdays, setWeekdays] = useState<string[]>(
-    reminder?.recurrence?.weekdays.length ? reminder.recurrence.weekdays.map(String) : [String(isoWeekdayOf(initialTime))],
-  );
-  const [timeInvalid, setTimeInvalid] = useState(false);
-
-  const repeatOptions = useMemo(
-    () => [
-      { value: "never", label: t("memo.reminder.repeat-never") },
-      { value: "daily", label: t("memo.reminder.repeat-daily") },
-      { value: "weekly", label: t("memo.reminder.repeat-weekly") },
-      { value: "monthly", label: t("memo.reminder.repeat-monthly") },
-    ],
-    [t],
-  );
+  const fields = useReminderFields(reminder ? reminderInputOf(reminder) : undefined);
 
   const handleSave = async () => {
-    const remindTime = dayjs(remindAt);
-    if (!remindAt || !remindTime.isValid()) {
-      setTimeInvalid(true);
-      return;
-    }
-    const input: MemoReminderInput = {
-      remindTime: remindTime.toDate(),
-      timeZone: browserTimeZone(),
-      frequency: REPEAT_TO_FREQUENCY[repeat],
-      weekdays: weekdays.map(Number),
-    };
+    const input = fields.toInput();
+    if (!input) return;
     try {
       await upsertReminder.mutateAsync({ memoName, input });
       toast.add({ title: t("memo.reminder.saved"), type: "success" });
@@ -119,54 +58,7 @@ function ReminderForm({ memoName, reminder, onClose }: ReminderFormProps) {
       <div className="flex flex-col gap-4 py-2">
         {reminder && <TodayCheckOff memoName={memoName} reminder={reminder} />}
 
-        <Field.Root invalid={timeInvalid}>
-          <Field.Label>{t("memo.reminder.remind-at")}</Field.Label>
-          <Input
-            type="datetime-local"
-            value={remindAt}
-            onChange={(event) => {
-              setRemindAt(event.target.value);
-              setTimeInvalid(false);
-            }}
-          />
-          <Field.Description>{t("memo.reminder.time-zone", { zone: browserTimeZone() })}</Field.Description>
-          <Field.Error match>{t("memo.reminder.invalid-time")}</Field.Error>
-        </Field.Root>
-
-        <Field.Root>
-          <Field.Label>{t("memo.reminder.repeat")}</Field.Label>
-          <Select.Root value={repeat} items={repeatOptions} onValueChange={(value) => setRepeat(value as RepeatOption)}>
-            <Select.Trigger>
-              <Select.Value />
-            </Select.Trigger>
-            <Select.Popup>
-              {repeatOptions.map((option) => (
-                <Select.Item key={option.value} value={option.value}>
-                  {option.label}
-                </Select.Item>
-              ))}
-            </Select.Popup>
-          </Select.Root>
-        </Field.Root>
-
-        {repeat === "weekly" && (
-          <div className="flex flex-col gap-1">
-            <p className="mu-label text-mu-text">{t("memo.reminder.weekdays")}</p>
-            <ToggleGroup
-              multiple
-              fullWidth
-              value={weekdays}
-              onValueChange={(next) => next.length > 0 && setWeekdays(next)}
-              aria-label={t("memo.reminder.weekdays")}
-            >
-              {ISO_WEEKDAYS.map((weekday) => (
-                <Toggle key={weekday} value={String(weekday)}>
-                  {weekdayLabel(weekday)}
-                </Toggle>
-              ))}
-            </ToggleGroup>
-          </div>
-        )}
+        <ReminderFields fields={fields} />
 
         {reminder?.nextRemindTime && (
           <p className="mu-caption text-mu-text-secondary">

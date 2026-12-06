@@ -434,6 +434,7 @@
     "reminder": {
       "title": "Promemoria",
       "description": "Ricevi un promemoria per questa nota una volta o secondo una pianificazione.",
+      "composer-description": "Viene aggiunto al memo quando lo salvi.",
       "remind-at": "Ricordamelo alle",
       "repeat": "Ripeti",
       "repeat-never": "Non si ripete",
@@ -446,6 +447,7 @@
       "next": "Prossimo promemoria: {{time}}",
       "done-today": "Fatto oggi",
       "save": "Salva promemoria",
+      "set": "Imposta promemoria",
       "remove": "Rimuovi promemoria",
       "saved": "Promemoria salvato",
       "removed": "Promemoria rimosso",

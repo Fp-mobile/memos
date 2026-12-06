@@ -433,6 +433,7 @@
     "reminder": {
       "title": "Påminnelse",
       "description": "Få en påminnelse om den här anteckningen en gång eller enligt ett schema.",
+      "composer-description": "Den läggs till i anteckningen när du sparar den.",
       "remind-at": "Påminn mig kl.",
       "repeat": "Upprepa",
       "repeat-never": "Upprepas inte",
@@ -445,6 +446,7 @@
       "next": "Nästa påminnelse: {{time}}",
       "done-today": "Klart i dag",
       "save": "Spara påminnelse",
+      "set": "Ställ in påminnelse",
       "remove": "Ta bort påminnelse",
       "saved": "Påminnelsen sparades",
       "removed": "Påminnelsen togs bort",

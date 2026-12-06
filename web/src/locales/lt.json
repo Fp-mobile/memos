@@ -476,6 +476,7 @@
     "reminder": {
       "title": "Priminimas",
       "description": "Gaukite priminimą apie šį įrašą vieną kartą arba pagal tvarkaraštį.",
+      "composer-description": "Jis pridedamas prie užrašo, kai jį išsaugote.",
       "remind-at": "Priminti",
       "repeat": "Kartojimas",
       "repeat-never": "Nesikartoja",
@@ -488,6 +489,7 @@
       "next": "Kitas priminimas: {{time}}",
       "done-today": "Atlikta šiandien",
       "save": "Išsaugoti priminimą",
+      "set": "Nustatyti priminimą",
       "remove": "Pašalinti priminimą",
       "saved": "Priminimas išsaugotas",
       "removed": "Priminimas pašalintas",

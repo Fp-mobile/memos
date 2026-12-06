@@ -434,6 +434,7 @@
     "reminder": {
       "title": "Recordatori",
       "description": "Rep un recordatori d'aquesta nota una vegada o segons una programació.",
+      "composer-description": "S'afegeix a la nota quan la deses.",
       "remind-at": "Recorda-m'ho a les",
       "repeat": "Repetició",
       "repeat-never": "No es repeteix",
@@ -446,6 +447,7 @@
       "next": "Proper recordatori: {{time}}",
       "done-today": "Fet avui",
       "save": "Desa el recordatori",
+      "set": "Estableix el recordatori",
       "remove": "Elimina el recordatori",
       "saved": "Recordatori desat",
       "removed": "Recordatori eliminat",

@@ -435,6 +435,7 @@
     "reminder": {
       "title": "Opomnik",
       "description": "Prejmite opomnik za ta zapisek enkrat ali po urniku.",
+      "composer-description": "Doda se zapisku, ko ga shranite.",
       "remind-at": "Opomni me ob",
       "repeat": "Ponavljanje",
       "repeat-never": "Se ne ponavlja",
@@ -447,6 +448,7 @@
       "next": "Naslednji opomnik: {{time}}",
       "done-today": "Danes opravljeno",
       "save": "Shrani opomnik",
+      "set": "Nastavi opomnik",
       "remove": "Odstrani opomnik",
       "saved": "Opomnik shranjen",
       "removed": "Opomnik odstranjen",

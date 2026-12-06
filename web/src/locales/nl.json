@@ -433,6 +433,7 @@
     "reminder": {
       "title": "Herinnering",
       "description": "Ontvang een herinnering voor deze notitie, eenmalig of volgens een schema.",
+      "composer-description": "Wordt aan de notitie toegevoegd wanneer je die opslaat.",
       "remind-at": "Herinner me om",
       "repeat": "Herhalen",
       "repeat-never": "Wordt niet herhaald",
@@ -445,6 +446,7 @@
       "next": "Volgende herinnering: {{time}}",
       "done-today": "Vandaag gedaan",
       "save": "Herinnering opslaan",
+      "set": "Herinnering instellen",
       "remove": "Herinnering verwijderen",
       "saved": "Herinnering opgeslagen",
       "removed": "Herinnering verwijderd",

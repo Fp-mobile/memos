@@ -441,6 +441,7 @@
     "reminder": {
       "title": "リマインダー",
       "description": "このメモを一度だけ、または予定に沿って通知します。",
+      "composer-description": "メモを保存すると追加されます。",
       "remind-at": "通知日時",
       "repeat": "繰り返し",
       "repeat-never": "繰り返さない",
@@ -453,6 +454,7 @@
       "next": "次の通知: {{time}}",
       "done-today": "今日は完了",
       "save": "リマインダーを保存",
+      "set": "リマインダーを設定",
       "remove": "リマインダーを削除",
       "saved": "リマインダーを保存しました",
       "removed": "リマインダーを削除しました",

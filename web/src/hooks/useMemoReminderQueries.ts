@@ -4,6 +4,7 @@ import { Code } from "@connectrpc/connect";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { memoServiceClient } from "@/connect";
 import { hasConnectCode } from "@/lib/error";
+import { getPendingMemo, subscribeOutbox } from "@/lib/offline/outbox";
 import {
   CreateMemoReminderOccurrenceRequestSchema,
   DeleteMemoReminderOccurrenceRequestSchema,
@@ -35,6 +36,24 @@ export interface MemoReminderInput {
   frequency: MemoReminder_Frequency;
   /** ISO weekdays, 1 (Monday) to 7 (Sunday), for a weekly reminder. */
   weekdays: number[];
+}
+
+/**
+ * Resolves once a new memo has left the outbox, so the server has it and a reminder can be
+ * set on it. A memo saved while the server is unreachable waits until it syncs.
+ */
+export function whenMemoOnServer(memoName: string): Promise<void> {
+  return new Promise((resolve) => {
+    if (!getPendingMemo(memoName)) {
+      resolve();
+      return;
+    }
+    const unsubscribe = subscribeOutbox(() => {
+      if (getPendingMemo(memoName)) return;
+      unsubscribe();
+      resolve();
+    });
+  });
 }
 
 /** The resource name of a memo's reminder: memos/{memo}/reminder. */

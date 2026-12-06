@@ -72,6 +72,8 @@ export const editorActions = {
 
   setRestoredEditDraft: (value: EditorState["restoredEditDraft"]): EditorAction => ({ type: "SET_RESTORED_EDIT_DRAFT", payload: value }),
 
+  setReminder: (value: EditorState["reminder"]): EditorAction => ({ type: "SET_REMINDER", payload: value }),
+
   reset: (): EditorAction => ({
     type: "RESET",
   }),

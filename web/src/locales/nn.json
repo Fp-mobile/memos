@@ -556,6 +556,7 @@
     "reminder": {
       "title": "Påminning",
       "description": "Få ei påminning om dette notatet éin gong eller etter ein plan.",
+      "composer-description": "Ho vert lagd til notatet når du lagrar det.",
       "remind-at": "Minn meg på kl.",
       "repeat": "Gjenta",
       "repeat-never": "Blir ikkje gjenteken",
@@ -568,6 +569,7 @@
       "next": "Neste påminning: {{time}}",
       "done-today": "Gjort i dag",
       "save": "Lagre påminning",
+      "set": "Set påminning",
       "remove": "Fjern påminning",
       "saved": "Påminning lagra",
       "removed": "Påminning fjerna",

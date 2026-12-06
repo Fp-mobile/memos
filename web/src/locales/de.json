@@ -433,6 +433,7 @@
     "reminder": {
       "title": "Erinnerung",
       "description": "Lass dich einmalig oder nach Zeitplan an diese Notiz erinnern.",
+      "composer-description": "Sie wird der Notiz beim Speichern hinzugefügt.",
       "remind-at": "Erinnern um",
       "repeat": "Wiederholen",
       "repeat-never": "Keine Wiederholung",
@@ -445,6 +446,7 @@
       "next": "Nächste Erinnerung: {{time}}",
       "done-today": "Heute erledigt",
       "save": "Erinnerung speichern",
+      "set": "Erinnerung festlegen",
       "remove": "Erinnerung entfernen",
       "saved": "Erinnerung gespeichert",
       "removed": "Erinnerung entfernt",

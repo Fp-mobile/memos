@@ -434,6 +434,7 @@
     "reminder": {
       "title": "Rappel",
       "description": "Recevez un rappel pour ce mémo une fois ou selon un calendrier.",
+      "composer-description": "Il est ajouté au mémo lorsque vous l'enregistrez.",
       "remind-at": "Me le rappeler à",
       "repeat": "Répétition",
       "repeat-never": "Ne se répète pas",
@@ -446,6 +447,7 @@
       "next": "Prochain rappel : {{time}}",
       "done-today": "Fait aujourd'hui",
       "save": "Enregistrer le rappel",
+      "set": "Définir le rappel",
       "remove": "Supprimer le rappel",
       "saved": "Rappel enregistré",
       "removed": "Rappel supprimé",

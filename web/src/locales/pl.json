@@ -436,6 +436,7 @@
     "reminder": {
       "title": "Przypomnienie",
       "description": "Otrzymaj przypomnienie o tej notatce raz lub zgodnie z harmonogramem.",
+      "composer-description": "Zostanie dodane do notatki po jej zapisaniu.",
       "remind-at": "Przypomnij mi o",
       "repeat": "Powtarzanie",
       "repeat-never": "Nie powtarza się",
@@ -448,6 +449,7 @@
       "next": "Następne przypomnienie: {{time}}",
       "done-today": "Zrobione dzisiaj",
       "save": "Zapisz przypomnienie",
+      "set": "Ustaw przypomnienie",
       "remove": "Usuń przypomnienie",
       "saved": "Przypomnienie zapisane",
       "removed": "Przypomnienie usunięte",

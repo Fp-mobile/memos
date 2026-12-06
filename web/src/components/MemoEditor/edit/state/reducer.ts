@@ -117,6 +117,9 @@ export function editorReducer(state: EditorState, action: EditorAction): EditorS
     case "SET_RESTORED_EDIT_DRAFT":
       return { ...state, restoredEditDraft: action.payload };
 
+    case "SET_REMINDER":
+      return { ...state, reminder: action.payload };
+
     case "RESET":
       return createInitialState();
 

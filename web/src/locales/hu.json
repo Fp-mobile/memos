@@ -433,6 +433,7 @@
     "reminder": {
       "title": "Emlékeztető",
       "description": "Kérjen emlékeztetőt erről a jegyzetről egyszer vagy ütemezetten.",
+      "composer-description": "A jegyzet mentésekor hozzáadódik.",
       "remind-at": "Emlékeztess ekkor",
       "repeat": "Ismétlés",
       "repeat-never": "Nem ismétlődik",
@@ -445,6 +446,7 @@
       "next": "Következő emlékeztető: {{time}}",
       "done-today": "Ma elvégezve",
       "save": "Emlékeztető mentése",
+      "set": "Emlékeztető beállítása",
       "remove": "Emlékeztető eltávolítása",
       "saved": "Emlékeztető mentve",
       "removed": "Emlékeztető eltávolítva",

@@ -434,6 +434,7 @@
     "reminder": {
       "title": "Podsjetnik",
       "description": "Primite podsjetnik za ovu bilješku jednom ili prema rasporedu.",
+      "composer-description": "Dodaje se bilješci kada je spremite.",
       "remind-at": "Podsjeti me u",
       "repeat": "Ponavljanje",
       "repeat-never": "Ne ponavlja se",
@@ -446,6 +447,7 @@
       "next": "Sljedeći podsjetnik: {{time}}",
       "done-today": "Obavljeno danas",
       "save": "Spremi podsjetnik",
+      "set": "Postavi podsjetnik",
       "remove": "Ukloni podsjetnik",
       "saved": "Podsjetnik spremljen",
       "removed": "Podsjetnik uklonjen",

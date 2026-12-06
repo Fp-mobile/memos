@@ -409,6 +409,7 @@
     "reminder": {
       "title": "리마인더",
       "description": "이 메모를 한 번 또는 일정에 따라 알려 드립니다.",
+      "composer-description": "메모를 저장하면 추가됩니다.",
       "remind-at": "알림 시간",
       "repeat": "반복",
       "repeat-never": "반복 안 함",
@@ -421,6 +422,7 @@
       "next": "다음 알림: {{time}}",
       "done-today": "오늘 완료",
       "save": "리마인더 저장",
+      "set": "알림 설정",
       "remove": "리마인더 삭제",
       "saved": "리마인더를 저장했습니다",
       "removed": "리마인더를 삭제했습니다",

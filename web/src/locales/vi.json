@@ -409,6 +409,7 @@
     "reminder": {
       "title": "Lời nhắc",
       "description": "Nhận lời nhắc về ghi chú này một lần hoặc theo lịch.",
+      "composer-description": "Lời nhắc được thêm vào ghi chú khi bạn lưu.",
       "remind-at": "Nhắc tôi lúc",
       "repeat": "Lặp lại",
       "repeat-never": "Không lặp lại",
@@ -421,6 +422,7 @@
       "next": "Lời nhắc tiếp theo: {{time}}",
       "done-today": "Đã xong hôm nay",
       "save": "Lưu lời nhắc",
+      "set": "Đặt lời nhắc",
       "remove": "Xóa lời nhắc",
       "saved": "Đã lưu lời nhắc",
       "removed": "Đã xóa lời nhắc",

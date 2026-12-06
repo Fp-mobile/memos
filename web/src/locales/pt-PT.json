@@ -434,6 +434,7 @@
     "reminder": {
       "title": "Lembrete",
       "description": "Receba um lembrete desta nota uma vez ou segundo um agendamento.",
+      "composer-description": "É adicionado à nota quando a guardar.",
       "remind-at": "Lembrar-me às",
       "repeat": "Repetir",
       "repeat-never": "Não se repete",
@@ -446,6 +447,7 @@
       "next": "Próximo lembrete: {{time}}",
       "done-today": "Feito hoje",
       "save": "Guardar lembrete",
+      "set": "Definir lembrete",
       "remove": "Remover lembrete",
       "saved": "Lembrete guardado",
       "removed": "Lembrete removido",

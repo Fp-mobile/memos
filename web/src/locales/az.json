@@ -556,6 +556,7 @@
     "reminder": {
       "title": "Xatırlatma",
       "description": "Bu qeyd haqqında bir dəfə və ya cədvəl üzrə xatırlatma alın.",
+      "composer-description": "Qeydi yadda saxladığınız zaman ona əlavə olunur.",
       "remind-at": "Mənə xatırlat",
       "repeat": "Təkrar",
       "repeat-never": "Təkrarlanmır",
@@ -568,6 +569,7 @@
       "next": "Növbəti xatırlatma: {{time}}",
       "done-today": "Bu gün edildi",
       "save": "Xatırlatmanı yadda saxla",
+      "set": "Xatırlatma təyin et",
       "remove": "Xatırlatmanı sil",
       "saved": "Xatırlatma yadda saxlanıldı",
       "removed": "Xatırlatma silindi",

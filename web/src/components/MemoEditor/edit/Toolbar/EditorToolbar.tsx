@@ -9,6 +9,7 @@ import { useEditorContext, useEditorSelector } from "../state";
 import type { EditorToolbarProps } from "../types";
 import AudienceMenu from "./AudienceMenu";
 import InsertMenu from "./InsertMenu";
+import { ReminderPopover } from "./ReminderPopover";
 
 export const EditorToolbar: FC<EditorToolbarProps> = ({
   onSave,
@@ -125,6 +126,8 @@ export const EditorToolbar: FC<EditorToolbarProps> = ({
           onSpaceChange={canChooseSpace ? handleSpaceChange : undefined}
           disabled={isSaving}
         />
+        {/* A reminder needs a memo of the author's own: new top-level memos only. Saved memos set it from their detail page. */}
+        {!memoName && !parentMemoName && <ReminderPopover disabled={isSaving} />}
       </div>
 
       <div className="flex shrink-0 flex-row items-center justify-end gap-1">

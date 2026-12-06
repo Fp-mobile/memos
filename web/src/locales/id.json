@@ -409,6 +409,7 @@
     "reminder": {
       "title": "Pengingat",
       "description": "Dapatkan pengingat tentang memo ini sekali atau sesuai jadwal.",
+      "composer-description": "Ditambahkan ke memo saat Anda menyimpannya.",
       "remind-at": "Ingatkan saya pada",
       "repeat": "Ulangi",
       "repeat-never": "Tidak berulang",
@@ -421,6 +422,7 @@
       "next": "Pengingat berikutnya: {{time}}",
       "done-today": "Selesai hari ini",
       "save": "Simpan pengingat",
+      "set": "Atur pengingat",
       "remove": "Hapus pengingat",
       "saved": "Pengingat disimpan",
       "removed": "Pengingat dihapus",
