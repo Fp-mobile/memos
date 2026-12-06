@@ -108,7 +108,7 @@ const MemoHeader: React.FC<MemoHeaderProps> = ({ cardRef, timeDisplay = "relativ
           showVisibility={Boolean(showVisibility)}
           parentPage={parentPage}
           readonly={readonly}
-          showVersionHistory={isMemoDetailPath(location.pathname, memo.name)}
+          showVersionHistory={true}
           onEdit={openEditor}
         />
       )}

@@ -451,6 +451,7 @@ export function useUpdateMemo(name: string | undefined) {
     }, base);
   // Refetches what an update changes outside the memo itself: the lists it belongs to, and its parent's comments.
   const invalidateAround = (memo: Memo) => {
+    queryClient.invalidateQueries({ queryKey: memoKeys.versions(memo.name) });
     queryClient.invalidateQueries({ queryKey: memoKeys.lists() });
     if (memo.parent) {
       // The parent's comment list, and the parent itself, which carries the comment count.
