@@ -407,6 +407,28 @@
       "space": "Membros",
       "space-description": "Todos em {{space}}"
     },
+    "reminder": {
+      "title": "Lembrete",
+      "description": "Receba um lembrete desta nota uma vez ou conforme uma programação.",
+      "remind-at": "Lembrar-me às",
+      "repeat": "Repetir",
+      "repeat-never": "Não se repete",
+      "repeat-daily": "Todos os dias",
+      "repeat-weekly": "Toda semana",
+      "repeat-monthly": "Todo mês",
+      "weekdays": "Nestes dias",
+      "time-zone": "Os horários estão em {{zone}}.",
+      "invalid-time": "Informe uma data e um horário.",
+      "next": "Próximo lembrete: {{time}}",
+      "done-today": "Feito hoje",
+      "save": "Salvar lembrete",
+      "remove": "Remover lembrete",
+      "saved": "Lembrete salvo",
+      "removed": "Lembrete removido",
+      "save-failed": "Não foi possível salvar o lembrete",
+      "remove-failed": "Não foi possível remover o lembrete",
+      "check-failed": "Não foi possível atualizar a marcação de hoje"
+    },
     "share": {
       "active-links": "Links de compartilhamento ativos",
       "copy": "Copiar link",

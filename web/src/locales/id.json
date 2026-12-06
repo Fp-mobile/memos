@@ -406,6 +406,28 @@
       "space": "Anggota",
       "space-description": "Semua di {{space}}"
     },
+    "reminder": {
+      "title": "Pengingat",
+      "description": "Dapatkan pengingat tentang memo ini sekali atau sesuai jadwal.",
+      "remind-at": "Ingatkan saya pada",
+      "repeat": "Ulangi",
+      "repeat-never": "Tidak berulang",
+      "repeat-daily": "Setiap hari",
+      "repeat-weekly": "Setiap minggu",
+      "repeat-monthly": "Setiap bulan",
+      "weekdays": "Pada hari-hari ini",
+      "time-zone": "Waktu dalam {{zone}}.",
+      "invalid-time": "Masukkan tanggal dan waktu.",
+      "next": "Pengingat berikutnya: {{time}}",
+      "done-today": "Selesai hari ini",
+      "save": "Simpan pengingat",
+      "remove": "Hapus pengingat",
+      "saved": "Pengingat disimpan",
+      "removed": "Pengingat dihapus",
+      "save-failed": "Tidak dapat menyimpan pengingat",
+      "remove-failed": "Tidak dapat menghapus pengingat",
+      "check-failed": "Tidak dapat memperbarui centang hari ini"
+    },
     "share": {
       "active-links": "Tautan berbagi aktif",
       "copy": "Salin tautan",

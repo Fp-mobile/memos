@@ -458,6 +458,28 @@
       "space": "成员",
       "space-description": "{{space}} 的所有人"
     },
+    "reminder": {
+      "title": "提醒",
+      "description": "为这条备忘录设置一次性或按计划重复的提醒。",
+      "remind-at": "提醒时间",
+      "repeat": "重复",
+      "repeat-never": "不重复",
+      "repeat-daily": "每天",
+      "repeat-weekly": "每周",
+      "repeat-monthly": "每月",
+      "weekdays": "在以下日期",
+      "time-zone": "时间以 {{zone}} 为准。",
+      "invalid-time": "请输入日期和时间。",
+      "next": "下次提醒：{{time}}",
+      "done-today": "今天已完成",
+      "save": "保存提醒",
+      "remove": "移除提醒",
+      "saved": "提醒已保存",
+      "removed": "提醒已移除",
+      "save-failed": "无法保存提醒",
+      "remove-failed": "无法移除提醒",
+      "check-failed": "无法更新今天的完成状态"
+    },
     "share": {
       "active-links": "活跃的分享链接",
       "copy": "复制链接",

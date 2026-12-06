@@ -406,6 +406,28 @@
       "space": "멤버",
       "space-description": "{{space}}의 모든 사람"
     },
+    "reminder": {
+      "title": "리마인더",
+      "description": "이 메모를 한 번 또는 일정에 따라 알려 드립니다.",
+      "remind-at": "알림 시간",
+      "repeat": "반복",
+      "repeat-never": "반복 안 함",
+      "repeat-daily": "매일",
+      "repeat-weekly": "매주",
+      "repeat-monthly": "매월",
+      "weekdays": "요일",
+      "time-zone": "시간은 {{zone}} 기준입니다.",
+      "invalid-time": "날짜와 시간을 입력하세요.",
+      "next": "다음 알림: {{time}}",
+      "done-today": "오늘 완료",
+      "save": "리마인더 저장",
+      "remove": "리마인더 삭제",
+      "saved": "리마인더를 저장했습니다",
+      "removed": "리마인더를 삭제했습니다",
+      "save-failed": "리마인더를 저장할 수 없습니다",
+      "remove-failed": "리마인더를 삭제할 수 없습니다",
+      "check-failed": "오늘 체크를 업데이트할 수 없습니다"
+    },
     "share": {
       "active-links": "활성 공유 링크",
       "copy": "링크 복사",

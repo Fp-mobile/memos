@@ -410,6 +410,28 @@
       "space": "الأعضاء",
       "space-description": "كل من في {{space}}"
     },
+    "reminder": {
+      "title": "تذكير",
+      "description": "احصل على تذكير بهذه المذكرة مرة واحدة أو وفق جدول.",
+      "remind-at": "ذكّرني في",
+      "repeat": "التكرار",
+      "repeat-never": "لا يتكرر",
+      "repeat-daily": "كل يوم",
+      "repeat-weekly": "كل أسبوع",
+      "repeat-monthly": "كل شهر",
+      "weekdays": "في هذه الأيام",
+      "time-zone": "الأوقات بتوقيت {{zone}}.",
+      "invalid-time": "أدخل تاريخًا ووقتًا.",
+      "next": "التذكير التالي: {{time}}",
+      "done-today": "تم اليوم",
+      "save": "حفظ التذكير",
+      "remove": "إزالة التذكير",
+      "saved": "تم حفظ التذكير",
+      "removed": "تمت إزالة التذكير",
+      "save-failed": "تعذّر حفظ التذكير",
+      "remove-failed": "تعذّرت إزالة التذكير",
+      "check-failed": "تعذّر تحديث إنجاز اليوم"
+    },
     "share": {
       "active-links": "روابط المشاركة النشطة",
       "copy": "انسخ الرابط",

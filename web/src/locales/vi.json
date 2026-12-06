@@ -406,6 +406,28 @@
       "space": "Thành viên",
       "space-description": "Mọi người trong {{space}}"
     },
+    "reminder": {
+      "title": "Lời nhắc",
+      "description": "Nhận lời nhắc về ghi chú này một lần hoặc theo lịch.",
+      "remind-at": "Nhắc tôi lúc",
+      "repeat": "Lặp lại",
+      "repeat-never": "Không lặp lại",
+      "repeat-daily": "Hằng ngày",
+      "repeat-weekly": "Hằng tuần",
+      "repeat-monthly": "Hằng tháng",
+      "weekdays": "Vào những ngày này",
+      "time-zone": "Thời gian theo múi giờ {{zone}}.",
+      "invalid-time": "Nhập ngày và giờ.",
+      "next": "Lời nhắc tiếp theo: {{time}}",
+      "done-today": "Đã xong hôm nay",
+      "save": "Lưu lời nhắc",
+      "remove": "Xóa lời nhắc",
+      "saved": "Đã lưu lời nhắc",
+      "removed": "Đã xóa lời nhắc",
+      "save-failed": "Không thể lưu lời nhắc",
+      "remove-failed": "Không thể xóa lời nhắc",
+      "check-failed": "Không thể cập nhật đánh dấu hôm nay"
+    },
     "share": {
       "active-links": "Liên kết chia sẻ đang hoạt động",
       "copy": "Sao chép liên kết",
