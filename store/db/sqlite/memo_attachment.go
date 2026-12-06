@@ -79,6 +79,23 @@ func (d *DB) ApplyMemoMutation(ctx context.Context, mutation *store.MemoMutation
 	if creatorID != mutation.MemoCreatorID || content != mutation.ExpectedMemoContent {
 		return errors.Wrap(store.ErrMemoMutationConflict, "memo changed while applying mutation")
 	}
+
+	// Save the previous content before applying the update.
+	if mutation.MemoUpdate != nil &&
+		mutation.MemoUpdate.Content != nil &&
+		*mutation.MemoUpdate.Content != content {
+		_, err := conn.ExecContext(
+			ctx,
+			`INSERT INTO memo_version (memo_id, creator_id, content) VALUES (?, ?, ?)`,
+			mutation.MemoID,
+			actorUserID,
+			content,
+		)
+		if err != nil {
+			return errors.Wrap(err, "failed to save memo version")
+		}
+	}
+
 	removedAttachments, err := listSQLiteAttachmentSnapshots(ctx, conn, mutation.RemovedAttachmentIDs)
 	if err != nil {
 		return errors.Wrap(err, "failed to read removed attachments")
