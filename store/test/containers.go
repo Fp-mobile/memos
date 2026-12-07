@@ -146,6 +146,10 @@ func GetMySQLDSN(t *testing.T) string {
 				mysql.WithDatabase("init_db"),
 				mysql.WithUsername(testUser),
 				mysql.WithPassword(testPassword),
+				// Every test creates its own database, so the server holds thousands of tables. With the
+				// default cache of 2000 definitions, a table can be evicted between preparing and running a
+				// statement, and a delete that cascades through foreign keys then fails with error 1615.
+				testcontainers.WithCmd("--table-definition-cache=20000"),
 			)...)
 			mysqlContainer.Store(container)
 			if startErr != nil {
