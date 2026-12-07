@@ -66,8 +66,9 @@ registration token, or for admin access.
 
 1. In the repository, open **Settings → Actions → Runners → New self-hosted runner**, and pick **Linux**,
    **x64**.
-2. On the server, run the commands GitHub shows, in a new folder such as `~/memos-runner`. When asked for
-   labels, enter your own label: `ec2-<your name>`, for example `ec2-serena`.
+2. On the server, run the commands GitHub shows, in a new folder such as `~/memos-runner`. Rename only the
+   folder: the download and checksum lines must stay exactly as GitHub shows them. When asked for labels,
+   enter your own label: `ec2-<your name>`, for example `ec2-serena`. Skip `./run.sh`.
 3. From that folder, install the runner as a service so it survives restarts:
 
    ```bash
@@ -100,6 +101,10 @@ The database lives in the `memos-data` Docker volume on the server, so redeploys
 
 ## Troubleshooting
 
+- **Cannot connect to the Docker daemon:** run `sudo systemctl status docker --no-pager`. If it failed with
+  `no sockets found via socket activation`, which happens when Docker's packages replace Ubuntu's `docker.io`,
+  run `sudo systemctl reset-failed docker.socket docker.service`, `sudo systemctl enable --now docker.socket`
+  and `sudo systemctl start docker.service`, then re-run the failed deploy job.
 - **Deploy is queued:** the server is stopped or the runner is offline. Start the instance, then on the
   server run `cd ~/memos-runner && sudo ./svc.sh status`, and `sudo ./svc.sh start` if it is stopped.
 - **The site does not load:** on the server, `curl -fsS http://127.0.0.1/healthz` should print `Service ready.`
