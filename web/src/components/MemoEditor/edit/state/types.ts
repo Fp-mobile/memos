@@ -1,3 +1,4 @@
+import type { MemoReminderInput } from "@/hooks/useMemoReminderQueries";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import type { Location, MemoRelation } from "@/types/proto/api/memo_service_pb";
 import { Visibility } from "@/types/proto/api/memo_service_pb";
@@ -50,6 +51,8 @@ export interface EditorState {
    * written against an older version and the user must choose which to keep.
    */
   restoredEditDraft?: { memoChanged: boolean; baseUpdateTime: string };
+  /** A reminder chosen for a new memo, set on the memo once the server has it. */
+  reminder?: MemoReminderInput;
 }
 
 export type EditorAction =
@@ -70,6 +73,7 @@ export type EditorAction =
   | { type: "SET_DRAWING_MEMO_UPDATE"; payload: boolean }
   | { type: "SET_TAG_SUGGESTIONS"; payload: EditorState["tagSuggestions"] }
   | { type: "SET_RESTORED_EDIT_DRAFT"; payload: EditorState["restoredEditDraft"] }
+  | { type: "SET_REMINDER"; payload: EditorState["reminder"] }
   | { type: "RESET" };
 
 // Module-private template for createInitialState.

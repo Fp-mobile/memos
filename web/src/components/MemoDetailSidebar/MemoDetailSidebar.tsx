@@ -1,6 +1,7 @@
 import { Menu } from "@usememos/ui";
 import copy from "copy-to-clipboard";
 import {
+  BellIcon,
   ChevronDownIcon,
   CornerUpLeftIcon,
   Edit3Icon,
@@ -37,6 +38,7 @@ import { Memo, type MemoRelation, Visibility } from "@/types/proto/api/memo_serv
 import { useTranslate } from "@/utils/i18n";
 import { canManageMemo } from "@/utils/user";
 import MemoOutline from "./MemoOutline";
+import MemoReminderPanel from "./MemoReminderPanel";
 import MemoSharePanel from "./MemoSharePanel";
 
 interface Props {
@@ -113,6 +115,7 @@ const MemoDetailSidebar = ({
   const { profile } = useInstance();
   const { userTagsSetting } = useAuth();
   const [sharePanelOpen, setSharePanelOpen] = useState(false);
+  const [reminderPanelOpen, setReminderPanelOpen] = useState(false);
 
   const readonly = forceReadonly || !canManageMemo(memo, currentUser);
   const canEdit = !!onEdit && !readonly && memo.state === State.NORMAL;
@@ -123,6 +126,8 @@ const MemoDetailSidebar = ({
     canManageMemo(memo, currentUser) &&
     memo.state === State.NORMAL &&
     memo.visibility !== Visibility.SPACE;
+  // Reminders are personal: only the memo's creator sets them, not instance admins.
+  const canSetReminder = !forceReadonly && !!currentUser && memo.creator === currentUser.name && memo.state === State.NORMAL;
 
   const headings = useMemo(() => (contentHidden ? [] : extractHeadings(memo.content)), [contentHidden, memo.content]);
   const { referenced } = useMemo(() => getRelationBuckets(memo.relations, memo.name), [memo.relations, memo.name]);
@@ -217,6 +222,7 @@ const MemoDetailSidebar = ({
       <SidebarSection label={t("common.actions")}>
         {canEdit && <SidebarRow icon={Edit3Icon} label={t("common.edit")} onClick={onEdit} />}
         {canComment && <SidebarRow icon={MessageSquarePlusIcon} label={t("memo.comment.write-a-comment")} onClick={onCommentCreate} />}
+        {canSetReminder && <SidebarRow icon={BellIcon} label={t("memo.reminder.title")} onClick={() => setReminderPanelOpen(true)} />}
         <Menu.Root modal={false}>
           <Menu.Trigger
             aria-label={t("common.share")}
@@ -249,6 +255,7 @@ const MemoDetailSidebar = ({
       </SidebarSection>
 
       {sharePanelOpen && <MemoSharePanel memoName={memo.name} open={sharePanelOpen} onClose={() => setSharePanelOpen(false)} />}
+      {reminderPanelOpen && <MemoReminderPanel memoName={memo.name} open={reminderPanelOpen} onClose={() => setReminderPanelOpen(false)} />}
     </div>
   );
 };

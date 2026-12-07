@@ -15,6 +15,7 @@ import { InstanceProvider, useInstance } from "@/contexts/InstanceContext";
 import { useImageRetryOnReconnect } from "@/hooks/useImageRetryOnReconnect";
 import { useLiveMemoRefresh } from "@/hooks/useLiveMemoRefresh";
 import { useOutboxRuntime } from "@/hooks/useOutbox";
+import { useReminderAlerts } from "@/hooks/useReminderAlerts";
 import { useTokenRefreshOnFocus } from "@/hooks/useTokenRefreshOnFocus";
 import { getReachability, onReachable, startReachabilityMonitor } from "@/lib/offline/reachability";
 import { syncImageCache, trimViews } from "@/lib/offline/reading-copy";
@@ -114,6 +115,9 @@ function AppInitializer({ children }: { children: React.ReactNode }) {
 
   // Live refresh: listen for memo changes via SSE and invalidate caches.
   useLiveMemoRefresh();
+
+  // A reminder that comes due shows as a toast, and as a system notification when allowed.
+  useReminderAlerts();
 
   // The outbox: memos written here that the server does not have yet are sent when it answers.
   useOutboxRuntime(currentUser?.name);

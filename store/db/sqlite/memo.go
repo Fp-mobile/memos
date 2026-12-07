@@ -342,6 +342,9 @@ func (d *DB) DeleteMemo(ctx context.Context, delete *store.DeleteMemo) error {
 	if _, err := tx.ExecContext(ctx, "DELETE FROM `reaction` WHERE `memo_id` = ?", delete.ID); err != nil {
 		return errors.Wrap(err, "failed to delete memo reactions")
 	}
+	if err := deleteMemoRemindersByMemoIDsTx(ctx, tx, []int32{delete.ID}); err != nil {
+		return errors.Wrap(err, "failed to delete memo reminders")
+	}
 	if err := tx.Commit(); err != nil {
 		return errors.Wrap(err, "failed to commit memo delete transaction")
 	}

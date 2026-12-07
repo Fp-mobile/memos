@@ -13,6 +13,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"github.com/usememos/memos/core/access"
+	"github.com/usememos/memos/core/memoreminder"
 	apipb "github.com/usememos/memos/proto/gen/api"
 	storepb "github.com/usememos/memos/proto/gen/store"
 	"github.com/usememos/memos/store"
@@ -446,4 +447,82 @@ func validateUpdateMemoVisibility(visibility apipb.Visibility) (store.Visibility
 		return "", status.Errorf(codes.InvalidArgument, "visibility must be specified")
 	}
 	return validateCreateMemoVisibility(visibility)
+}
+
+// convertMemoReminderFromStore converts a stored reminder to its API message.
+// next_remind_time is computed relative to now.
+func convertMemoReminderFromStore(reminder *store.MemoReminder, memoUID string, now time.Time) *apipb.MemoReminder {
+	pb := &apipb.MemoReminder{
+		Name:       buildMemoReminderName(memoUID),
+		RemindTime: timestamppb.New(time.Unix(reminder.RemindTs, 0)),
+		TimeZone:   reminder.Timezone,
+		CreateTime: timestamppb.New(time.Unix(reminder.CreatedTs, 0)),
+		UpdateTime: timestamppb.New(time.Unix(reminder.UpdatedTs, 0)),
+	}
+	if reminder.DismissedTs != nil {
+		pb.DismissTime = timestamppb.New(time.Unix(*reminder.DismissedTs, 0))
+	}
+	if reminder.RecurrenceFreq != "" {
+		recurrence := &apipb.MemoReminder_Recurrence{
+			Frequency: apipb.MemoReminder_Frequency(apipb.MemoReminder_Frequency_value[reminder.RecurrenceFreq]),
+		}
+		if weekdays, err := memoreminder.ParseWeekdays(reminder.RecurrenceWeekdays); err == nil {
+			for _, weekday := range weekdays {
+				recurrence.Weekdays = append(recurrence.Weekdays, int32(weekday))
+			}
+		}
+		if reminder.RecurrenceUntilTs != nil {
+			recurrence.UntilTime = timestamppb.New(time.Unix(*reminder.RecurrenceUntilTs, 0))
+		}
+		pb.Recurrence = recurrence
+	}
+	if reminder.DismissedTs == nil {
+		if schedule, err := memoreminder.NewSchedule(reminder); err == nil {
+			if next, ok := schedule.Next(now); ok {
+				pb.NextRemindTime = timestamppb.New(next)
+			}
+		}
+	}
+	return pb
+}
+
+// convertMemoReminderToStore converts the writable fields of a reminder
+// message. memoreminder.Normalize checks the result.
+func convertMemoReminderToStore(pb *apipb.MemoReminder) (*store.MemoReminder, error) {
+	if pb.RemindTime == nil {
+		return nil, errors.New("remind_time is required")
+	}
+	reminder := &store.MemoReminder{
+		RemindTs: pb.RemindTime.AsTime().Unix(),
+		Timezone: pb.TimeZone,
+	}
+	if pb.DismissTime != nil {
+		ts := pb.DismissTime.AsTime().Unix()
+		reminder.DismissedTs = &ts
+	}
+	if recurrence := pb.Recurrence; recurrence != nil {
+		if recurrence.Frequency == apipb.MemoReminder_FREQUENCY_UNSPECIFIED {
+			return nil, errors.New("recurrence.frequency is required")
+		}
+		reminder.RecurrenceFreq = recurrence.Frequency.String()
+		weekdays := make([]int, len(recurrence.Weekdays))
+		for i, weekday := range recurrence.Weekdays {
+			weekdays[i] = int(weekday)
+		}
+		reminder.RecurrenceWeekdays = memoreminder.FormatWeekdays(weekdays)
+		if recurrence.UntilTime != nil {
+			ts := recurrence.UntilTime.AsTime().Unix()
+			reminder.RecurrenceUntilTs = &ts
+		}
+	}
+	return reminder, nil
+}
+
+// convertMemoReminderOccurrenceFromStore converts a completed occurrence to its API message.
+func convertMemoReminderOccurrenceFromStore(occurrence *store.MemoReminderOccurrence, memoUID string) *apipb.MemoReminderOccurrence {
+	return &apipb.MemoReminderOccurrence{
+		Name:           buildMemoReminderOccurrenceName(memoUID, occurrence.OccurrenceDate),
+		OccurrenceDate: occurrence.OccurrenceDate,
+		DoneTime:       timestamppb.New(time.Unix(occurrence.DoneTs, 0)),
+	}
 }

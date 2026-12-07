@@ -917,6 +917,9 @@ message UserNotification {
 
     // Output only. Details of a SPACE_INVITATION notification.
     SpaceInvitationPayload space_invitation = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+    // Output only. Details of a MEMO_REMINDER notification.
+    MemoReminderPayload memo_reminder = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
   }
 
   // Optional. The status of the notification.
@@ -943,6 +946,21 @@ message UserNotification {
     MEMO_MENTION = 2;
     // Someone invited the receiver to a space.
     SPACE_INVITATION = 3;
+    // A reminder the receiver set on their memo came due.
+    MEMO_REMINDER = 4;
+  }
+
+  // MemoReminderPayload holds the details of a MEMO_REMINDER notification.
+  message MemoReminderPayload {
+    // The memo the reminder is set on.
+    // Format: memos/{memo}
+    string memo = 1;
+
+    // Preview text of the memo.
+    string memo_snippet = 2;
+
+    // The occurrence that came due.
+    google.protobuf.Timestamp remind_time = 3;
   }
 
   // MemoCommentPayload holds the details of a MEMO_COMMENT notification.

@@ -21,12 +21,20 @@ message InboxMessage {
     int32 space_id = 1;
   }
 
+  message MemoReminderPayload {
+    // The memo the reminder belongs to.
+    int32 memo_id = 1;
+    // The occurrence that came due, in unix seconds.
+    int64 remind_ts = 2;
+  }
+
   // The type of the inbox message.
   Type type = 1;
   oneof payload {
     MemoCommentPayload memo_comment = 2;
     MemoMentionPayload memo_mention = 3;
     SpaceInvitationPayload space_invitation = 4;
+    MemoReminderPayload memo_reminder = 5;
   }
 
   enum Type {
@@ -37,5 +45,7 @@ message InboxMessage {
     MEMO_MENTION = 2;
     // Space invitation notification.
     SPACE_INVITATION = 3;
+    // Memo reminder notification.
+    MEMO_REMINDER = 4;
   }
 }

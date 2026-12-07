@@ -949,6 +949,27 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/Status'
+    /api/memos/-/reminders:
+        get:
+            tags:
+                - MemoService
+            description: |-
+                ListMemoReminders lists the caller's reminders across all of their memos,
+                 ordered by remind_time.
+            operationId: MemoService_ListMemoReminders
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListMemoRemindersResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
     /api/memos/{memo}:
         get:
             tags:
@@ -1295,6 +1316,195 @@ paths:
                         schema:
                             $ref: '#/components/schemas/SetMemoRelationsRequest'
                 required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/memos/{memo}/reminder:
+        get:
+            tags:
+                - MemoService
+            description: |-
+                GetMemoReminder returns a memo's reminder. Requires the memo creator.
+                 Returns NOT_FOUND if the memo has no reminder.
+            operationId: MemoService_GetMemoReminder
+            parameters:
+                - name: memo
+                  in: path
+                  description: The memo id.
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/MemoReminder'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        put:
+            tags:
+                - MemoService
+            description: |-
+                UpsertMemoReminder creates the memo's reminder, or replaces it if one
+                 exists. Requires the memo creator; instance administrators may not set
+                 reminders on other users' memos.
+            operationId: MemoService_UpsertMemoReminder
+            parameters:
+                - name: memo
+                  in: path
+                  description: The memo id.
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/MemoReminder'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/MemoReminder'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - MemoService
+            description: |-
+                DeleteMemoReminder removes a memo's reminder and its completed
+                 occurrences. Requires the memo creator.
+            operationId: MemoService_DeleteMemoReminder
+            parameters:
+                - name: memo
+                  in: path
+                  description: The memo id.
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/memos/{memo}/reminderOccurrences:
+        get:
+            tags:
+                - MemoService
+            description: |-
+                ListMemoReminderOccurrences lists the occurrences of a reminder that were
+                 marked done. Requires the memo creator.
+            operationId: MemoService_ListMemoReminderOccurrences
+            parameters:
+                - name: memo
+                  in: path
+                  description: The memo id.
+                  required: true
+                  schema:
+                    type: string
+                - name: startDate
+                  in: query
+                  description: Optional. The earliest occurrence date to return, YYYY-MM-DD, inclusive.
+                  schema:
+                    type: string
+                - name: endDate
+                  in: query
+                  description: Optional. The latest occurrence date to return, YYYY-MM-DD, inclusive.
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListMemoReminderOccurrencesResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - MemoService
+            description: |-
+                CreateMemoReminderOccurrence marks one occurrence of a reminder done.
+                 The date must be a scheduled occurrence and not in the future. Marking an
+                 occurrence twice returns the existing record. Requires the memo creator.
+            operationId: MemoService_CreateMemoReminderOccurrence
+            parameters:
+                - name: memo
+                  in: path
+                  description: The memo id.
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/MemoReminderOccurrence'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/MemoReminderOccurrence'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/memos/{memo}/reminderOccurrences/{reminderOccurrence}:
+        delete:
+            tags:
+                - MemoService
+            description: |-
+                DeleteMemoReminderOccurrence unmarks a completed occurrence. Requires the
+                 memo creator.
+            operationId: MemoService_DeleteMemoReminderOccurrence
+            parameters:
+                - name: memo
+                  in: path
+                  description: The memo id.
+                  required: true
+                  schema:
+                    type: string
+                - name: reminderOccurrence
+                  in: path
+                  description: The reminderOccurrence id.
+                  required: true
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -4460,6 +4670,24 @@ components:
                     type: string
                     description: A token to retrieve the next page. Empty when there are no more pages.
             description: Response message for MemoService.ListMemoRelations.
+        ListMemoReminderOccurrencesResponse:
+            type: object
+            properties:
+                occurrences:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/MemoReminderOccurrence'
+                    description: The completed occurrences, ordered by date.
+            description: Response message for MemoService.ListMemoReminderOccurrences.
+        ListMemoRemindersResponse:
+            type: object
+            properties:
+                reminders:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/MemoReminder'
+                    description: The caller's reminders, ordered by remind_time.
+            description: Response message for MemoService.ListMemoReminders.
         ListMemoSharesResponse:
             type: object
             properties:
@@ -4826,6 +5054,107 @@ components:
                         Output only. A plain-text snippet of the memo content. Empty in
                          ListMemos responses.
             description: MemoRef identifies a memo in a relation.
+        MemoReminder:
+            required:
+                - remindTime
+            type: object
+            properties:
+                name:
+                    type: string
+                    description: |-
+                        Identifier. The resource name of the reminder.
+                         Format: memos/{memo}/reminder
+                remindTime:
+                    type: string
+                    description: |-
+                        Required. The first time the reminder fires. Its local time of day, in
+                         time_zone, is kept for every occurrence.
+                    format: date-time
+                timeZone:
+                    type: string
+                    description: |-
+                        Optional. The IANA time zone used to place occurrences on local dates,
+                         such as "America/Toronto". Defaults to "UTC".
+                dismissTime:
+                    type: string
+                    description: Optional. Set to dismiss the reminder. Unset while it is active.
+                    format: date-time
+                recurrence:
+                    allOf:
+                        - $ref: '#/components/schemas/MemoReminder_Recurrence'
+                    description: Optional. Makes the reminder repeat. Unset for a one-time reminder.
+                nextRemindTime:
+                    readOnly: true
+                    type: string
+                    description: |-
+                        Output only. The next time the reminder fires after now. Unset when the
+                         reminder is dismissed or has no occurrence left.
+                    format: date-time
+                createTime:
+                    readOnly: true
+                    type: string
+                    description: Output only. The creation time.
+                    format: date-time
+                updateTime:
+                    readOnly: true
+                    type: string
+                    description: Output only. The last update time.
+                    format: date-time
+            description: |-
+                MemoReminder is a reminder on a memo. A memo has at most one reminder. A
+                 reminder without recurrence fires once at remind_time; with recurrence it
+                 repeats, and each repeat is an occurrence that can be marked done.
+        MemoReminderOccurrence:
+            required:
+                - occurrenceDate
+            type: object
+            properties:
+                name:
+                    type: string
+                    description: |-
+                        Identifier. The resource name of the occurrence. The
+                         {reminder_occurrence} segment is its date.
+                         Format: memos/{memo}/reminderOccurrences/{reminder_occurrence}
+                occurrenceDate:
+                    type: string
+                    description: |-
+                        Required. The local date of the occurrence in the reminder's time zone,
+                         formatted YYYY-MM-DD.
+                doneTime:
+                    readOnly: true
+                    type: string
+                    description: Output only. When the occurrence was marked done.
+                    format: date-time
+            description: MemoReminderOccurrence records that one occurrence of a reminder was done.
+        MemoReminder_Recurrence:
+            required:
+                - frequency
+            type: object
+            properties:
+                frequency:
+                    enum:
+                        - FREQUENCY_UNSPECIFIED
+                        - DAILY
+                        - WEEKLY
+                        - MONTHLY
+                    type: string
+                    description: Required. How often the reminder repeats.
+                    format: enum
+                weekdays:
+                    type: array
+                    items:
+                        type: integer
+                        format: int32
+                    description: |-
+                        Optional. For WEEKLY only: ISO weekdays, 1 (Monday) to 7 (Sunday).
+                         Defaults to the weekday of remind_time.
+                untilTime:
+                    type: string
+                    description: |-
+                        Optional. No occurrence falls after this time. Must not be before
+                         remind_time. If unset, the reminder repeats forever.
+                    format: date-time
+            description: Recurrence makes a reminder repeat.
         MemoShare:
             type: object
             properties:
@@ -5735,6 +6064,7 @@ components:
                         - MEMO_COMMENT
                         - MEMO_MENTION
                         - SPACE_INVITATION
+                        - MEMO_REMINDER
                     type: string
                     description: Output only. The type of the notification.
                     format: enum
@@ -5753,6 +6083,11 @@ components:
                     allOf:
                         - $ref: '#/components/schemas/UserNotification_SpaceInvitationPayload'
                     description: Output only. Details of a SPACE_INVITATION notification.
+                memoReminder:
+                    readOnly: true
+                    allOf:
+                        - $ref: '#/components/schemas/UserNotification_MemoReminderPayload'
+                    description: Output only. Details of a MEMO_REMINDER notification.
                 status:
                     enum:
                         - STATUS_UNSPECIFIED
@@ -5807,6 +6142,22 @@ components:
                     type: string
                     description: Preview text of the related parent memo.
             description: MemoMentionPayload holds the details of a MEMO_MENTION notification.
+        UserNotification_MemoReminderPayload:
+            type: object
+            properties:
+                memo:
+                    type: string
+                    description: |-
+                        The memo the reminder is set on.
+                         Format: memos/{memo}
+                memoSnippet:
+                    type: string
+                    description: Preview text of the memo.
+                remindTime:
+                    type: string
+                    description: The occurrence that came due.
+                    format: date-time
+            description: MemoReminderPayload holds the details of a MEMO_REMINDER notification.
         UserNotification_SpaceInvitationPayload:
             type: object
             properties:

@@ -130,6 +130,15 @@ type Driver interface {
 	GetMemoShare(ctx context.Context, find *FindMemoShare) (*MemoShare, error)
 	DeleteMemoShare(ctx context.Context, delete *DeleteMemoShare) error
 
+	// MemoReminder model related methods.
+	UpsertMemoReminder(ctx context.Context, upsert *MemoReminder) (*MemoReminder, error)
+	ListMemoReminders(ctx context.Context, find *FindMemoReminder) ([]*MemoReminder, error)
+	DeleteMemoReminder(ctx context.Context, delete *DeleteMemoReminder) error
+	ClaimMemoReminderNotification(ctx context.Context, id int32, dueTs int64) (bool, error)
+	CreateMemoReminderOccurrence(ctx context.Context, create *MemoReminderOccurrence) (*MemoReminderOccurrence, error)
+	ListMemoReminderOccurrences(ctx context.Context, find *FindMemoReminderOccurrence) ([]*MemoReminderOccurrence, error)
+	DeleteMemoReminderOccurrence(ctx context.Context, delete *DeleteMemoReminderOccurrence) error
+
 	// UserIdentity model related methods.
 	CreateUserIdentity(ctx context.Context, create *UserIdentity) (*UserIdentity, error)
 	CreateUserWithIdentity(ctx context.Context, createUser *User, createIdentity *UserIdentity) (*User, error)

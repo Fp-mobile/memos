@@ -147,6 +147,62 @@ service MemoService {
     option (google.api.method_signature) = "name";
   }
 
+  // GetMemoReminder returns a memo's reminder. Requires the memo creator.
+  // Returns NOT_FOUND if the memo has no reminder.
+  rpc GetMemoReminder(GetMemoReminderRequest) returns (MemoReminder) {
+    option (google.api.http) = {get: "/api/{name=memos/*/reminder}"};
+    option (google.api.method_signature) = "name";
+  }
+
+  // ListMemoReminders lists the caller's reminders across all of their memos,
+  // ordered by remind_time.
+  rpc ListMemoReminders(ListMemoRemindersRequest) returns (ListMemoRemindersResponse) {
+    option (google.api.http) = {get: "/api/memos/-/reminders"};
+  }
+
+  // UpsertMemoReminder creates the memo's reminder, or replaces it if one
+  // exists. Requires the memo creator; instance administrators may not set
+  // reminders on other users' memos.
+  rpc UpsertMemoReminder(UpsertMemoReminderRequest) returns (MemoReminder) {
+    option (google.api.http) = {
+      put: "/api/{reminder.name=memos/*/reminder}"
+      body: "reminder"
+    };
+    option (google.api.method_signature) = "reminder";
+  }
+
+  // DeleteMemoReminder removes a memo's reminder and its completed
+  // occurrences. Requires the memo creator.
+  rpc DeleteMemoReminder(DeleteMemoReminderRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/{name=memos/*/reminder}"};
+    option (google.api.method_signature) = "name";
+  }
+
+  // ListMemoReminderOccurrences lists the occurrences of a reminder that were
+  // marked done. Requires the memo creator.
+  rpc ListMemoReminderOccurrences(ListMemoReminderOccurrencesRequest) returns (ListMemoReminderOccurrencesResponse) {
+    option (google.api.http) = {get: "/api/{parent=memos/*}/reminderOccurrences"};
+    option (google.api.method_signature) = "parent";
+  }
+
+  // CreateMemoReminderOccurrence marks one occurrence of a reminder done.
+  // The date must be a scheduled occurrence and not in the future. Marking an
+  // occurrence twice returns the existing record. Requires the memo creator.
+  rpc CreateMemoReminderOccurrence(CreateMemoReminderOccurrenceRequest) returns (MemoReminderOccurrence) {
+    option (google.api.http) = {
+      post: "/api/{parent=memos/*}/reminderOccurrences"
+      body: "occurrence"
+    };
+    option (google.api.method_signature) = "parent,occurrence";
+  }
+
+  // DeleteMemoReminderOccurrence unmarks a completed occurrence. Requires the
+  // memo creator.
+  rpc DeleteMemoReminderOccurrence(DeleteMemoReminderOccurrenceRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/{name=memos/*/reminderOccurrences/*}"};
+    option (google.api.method_signature) = "name";
+  }
+
   // GetSharedMemo resolves a share token to its memo. No authentication is
   // required. Returns NOT_FOUND if the token is invalid or expired.
   rpc GetSharedMemo(GetSharedMemoRequest) returns (Memo) {
@@ -667,6 +723,174 @@ message DeleteMemoShareRequest {
   string name = 1 [
     (google.api.field_behavior) = REQUIRED,
     (google.api.resource_reference) = {type: "memos.api/MemoShare"}
+  ];
+}
+
+// MemoReminder is a reminder on a memo. A memo has at most one reminder. A
+// reminder without recurrence fires once at remind_time; with recurrence it
+// repeats, and each repeat is an occurrence that can be marked done.
+message MemoReminder {
+  option (google.api.resource) = {
+    type: "memos.api/MemoReminder"
+    pattern: "memos/{memo}/reminder"
+    singular: "memoReminder"
+    plural: "memoReminders"
+  };
+
+  // Frequency is how often a recurring reminder repeats.
+  enum Frequency {
+    FREQUENCY_UNSPECIFIED = 0;
+    // Every day.
+    DAILY = 1;
+    // On the weekdays listed in Recurrence.weekdays.
+    WEEKLY = 2;
+    // On the day of the month of remind_time. In shorter months the reminder
+    // falls on the month's last day.
+    MONTHLY = 3;
+  }
+
+  // Recurrence makes a reminder repeat.
+  message Recurrence {
+    // Required. How often the reminder repeats.
+    Frequency frequency = 1 [(google.api.field_behavior) = REQUIRED];
+
+    // Optional. For WEEKLY only: ISO weekdays, 1 (Monday) to 7 (Sunday).
+    // Defaults to the weekday of remind_time.
+    repeated int32 weekdays = 2 [(google.api.field_behavior) = OPTIONAL];
+
+    // Optional. No occurrence falls after this time. Must not be before
+    // remind_time. If unset, the reminder repeats forever.
+    optional google.protobuf.Timestamp until_time = 3 [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  // Identifier. The resource name of the reminder.
+  // Format: memos/{memo}/reminder
+  string name = 1 [(google.api.field_behavior) = IDENTIFIER];
+
+  // Required. The first time the reminder fires. Its local time of day, in
+  // time_zone, is kept for every occurrence.
+  google.protobuf.Timestamp remind_time = 2 [(google.api.field_behavior) = REQUIRED];
+
+  // Optional. The IANA time zone used to place occurrences on local dates,
+  // such as "America/Toronto". Defaults to "UTC".
+  string time_zone = 3 [(google.api.field_behavior) = OPTIONAL];
+
+  // Optional. Set to dismiss the reminder. Unset while it is active.
+  optional google.protobuf.Timestamp dismiss_time = 4 [(google.api.field_behavior) = OPTIONAL];
+
+  // Optional. Makes the reminder repeat. Unset for a one-time reminder.
+  optional Recurrence recurrence = 5 [(google.api.field_behavior) = OPTIONAL];
+
+  // Output only. The next time the reminder fires after now. Unset when the
+  // reminder is dismissed or has no occurrence left.
+  optional google.protobuf.Timestamp next_remind_time = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. The creation time.
+  google.protobuf.Timestamp create_time = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. The last update time.
+  google.protobuf.Timestamp update_time = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// MemoReminderOccurrence records that one occurrence of a reminder was done.
+message MemoReminderOccurrence {
+  option (google.api.resource) = {
+    type: "memos.api/MemoReminderOccurrence"
+    pattern: "memos/{memo}/reminderOccurrences/{reminder_occurrence}"
+    singular: "memoReminderOccurrence"
+    plural: "memoReminderOccurrences"
+  };
+
+  // Identifier. The resource name of the occurrence. The
+  // {reminder_occurrence} segment is its date.
+  // Format: memos/{memo}/reminderOccurrences/{reminder_occurrence}
+  string name = 1 [(google.api.field_behavior) = IDENTIFIER];
+
+  // Required. The local date of the occurrence in the reminder's time zone,
+  // formatted YYYY-MM-DD.
+  string occurrence_date = 2 [(google.api.field_behavior) = REQUIRED];
+
+  // Output only. When the occurrence was marked done.
+  google.protobuf.Timestamp done_time = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// Request message for MemoService.GetMemoReminder.
+message GetMemoReminderRequest {
+  // Required. The resource name of the reminder.
+  // Format: memos/{memo}/reminder
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = {type: "memos.api/MemoReminder"}
+  ];
+}
+
+// Request message for MemoService.ListMemoReminders.
+message ListMemoRemindersRequest {}
+
+// Response message for MemoService.ListMemoReminders.
+message ListMemoRemindersResponse {
+  // The caller's reminders, ordered by remind_time.
+  repeated MemoReminder reminders = 1;
+}
+
+// Request message for MemoService.UpsertMemoReminder.
+message UpsertMemoReminderRequest {
+  // Required. The reminder to store. Its name identifies the memo.
+  MemoReminder reminder = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+// Request message for MemoService.DeleteMemoReminder.
+message DeleteMemoReminderRequest {
+  // Required. The resource name of the reminder.
+  // Format: memos/{memo}/reminder
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = {type: "memos.api/MemoReminder"}
+  ];
+}
+
+// Request message for MemoService.ListMemoReminderOccurrences.
+message ListMemoReminderOccurrencesRequest {
+  // Required. The resource name of the memo whose reminder it is.
+  // Format: memos/{memo}
+  string parent = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = {type: "memos.api/Memo"}
+  ];
+
+  // Optional. The earliest occurrence date to return, YYYY-MM-DD, inclusive.
+  string start_date = 2 [(google.api.field_behavior) = OPTIONAL];
+
+  // Optional. The latest occurrence date to return, YYYY-MM-DD, inclusive.
+  string end_date = 3 [(google.api.field_behavior) = OPTIONAL];
+}
+
+// Response message for MemoService.ListMemoReminderOccurrences.
+message ListMemoReminderOccurrencesResponse {
+  // The completed occurrences, ordered by date.
+  repeated MemoReminderOccurrence occurrences = 1;
+}
+
+// Request message for MemoService.CreateMemoReminderOccurrence.
+message CreateMemoReminderOccurrenceRequest {
+  // Required. The resource name of the memo whose reminder it is.
+  // Format: memos/{memo}
+  string parent = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = {type: "memos.api/Memo"}
+  ];
+
+  // Required. The occurrence to mark done.
+  MemoReminderOccurrence occurrence = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+// Request message for MemoService.DeleteMemoReminderOccurrence.
+message DeleteMemoReminderOccurrenceRequest {
+  // Required. The resource name of the occurrence.
+  // Format: memos/{memo}/reminderOccurrences/{reminder_occurrence}
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = {type: "memos.api/MemoReminderOccurrence"}
   ];
 }
 

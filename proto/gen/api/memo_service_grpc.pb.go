@@ -20,24 +20,31 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MemoService_ListMemos_FullMethodName            = "/memos.api.MemoService/ListMemos"
-	MemoService_GetMemo_FullMethodName              = "/memos.api.MemoService/GetMemo"
-	MemoService_CreateMemo_FullMethodName           = "/memos.api.MemoService/CreateMemo"
-	MemoService_UpdateMemo_FullMethodName           = "/memos.api.MemoService/UpdateMemo"
-	MemoService_DeleteMemo_FullMethodName           = "/memos.api.MemoService/DeleteMemo"
-	MemoService_ListMemoAttachments_FullMethodName  = "/memos.api.MemoService/ListMemoAttachments"
-	MemoService_SetMemoAttachments_FullMethodName   = "/memos.api.MemoService/SetMemoAttachments"
-	MemoService_ListMemoRelations_FullMethodName    = "/memos.api.MemoService/ListMemoRelations"
-	MemoService_SetMemoRelations_FullMethodName     = "/memos.api.MemoService/SetMemoRelations"
-	MemoService_ListMemoReactions_FullMethodName    = "/memos.api.MemoService/ListMemoReactions"
-	MemoService_DeleteMemoReaction_FullMethodName   = "/memos.api.MemoService/DeleteMemoReaction"
-	MemoService_UpsertMemoReaction_FullMethodName   = "/memos.api.MemoService/UpsertMemoReaction"
-	MemoService_ListMemoShares_FullMethodName       = "/memos.api.MemoService/ListMemoShares"
-	MemoService_CreateMemoShare_FullMethodName      = "/memos.api.MemoService/CreateMemoShare"
-	MemoService_DeleteMemoShare_FullMethodName      = "/memos.api.MemoService/DeleteMemoShare"
-	MemoService_GetSharedMemo_FullMethodName        = "/memos.api.MemoService/GetSharedMemo"
-	MemoService_GetLinkMetadata_FullMethodName      = "/memos.api.MemoService/GetLinkMetadata"
-	MemoService_BatchGetLinkMetadata_FullMethodName = "/memos.api.MemoService/BatchGetLinkMetadata"
+	MemoService_ListMemos_FullMethodName                    = "/memos.api.MemoService/ListMemos"
+	MemoService_GetMemo_FullMethodName                      = "/memos.api.MemoService/GetMemo"
+	MemoService_CreateMemo_FullMethodName                   = "/memos.api.MemoService/CreateMemo"
+	MemoService_UpdateMemo_FullMethodName                   = "/memos.api.MemoService/UpdateMemo"
+	MemoService_DeleteMemo_FullMethodName                   = "/memos.api.MemoService/DeleteMemo"
+	MemoService_ListMemoAttachments_FullMethodName          = "/memos.api.MemoService/ListMemoAttachments"
+	MemoService_SetMemoAttachments_FullMethodName           = "/memos.api.MemoService/SetMemoAttachments"
+	MemoService_ListMemoRelations_FullMethodName            = "/memos.api.MemoService/ListMemoRelations"
+	MemoService_SetMemoRelations_FullMethodName             = "/memos.api.MemoService/SetMemoRelations"
+	MemoService_ListMemoReactions_FullMethodName            = "/memos.api.MemoService/ListMemoReactions"
+	MemoService_DeleteMemoReaction_FullMethodName           = "/memos.api.MemoService/DeleteMemoReaction"
+	MemoService_UpsertMemoReaction_FullMethodName           = "/memos.api.MemoService/UpsertMemoReaction"
+	MemoService_ListMemoShares_FullMethodName               = "/memos.api.MemoService/ListMemoShares"
+	MemoService_CreateMemoShare_FullMethodName              = "/memos.api.MemoService/CreateMemoShare"
+	MemoService_DeleteMemoShare_FullMethodName              = "/memos.api.MemoService/DeleteMemoShare"
+	MemoService_GetMemoReminder_FullMethodName              = "/memos.api.MemoService/GetMemoReminder"
+	MemoService_ListMemoReminders_FullMethodName            = "/memos.api.MemoService/ListMemoReminders"
+	MemoService_UpsertMemoReminder_FullMethodName           = "/memos.api.MemoService/UpsertMemoReminder"
+	MemoService_DeleteMemoReminder_FullMethodName           = "/memos.api.MemoService/DeleteMemoReminder"
+	MemoService_ListMemoReminderOccurrences_FullMethodName  = "/memos.api.MemoService/ListMemoReminderOccurrences"
+	MemoService_CreateMemoReminderOccurrence_FullMethodName = "/memos.api.MemoService/CreateMemoReminderOccurrence"
+	MemoService_DeleteMemoReminderOccurrence_FullMethodName = "/memos.api.MemoService/DeleteMemoReminderOccurrence"
+	MemoService_GetSharedMemo_FullMethodName                = "/memos.api.MemoService/GetSharedMemo"
+	MemoService_GetLinkMetadata_FullMethodName              = "/memos.api.MemoService/GetLinkMetadata"
+	MemoService_BatchGetLinkMetadata_FullMethodName         = "/memos.api.MemoService/BatchGetLinkMetadata"
 )
 
 // MemoServiceClient is the client API for MemoService service.
@@ -99,6 +106,29 @@ type MemoServiceClient interface {
 	// DeleteMemoShare revokes a share link. Requires the memo creator or an
 	// instance administrator.
 	DeleteMemoShare(ctx context.Context, in *DeleteMemoShareRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// GetMemoReminder returns a memo's reminder. Requires the memo creator.
+	// Returns NOT_FOUND if the memo has no reminder.
+	GetMemoReminder(ctx context.Context, in *GetMemoReminderRequest, opts ...grpc.CallOption) (*MemoReminder, error)
+	// ListMemoReminders lists the caller's reminders across all of their memos,
+	// ordered by remind_time.
+	ListMemoReminders(ctx context.Context, in *ListMemoRemindersRequest, opts ...grpc.CallOption) (*ListMemoRemindersResponse, error)
+	// UpsertMemoReminder creates the memo's reminder, or replaces it if one
+	// exists. Requires the memo creator; instance administrators may not set
+	// reminders on other users' memos.
+	UpsertMemoReminder(ctx context.Context, in *UpsertMemoReminderRequest, opts ...grpc.CallOption) (*MemoReminder, error)
+	// DeleteMemoReminder removes a memo's reminder and its completed
+	// occurrences. Requires the memo creator.
+	DeleteMemoReminder(ctx context.Context, in *DeleteMemoReminderRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// ListMemoReminderOccurrences lists the occurrences of a reminder that were
+	// marked done. Requires the memo creator.
+	ListMemoReminderOccurrences(ctx context.Context, in *ListMemoReminderOccurrencesRequest, opts ...grpc.CallOption) (*ListMemoReminderOccurrencesResponse, error)
+	// CreateMemoReminderOccurrence marks one occurrence of a reminder done.
+	// The date must be a scheduled occurrence and not in the future. Marking an
+	// occurrence twice returns the existing record. Requires the memo creator.
+	CreateMemoReminderOccurrence(ctx context.Context, in *CreateMemoReminderOccurrenceRequest, opts ...grpc.CallOption) (*MemoReminderOccurrence, error)
+	// DeleteMemoReminderOccurrence unmarks a completed occurrence. Requires the
+	// memo creator.
+	DeleteMemoReminderOccurrence(ctx context.Context, in *DeleteMemoReminderOccurrenceRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// GetSharedMemo resolves a share token to its memo. No authentication is
 	// required. Returns NOT_FOUND if the token is invalid or expired.
 	GetSharedMemo(ctx context.Context, in *GetSharedMemoRequest, opts ...grpc.CallOption) (*Memo, error)
@@ -266,6 +296,76 @@ func (c *memoServiceClient) DeleteMemoShare(ctx context.Context, in *DeleteMemoS
 	return out, nil
 }
 
+func (c *memoServiceClient) GetMemoReminder(ctx context.Context, in *GetMemoReminderRequest, opts ...grpc.CallOption) (*MemoReminder, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemoReminder)
+	err := c.cc.Invoke(ctx, MemoService_GetMemoReminder_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memoServiceClient) ListMemoReminders(ctx context.Context, in *ListMemoRemindersRequest, opts ...grpc.CallOption) (*ListMemoRemindersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMemoRemindersResponse)
+	err := c.cc.Invoke(ctx, MemoService_ListMemoReminders_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memoServiceClient) UpsertMemoReminder(ctx context.Context, in *UpsertMemoReminderRequest, opts ...grpc.CallOption) (*MemoReminder, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemoReminder)
+	err := c.cc.Invoke(ctx, MemoService_UpsertMemoReminder_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memoServiceClient) DeleteMemoReminder(ctx context.Context, in *DeleteMemoReminderRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, MemoService_DeleteMemoReminder_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memoServiceClient) ListMemoReminderOccurrences(ctx context.Context, in *ListMemoReminderOccurrencesRequest, opts ...grpc.CallOption) (*ListMemoReminderOccurrencesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMemoReminderOccurrencesResponse)
+	err := c.cc.Invoke(ctx, MemoService_ListMemoReminderOccurrences_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memoServiceClient) CreateMemoReminderOccurrence(ctx context.Context, in *CreateMemoReminderOccurrenceRequest, opts ...grpc.CallOption) (*MemoReminderOccurrence, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemoReminderOccurrence)
+	err := c.cc.Invoke(ctx, MemoService_CreateMemoReminderOccurrence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memoServiceClient) DeleteMemoReminderOccurrence(ctx context.Context, in *DeleteMemoReminderOccurrenceRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, MemoService_DeleteMemoReminderOccurrence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *memoServiceClient) GetSharedMemo(ctx context.Context, in *GetSharedMemoRequest, opts ...grpc.CallOption) (*Memo, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Memo)
@@ -355,6 +455,29 @@ type MemoServiceServer interface {
 	// DeleteMemoShare revokes a share link. Requires the memo creator or an
 	// instance administrator.
 	DeleteMemoShare(context.Context, *DeleteMemoShareRequest) (*emptypb.Empty, error)
+	// GetMemoReminder returns a memo's reminder. Requires the memo creator.
+	// Returns NOT_FOUND if the memo has no reminder.
+	GetMemoReminder(context.Context, *GetMemoReminderRequest) (*MemoReminder, error)
+	// ListMemoReminders lists the caller's reminders across all of their memos,
+	// ordered by remind_time.
+	ListMemoReminders(context.Context, *ListMemoRemindersRequest) (*ListMemoRemindersResponse, error)
+	// UpsertMemoReminder creates the memo's reminder, or replaces it if one
+	// exists. Requires the memo creator; instance administrators may not set
+	// reminders on other users' memos.
+	UpsertMemoReminder(context.Context, *UpsertMemoReminderRequest) (*MemoReminder, error)
+	// DeleteMemoReminder removes a memo's reminder and its completed
+	// occurrences. Requires the memo creator.
+	DeleteMemoReminder(context.Context, *DeleteMemoReminderRequest) (*emptypb.Empty, error)
+	// ListMemoReminderOccurrences lists the occurrences of a reminder that were
+	// marked done. Requires the memo creator.
+	ListMemoReminderOccurrences(context.Context, *ListMemoReminderOccurrencesRequest) (*ListMemoReminderOccurrencesResponse, error)
+	// CreateMemoReminderOccurrence marks one occurrence of a reminder done.
+	// The date must be a scheduled occurrence and not in the future. Marking an
+	// occurrence twice returns the existing record. Requires the memo creator.
+	CreateMemoReminderOccurrence(context.Context, *CreateMemoReminderOccurrenceRequest) (*MemoReminderOccurrence, error)
+	// DeleteMemoReminderOccurrence unmarks a completed occurrence. Requires the
+	// memo creator.
+	DeleteMemoReminderOccurrence(context.Context, *DeleteMemoReminderOccurrenceRequest) (*emptypb.Empty, error)
 	// GetSharedMemo resolves a share token to its memo. No authentication is
 	// required. Returns NOT_FOUND if the token is invalid or expired.
 	GetSharedMemo(context.Context, *GetSharedMemoRequest) (*Memo, error)
@@ -416,6 +539,27 @@ func (UnimplementedMemoServiceServer) CreateMemoShare(context.Context, *CreateMe
 }
 func (UnimplementedMemoServiceServer) DeleteMemoShare(context.Context, *DeleteMemoShareRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteMemoShare not implemented")
+}
+func (UnimplementedMemoServiceServer) GetMemoReminder(context.Context, *GetMemoReminderRequest) (*MemoReminder, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMemoReminder not implemented")
+}
+func (UnimplementedMemoServiceServer) ListMemoReminders(context.Context, *ListMemoRemindersRequest) (*ListMemoRemindersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMemoReminders not implemented")
+}
+func (UnimplementedMemoServiceServer) UpsertMemoReminder(context.Context, *UpsertMemoReminderRequest) (*MemoReminder, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpsertMemoReminder not implemented")
+}
+func (UnimplementedMemoServiceServer) DeleteMemoReminder(context.Context, *DeleteMemoReminderRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteMemoReminder not implemented")
+}
+func (UnimplementedMemoServiceServer) ListMemoReminderOccurrences(context.Context, *ListMemoReminderOccurrencesRequest) (*ListMemoReminderOccurrencesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMemoReminderOccurrences not implemented")
+}
+func (UnimplementedMemoServiceServer) CreateMemoReminderOccurrence(context.Context, *CreateMemoReminderOccurrenceRequest) (*MemoReminderOccurrence, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateMemoReminderOccurrence not implemented")
+}
+func (UnimplementedMemoServiceServer) DeleteMemoReminderOccurrence(context.Context, *DeleteMemoReminderOccurrenceRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteMemoReminderOccurrence not implemented")
 }
 func (UnimplementedMemoServiceServer) GetSharedMemo(context.Context, *GetSharedMemoRequest) (*Memo, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetSharedMemo not implemented")
@@ -717,6 +861,132 @@ func _MemoService_DeleteMemoShare_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MemoService_GetMemoReminder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMemoReminderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemoServiceServer).GetMemoReminder(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemoService_GetMemoReminder_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemoServiceServer).GetMemoReminder(ctx, req.(*GetMemoReminderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemoService_ListMemoReminders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMemoRemindersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemoServiceServer).ListMemoReminders(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemoService_ListMemoReminders_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemoServiceServer).ListMemoReminders(ctx, req.(*ListMemoRemindersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemoService_UpsertMemoReminder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpsertMemoReminderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemoServiceServer).UpsertMemoReminder(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemoService_UpsertMemoReminder_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemoServiceServer).UpsertMemoReminder(ctx, req.(*UpsertMemoReminderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemoService_DeleteMemoReminder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteMemoReminderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemoServiceServer).DeleteMemoReminder(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemoService_DeleteMemoReminder_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemoServiceServer).DeleteMemoReminder(ctx, req.(*DeleteMemoReminderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemoService_ListMemoReminderOccurrences_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMemoReminderOccurrencesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemoServiceServer).ListMemoReminderOccurrences(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemoService_ListMemoReminderOccurrences_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemoServiceServer).ListMemoReminderOccurrences(ctx, req.(*ListMemoReminderOccurrencesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemoService_CreateMemoReminderOccurrence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateMemoReminderOccurrenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemoServiceServer).CreateMemoReminderOccurrence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemoService_CreateMemoReminderOccurrence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemoServiceServer).CreateMemoReminderOccurrence(ctx, req.(*CreateMemoReminderOccurrenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemoService_DeleteMemoReminderOccurrence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteMemoReminderOccurrenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemoServiceServer).DeleteMemoReminderOccurrence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemoService_DeleteMemoReminderOccurrence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemoServiceServer).DeleteMemoReminderOccurrence(ctx, req.(*DeleteMemoReminderOccurrenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _MemoService_GetSharedMemo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetSharedMemoRequest)
 	if err := dec(in); err != nil {
@@ -837,6 +1107,34 @@ var MemoService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteMemoShare",
 			Handler:    _MemoService_DeleteMemoShare_Handler,
+		},
+		{
+			MethodName: "GetMemoReminder",
+			Handler:    _MemoService_GetMemoReminder_Handler,
+		},
+		{
+			MethodName: "ListMemoReminders",
+			Handler:    _MemoService_ListMemoReminders_Handler,
+		},
+		{
+			MethodName: "UpsertMemoReminder",
+			Handler:    _MemoService_UpsertMemoReminder_Handler,
+		},
+		{
+			MethodName: "DeleteMemoReminder",
+			Handler:    _MemoService_DeleteMemoReminder_Handler,
+		},
+		{
+			MethodName: "ListMemoReminderOccurrences",
+			Handler:    _MemoService_ListMemoReminderOccurrences_Handler,
+		},
+		{
+			MethodName: "CreateMemoReminderOccurrence",
+			Handler:    _MemoService_CreateMemoReminderOccurrence_Handler,
+		},
+		{
+			MethodName: "DeleteMemoReminderOccurrence",
+			Handler:    _MemoService_DeleteMemoReminderOccurrence_Handler,
 		},
 		{
 			MethodName: "GetSharedMemo",

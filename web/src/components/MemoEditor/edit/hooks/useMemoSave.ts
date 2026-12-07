@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import { useNewMemo } from "@/contexts/NewMemoContext";
 import { attachmentKeys } from "@/hooks/useAttachmentQueries";
 import { memoDetailQueryOptions, useCreateMemo, useUpdateMemo } from "@/hooks/useMemoQueries";
+import { type MemoReminderInput, useUpsertMemoReminder, whenMemoOnServer } from "@/hooks/useMemoReminderQueries";
 import { userKeys, userUsageQueryOptions } from "@/hooks/useUserQueries";
 import { describeQuota, handleError } from "@/lib/error";
 import { findSizeLimitRefusal } from "@/lib/offline/limits";
@@ -54,6 +55,21 @@ export function useMemoSave({
   const queryClient = useQueryClient();
   const { mutateAsync: createMemo } = useCreateMemo();
   const { mutateAsync: updateMemo } = useUpdateMemo(memoName);
+  const { mutateAsync: upsertReminder } = useUpsertMemoReminder();
+
+  // A reminder chosen in the composer is set once the new memo is on the server. The editor
+  // may be closed by then, so this runs on its own and reports only a failure.
+  const setReminderWhenSynced = useCallback(
+    async (name: string, input: MemoReminderInput) => {
+      try {
+        await whenMemoOnServer(name);
+        await upsertReminder({ memoName: name, input });
+      } catch {
+        showErrorToast(t("memo.reminder.save-failed"));
+      }
+    },
+    [t, upsertReminder],
+  );
   const { markNewMemo } = useNewMemo();
   const { actions, dispatch, getState } = useEditorContext();
 
@@ -180,6 +196,7 @@ export function useMemoSave({
 
       if (!memoName && !parentMemoName) {
         markNewMemo(result.memoName);
+        if (state.reminder) void setReminderWhenSynced(result.memoName, state.reminder);
       } else if (memoName) {
         markNewMemo((currentName) => (currentName === memoName ? null : currentName));
       }
@@ -226,6 +243,7 @@ export function useMemoSave({
     parentMemoName,
     parentSpace,
     queryClient,
+    setReminderWhenSynced,
     t,
     updateMemo,
   ]);

@@ -1,0 +1,19 @@
+# Runs the image the pipeline published on an EC2 server. The deploy stage copies this file
+# to ~/memos-deploy and writes MEMOS_IMAGE into .env beside it. See docs/deploy/ec2.md.
+services:
+  memos:
+    image: "${MEMOS_IMAGE:?Set MEMOS_IMAGE}"
+    restart: unless-stopped
+    ports:
+      - "80:5230"
+    volumes:
+      # The SQLite database and uploaded files survive redeploys and restarts.
+      - memos-data:/var/opt/memos
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5230/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  memos-data:
