@@ -255,9 +255,7 @@ const MemoDetailSidebar = ({
       </SidebarSection>
 
       {sharePanelOpen && <MemoSharePanel memoName={memo.name} open={sharePanelOpen} onClose={() => setSharePanelOpen(false)} />}
-      {reminderPanelOpen && (
-        <MemoReminderPanel memoName={memo.name} open={reminderPanelOpen} onClose={() => setReminderPanelOpen(false)} />
-      )}
+      {reminderPanelOpen && <MemoReminderPanel memoName={memo.name} open={reminderPanelOpen} onClose={() => setReminderPanelOpen(false)} />}
     </div>
   );
 };
