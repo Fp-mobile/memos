@@ -130,14 +130,14 @@ jobs:
       # gotestsum runs go test and writes each test case to a JUnit XML file.
       - name: Run tests
         env:
-          GOTESTSUM: go run gotest.tools/gotestsum@v1.12.0 --format testname
+          GOTESTSUM: go run gotest.tools/gotestsum@v1.13.0 --format testname
         run: |
           mkdir -p test-results
           case "${{ matrix.group }}" in
             feature)
               # The memo reminder feature: schedule and notification rules, storage, and the API.
               DRIVER=sqlite $GOTESTSUM --junitfile test-results/feature-go.xml -- \
-                -run 'MemoReminder|DueOccurrence|Schedule|Normalize|CanManage|ParseDate' \
+                -run '^Test(MemoReminder|DueOccurrence|Schedule|Normalize|CanManage|ParseDate)' \
                 ./core/memoreminder/ ./store/test/ ./server/api/test/
               (cd web && pnpm exec vitest run tests/memo-reminder.test.ts \
                 --reporter=default --reporter=junit --outputFile.junit=../test-results/feature-web.xml)
