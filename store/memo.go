@@ -98,6 +98,22 @@ type FindMemo struct {
 	OrderByTimeAsc   bool
 }
 
+// MemoVersion stores a previous version of a memo.
+type MemoVersion struct {
+	ID        int32
+	MemoID    int32
+	CreatorID int32
+	Content   string
+	CreatedTs int64
+}
+
+// FindMemoVersion contains the filters for listing memo versions.
+type FindMemoVersion struct {
+	MemoID int32
+	Limit  *int
+	Offset *int
+}
+
 type FindMemoPayload struct {
 	Raw                *string
 	TagSearch          []string
@@ -263,6 +279,11 @@ func (s *Store) ListMemos(ctx context.Context, find *FindMemo) ([]*Memo, error) 
 	return s.driver.ListMemos(ctx, find)
 }
 
+// ListMemoVersions lists the previous versions of a memo.
+func (s *Store) ListMemoVersions(ctx context.Context, find *FindMemoVersion) ([]*MemoVersion, error) {
+	return s.driver.ListMemoVersions(ctx, find)
+}
+
 // CountUserMemos counts the memos a user created, comments included, in every
 // row status and Space.
 func (s *Store) CountUserMemos(ctx context.Context, creatorID int32) (int64, error) {
@@ -354,9 +375,6 @@ func ValidateMemoWriteSnapshot(policy *MemoWritePolicy, update *UpdateMemo, snap
 		return ErrMemoMutationConflict
 	}
 	if policy.LifecycleOnly && !isLifecycleOnlyMemoUpdate(update) {
-		// The source-writability exception exists only for an author's explicit
-		// move or withdrawal after membership removal. It must never authorize a
-		// content or metadata mutation in the same transaction.
 		return ErrMemoSpaceMembershipRequired
 	}
 	if snapshot.SpaceID != nil {
@@ -391,9 +409,6 @@ func ValidateMemoWriteSnapshot(policy *MemoWritePolicy, update *UpdateMemo, snap
 	}
 	placementChanged := !sameMemoSpace(resultSpaceID, snapshot.SpaceID)
 	if placementChanged && snapshot.Visibility == SpaceAudience && (update == nil || update.Visibility == nil) {
-		// Moving a current SPACE memo changes which membership grants
-		// access. Require the audience to be explicitly confirmed in the same
-		// mutation, even if a caller read an older audience before the transaction.
 		return ErrMemoMutationConflict
 	}
 	if policy.LifecycleOnly && !placementChanged {

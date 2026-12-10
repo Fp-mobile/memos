@@ -1,7 +1,17 @@
 import { Badge, Button, buttonClasses, Popover, Tooltip } from "@usememos/ui";
-import { CircleAlertIcon, CloudOffIcon, CloudUploadIcon, PencilLineIcon, RotateCwIcon, SmilePlusIcon, Trash2Icon } from "lucide-react";
+import {
+  CircleAlertIcon,
+  CloudOffIcon,
+  CloudUploadIcon,
+  HistoryIcon,
+  PencilLineIcon,
+  RotateCwIcon,
+  SmilePlusIcon,
+  Trash2Icon,
+} from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import MemoVersionHistoryDialog from "@/components/MemoVersionHistoryDialog";
 import OutboxDiscardDialog from "@/components/OutboxDiscardDialog";
 import RelativeTime from "@/components/RelativeTime";
 import { useNewMemo } from "@/contexts/NewMemoContext";
@@ -98,6 +108,7 @@ const MemoHeader: React.FC<MemoHeaderProps> = ({ cardRef, timeDisplay = "relativ
           showVisibility={Boolean(showVisibility)}
           parentPage={parentPage}
           readonly={readonly}
+          showVersionHistory={true}
           onEdit={openEditor}
         />
       )}
@@ -111,15 +122,17 @@ interface SavedActionsProps {
   showVisibility: boolean;
   parentPage: string;
   readonly: boolean;
+  showVersionHistory: boolean;
   onEdit: () => void;
 }
 
 /** The trailing actions of a memo the server has: react, see its audience, and the action menu. */
-const SavedActions = ({ cardRef, showReactions, showVisibility, parentPage, readonly, onEdit }: SavedActionsProps) => {
+const SavedActions = ({ cardRef, showReactions, showVisibility, parentPage, readonly, showVersionHistory, onEdit }: SavedActionsProps) => {
   const t = useTranslate();
   const { memo } = useMemoViewContext();
   const visibilityOption = getVisibilityOption(memo.visibility);
   const unreachable = useReachability() === "unreachable";
+  const [versionHistoryOpen, setVersionHistoryOpen] = useState(false);
 
   return (
     <div data-slot="memo-header-actions" className="flex shrink-0 select-none flex-row items-center justify-end gap-1">
@@ -150,6 +163,27 @@ const SavedActions = ({ cardRef, showReactions, showVisibility, parentPage, read
             </Popover.Popup>
           )}
         </Popover.Root>
+      )}
+
+      {showVersionHistory && (
+        <>
+          <Tooltip.Root>
+            <Tooltip.Trigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setVersionHistoryOpen(true)}
+                  aria-label={t("memo.version-history")}
+                  icon={<HistoryIcon />}
+                />
+              }
+            />
+            <Tooltip.Popup>{t("memo.version-history")}</Tooltip.Popup>
+          </Tooltip.Root>
+
+          <MemoVersionHistoryDialog memoName={memo.name} open={versionHistoryOpen} onOpenChange={setVersionHistoryOpen} />
+        </>
       )}
 
       <MemoActionMenu cardRef={cardRef} memo={memo} parentPage={parentPage} readonly={readonly} onEdit={onEdit} />

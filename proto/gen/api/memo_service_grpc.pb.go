@@ -22,6 +22,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	MemoService_ListMemos_FullMethodName                    = "/memos.api.MemoService/ListMemos"
 	MemoService_GetMemo_FullMethodName                      = "/memos.api.MemoService/GetMemo"
+	MemoService_ListMemoVersions_FullMethodName             = "/memos.api.MemoService/ListMemoVersions"
 	MemoService_CreateMemo_FullMethodName                   = "/memos.api.MemoService/CreateMemo"
 	MemoService_UpdateMemo_FullMethodName                   = "/memos.api.MemoService/UpdateMemo"
 	MemoService_DeleteMemo_FullMethodName                   = "/memos.api.MemoService/DeleteMemo"
@@ -50,9 +51,6 @@ const (
 // MemoServiceClient is the client API for MemoService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-//
-// MemoService manages memos and their attachments, relations, comments,
-// reactions, and share links.
 type MemoServiceClient interface {
 	// ListMemos lists the memos the caller can read, comments included. Narrow
 	// to top-level memos with the filter `parent == null`. Anonymous callers can
@@ -60,6 +58,9 @@ type MemoServiceClient interface {
 	ListMemos(ctx context.Context, in *ListMemosRequest, opts ...grpc.CallOption) (*ListMemosResponse, error)
 	// GetMemo gets a memo. Requires read access to the memo.
 	GetMemo(ctx context.Context, in *GetMemoRequest, opts ...grpc.CallOption) (*Memo, error)
+	// ListMemoVersions lists the previous versions of a memo.
+	// Requires read access to the memo.
+	ListMemoVersions(ctx context.Context, in *ListMemoVersionsRequest, opts ...grpc.CallOption) (*ListMemoVersionsResponse, error)
 	// CreateMemo creates a memo owned by the authenticated user. The request body
 	// is a Memo; set its Markdown content and visibility (defaults to PRIVATE).
 	// Set memo.parent to create a comment on that memo, which must be readable by
@@ -160,6 +161,16 @@ func (c *memoServiceClient) GetMemo(ctx context.Context, in *GetMemoRequest, opt
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Memo)
 	err := c.cc.Invoke(ctx, MemoService_GetMemo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *memoServiceClient) ListMemoVersions(ctx context.Context, in *ListMemoVersionsRequest, opts ...grpc.CallOption) (*ListMemoVersionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMemoVersionsResponse)
+	err := c.cc.Invoke(ctx, MemoService_ListMemoVersions_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -399,9 +410,6 @@ func (c *memoServiceClient) BatchGetLinkMetadata(ctx context.Context, in *BatchG
 // MemoServiceServer is the server API for MemoService service.
 // All implementations must embed UnimplementedMemoServiceServer
 // for forward compatibility.
-//
-// MemoService manages memos and their attachments, relations, comments,
-// reactions, and share links.
 type MemoServiceServer interface {
 	// ListMemos lists the memos the caller can read, comments included. Narrow
 	// to top-level memos with the filter `parent == null`. Anonymous callers can
@@ -409,6 +417,9 @@ type MemoServiceServer interface {
 	ListMemos(context.Context, *ListMemosRequest) (*ListMemosResponse, error)
 	// GetMemo gets a memo. Requires read access to the memo.
 	GetMemo(context.Context, *GetMemoRequest) (*Memo, error)
+	// ListMemoVersions lists the previous versions of a memo.
+	// Requires read access to the memo.
+	ListMemoVersions(context.Context, *ListMemoVersionsRequest) (*ListMemoVersionsResponse, error)
 	// CreateMemo creates a memo owned by the authenticated user. The request body
 	// is a Memo; set its Markdown content and visibility (defaults to PRIVATE).
 	// Set memo.parent to create a comment on that memo, which must be readable by
@@ -500,6 +511,9 @@ func (UnimplementedMemoServiceServer) ListMemos(context.Context, *ListMemosReque
 }
 func (UnimplementedMemoServiceServer) GetMemo(context.Context, *GetMemoRequest) (*Memo, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetMemo not implemented")
+}
+func (UnimplementedMemoServiceServer) ListMemoVersions(context.Context, *ListMemoVersionsRequest) (*ListMemoVersionsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMemoVersions not implemented")
 }
 func (UnimplementedMemoServiceServer) CreateMemo(context.Context, *CreateMemoRequest) (*Memo, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateMemo not implemented")
@@ -623,6 +637,24 @@ func _MemoService_GetMemo_Handler(srv interface{}, ctx context.Context, dec func
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MemoServiceServer).GetMemo(ctx, req.(*GetMemoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MemoService_ListMemoVersions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMemoVersionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MemoServiceServer).ListMemoVersions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MemoService_ListMemoVersions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MemoServiceServer).ListMemoVersions(ctx, req.(*ListMemoVersionsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1055,6 +1087,10 @@ var MemoService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetMemo",
 			Handler:    _MemoService_GetMemo_Handler,
+		},
+		{
+			MethodName: "ListMemoVersions",
+			Handler:    _MemoService_ListMemoVersions_Handler,
 		},
 		{
 			MethodName: "CreateMemo",
