@@ -452,6 +452,10 @@
       "view-all-count_other": "Погледајте свих {{count}} коментара"
     },
     "copy-content": "Копирај садржај",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "Копирај везу",
     "count-memos-in-date": "{{count}} {{memos}} у {{date}}",
     "count-memos-updated-in-date": "{{count}} {{memos}} ажуриран на {{date}}",

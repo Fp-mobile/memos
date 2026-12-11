@@ -485,6 +485,10 @@
       "view-all-count_other": "הצג את כל {{count}} התגובות"
     },
     "copy-content": "העתק תוכן",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "העתק קישור",
     "count-memos-in-date": "{{count}} {{memos}} בתאריך {{date}}",
     "count-memos-updated-in-date": "עודכנו {{count}} {{memos}} בתאריך {{date}}",

@@ -452,6 +452,10 @@
       "view-all-count_other": "Skatīt visus {{count}} komentārus"
     },
     "copy-content": "Kopēt saturu",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "Kopēt saiti",
     "count-memos-in-date": "{{count}} {{memos}} {{date}}",
     "count-memos-updated-in-date": "{{count}} {{memos}} atjaunināts uz {{date}}",

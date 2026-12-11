@@ -521,6 +521,10 @@
       "view-all-count_other": "সব {{count}}টি মন্তব্য দেখুন"
     },
     "copy-content": "কনটেন্ট কপি করুন",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "লিংক কপি করুন",
     "count-memos-in-date": "{{date}} তারিখে {{count}}টি {{memos}}",
     "count-memos-updated-in-date": "{{date}} তারিখে {{count}}টি {{memos}} আপডেট হয়েছে",

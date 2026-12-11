@@ -413,6 +413,10 @@
       "view-all-count_other": "{{count}} 件のコメントをすべて表示"
     },
     "copy-content": "コンテンツをコピー",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "リンクをコピー",
     "count-memos-in-date": "{{date}}の{{count}}件の{{memos}}",
     "delete-confirm": "本当に削除しますか? この操作は元に戻せません。",

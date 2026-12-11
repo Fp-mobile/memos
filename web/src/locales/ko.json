@@ -370,6 +370,10 @@
       "view-all-count_other": "댓글 {{count}}개 모두 보기"
     },
     "copy-content": "콘텐츠 복사",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "링크 복사",
     "count-memos-in-date": "{{date}}에 {{count}}개의 {{memos}}",
     "delete-confirm": "이 메모를 삭제하시겠습니까?",

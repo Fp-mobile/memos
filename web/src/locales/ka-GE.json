@@ -413,6 +413,10 @@
       "view-all-count_other": "ყველა {{count}} კომენტარის ნახვა"
     },
     "copy-content": "კონტენტის კოპირება",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "ლინკის კოპირება",
     "count-memos-in-date": "{{count}} {{memos}} {{date}}-ში",
     "delete-confirm": "დარწმუნებული ხართ, რომ გინდათ ამ მემოს წაშლა? ეს ქმედება შეუქცევადია",

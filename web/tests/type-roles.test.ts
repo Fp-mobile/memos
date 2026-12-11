@@ -12,7 +12,7 @@ const SRC = resolve(import.meta.dirname, "../src");
 
 const sourceFiles = (readdirSync(SRC, { recursive: true }) as string[])
   .filter((file) => /\.(tsx|ts)$/.test(file) && !file.startsWith("types/"))
-  .map((file) => ({ path: relative(SRC, resolve(SRC, file)), text: readFileSync(resolve(SRC, file), "utf8") }));
+  .map((file) => ({ path: relative(SRC, resolve(SRC, file)).replaceAll("\\", "/"), text: readFileSync(resolve(SRC, file), "utf8") }));
 
 const filesUsing = (pattern: RegExp) =>
   sourceFiles
@@ -55,6 +55,7 @@ describe("type roles", () => {
         "components/CustomIconPicker.tsx",
         "components/MemoFilters.tsx",
         "components/MemoReactionListView/ReactionSelector.tsx",
+        "components/MemoVersionHistoryDialog.tsx",
         "components/SpaceIcon.tsx",
         "components/SpaceMark.tsx",
         "pages/MemoViews.tsx",

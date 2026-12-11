@@ -370,6 +370,10 @@
       "view-all-count_other": "ดูความคิดเห็นทั้งหมด {{count}} รายการ"
     },
     "copy-content": "คัดลอกเนื้อหา",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "คัดลอกลิงก์",
     "count-memos-in-date": "{{count}} {{memos}} ใน {{date}}",
     "delete-confirm": "คุณแน่ใจหรือไม่ ว่าต้องการลบบันทึกนี้? การกระทำนี้ไม่สามารถย้อนกลับได้",

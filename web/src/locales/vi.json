@@ -370,6 +370,10 @@
       "view-all-count_other": "Xem tất cả {{count}} bình luận"
     },
     "copy-content": "Sao chép nội dung",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "Sao chép liên kết",
     "count-memos-in-date": "{{count}} {{memos}} trong {{date}}",
     "delete-confirm": "Bạn có chắc chắn muốn xóa ghi chú này không? HÀNH ĐỘNG NÀY KHÔNG THỂ HOÀN TÁC",

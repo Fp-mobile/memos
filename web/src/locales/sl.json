@@ -415,6 +415,10 @@
       "view-all-count_other": "Ogled vseh {{count}} komentarjev"
     },
     "copy-content": "Kopiraj vsebino",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "Kopiraj povezavo",
     "count-memos-in-date": "{{count}} {{memos}} v {{date}}",
     "delete-confirm": "Ali ste prepričani, da želite izbrisati to beležko? TO DEJANJE JE NEPOVRATNO",

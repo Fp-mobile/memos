@@ -413,6 +413,10 @@
       "view-all-count_other": "Alle {{count}} Kommentare anzeigen"
     },
     "copy-content": "Inhalt kopieren",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "Link kopieren",
     "count-memos-in-date": "{{count}} {{memos}} in {{date}}",
     "delete-confirm": "Bist du sicher, dass du diese Notiz löschen möchtest?\n\nDIESE AKTION KANN NICHT RÜCKGÄNGIG GEMACHT WERDEN",

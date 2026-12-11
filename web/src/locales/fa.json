@@ -370,6 +370,10 @@
       "view-all-count_other": "مشاهده همه {{count}} نظر"
     },
     "copy-content": "کپی محتوا",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "کپی پیوند",
     "count-memos-in-date": "{{count}} {{memos}} در {{date}}",
     "delete-confirm": "آیا مطمئن هستید که می‌خواهید این یادداشت را حذف کنید؟",

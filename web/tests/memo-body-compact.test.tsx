@@ -17,10 +17,14 @@ const mockState = vi.hoisted(() => ({
   reactionClick: vi.fn(),
 }));
 
-vi.mock("@/utils/i18n", () => ({
-  findNearestMatchedLanguage: (language: string) => language || "en",
-  useTranslate: () => (key: string) => key,
-}));
+vi.mock("@/utils/i18n", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/utils/i18n")>();
+  return {
+    ...actual,
+    findNearestMatchedLanguage: (language: string) => language || "en",
+    useTranslate: () => (key: string) => key,
+  };
+});
 
 vi.mock("@/hooks/useCurrentUser", () => ({ default: () => undefined }));
 

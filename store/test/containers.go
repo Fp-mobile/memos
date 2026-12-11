@@ -139,7 +139,7 @@ func GetMySQLDSN(t *testing.T) string {
 			if startErr != nil {
 				t.Fatalf("failed to start MariaDB container: %v", startErr)
 			}
-			dsn, err = container.ConnectionString(ctx, "multiStatements=true")
+			dsn, err = container.ConnectionString(ctx, "multiStatements=true&interpolateParams=true")
 		} else {
 			t.Log("Starting MySQL container: mysql:8.4")
 			container, startErr := mysql.Run(ctx, "mysql:8.4", append(opts,
@@ -155,7 +155,7 @@ func GetMySQLDSN(t *testing.T) string {
 			if startErr != nil {
 				t.Fatalf("failed to start MySQL container: %v", startErr)
 			}
-			dsn, err = container.ConnectionString(ctx, "multiStatements=true")
+			dsn, err = container.ConnectionString(ctx, "multiStatements=true&interpolateParams=true")
 		}
 		if err != nil {
 			t.Fatalf("failed to get %s connection string: %v", variant, err)

@@ -12,7 +12,7 @@ const SRC = resolve(import.meta.dirname, "../src");
 const files = (readdirSync(SRC, { recursive: true }) as string[])
   .filter((file) => file.endsWith(".tsx") || file.endsWith(".ts"))
   .filter((file) => !file.startsWith("types/"))
-  .map((file) => ({ path: relative(SRC, resolve(SRC, file)), text: readFileSync(resolve(SRC, file), "utf8") }));
+  .map((file) => ({ path: relative(SRC, resolve(SRC, file)).replaceAll("\\", "/"), text: readFileSync(resolve(SRC, file), "utf8") }));
 
 // Class strings holding `mu-icon`, and a 12, 14 or 16px Tailwind size anywhere in one of them.
 const CLASS_STRINGS = /["'`]([^"'`]*\bmu-icon\b[^"'`]*)["'`]/g;

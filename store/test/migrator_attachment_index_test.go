@@ -43,13 +43,17 @@ func TestMigrationAttachmentIndex(t *testing.T) {
 	}
 	_, err = ts.GetDriver().GetDB().ExecContext(ctx, query)
 	require.NoError(t, err)
+	_, err = ts.GetDriver().GetDB().ExecContext(ctx, "DROP TABLE memo_version")
+	require.NoError(t, err)
+
+	// Simulate a database from before the attachment-index migration.
 	setSchemaVersion(ctx, t, ts, "26.10.1")
-	require.NoError(t, ts.Migrate(ctx))
-	requireLookupIndexes(ctx, t, ts, driver)
+
 	require.NoError(t, ts.Migrate(ctx), "a completed upgrade can restart")
+	requireLookupIndexes(ctx, t, ts, driver)
 	setting, err := ts.GetUncachedInstanceSetting(ctx, &store.FindInstanceSetting{Name: "BASIC"})
 	require.NoError(t, err)
-	require.Equal(t, "26.12.2", setting.GetBasicSetting().SchemaVersion)
+	require.Equal(t, "26.12.3", setting.GetBasicSetting().SchemaVersion)
 	stored, err := ts.GetAttachment(ctx, &store.FindAttachment{ID: &attachment.ID, GetBlob: true})
 	require.NoError(t, err)
 	require.Equal(t, []byte("preserved blob"), stored.Blob)
@@ -77,6 +81,10 @@ func TestMigrationAttachmentLongType(t *testing.T) {
 			if upgrade {
 				_, err := ts.GetDriver().GetDB().ExecContext(ctx, "DROP INDEX "+attachmentLookupIndex("postgres"))
 				require.NoError(t, err)
+
+				_, err = ts.GetDriver().GetDB().ExecContext(ctx, "DROP TABLE memo_version")
+				require.NoError(t, err)
+
 				setSchemaVersion(ctx, t, ts, "26.10.1")
 			}
 			attachment, err := ts.CreateAttachment(ctx, &store.Attachment{UID: "long-type", CreatorID: user.ID, Type: mime.String()})

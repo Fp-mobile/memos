@@ -413,6 +413,10 @@
       "view-all-count_other": "Visa alla {{count}} kommentarer"
     },
     "copy-content": "Kopiera innehåll",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "Kopiera länk",
     "count-memos-in-date": "{{count}} {{memos}} i {{date}}",
     "delete-confirm": "Är du säker på att du vill radera denna anteckning? DENNA ÅTGÄRD ÄR OÅTERKALLELIG",

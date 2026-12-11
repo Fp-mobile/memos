@@ -407,6 +407,10 @@
       "view-all-count_other": "查看全部 {{count}} 条评论"
     },
     "copy-content": "复制内容",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "复制链接",
     "count-memos-in-date": "{{date}} 有 {{count}} 条 {{memos}}",
     "delete-confirm": "您确定要删除此条备忘录吗？",

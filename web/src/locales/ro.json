@@ -452,6 +452,10 @@
       "view-all-count_other": "Vizualizați toate cele {{count}} de comentarii"
     },
     "copy-content": "Copiați conținut",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "Copiați linkul",
     "count-memos-in-date": "{{count}} {{memos}} în {{date}}",
     "count-memos-updated-in-date": "{{count}} {{memos}} actualizat pe {{date}}",

@@ -521,6 +521,10 @@
       "view-all-count_other": "Bütün {{count}} şərhə bax"
     },
     "copy-content": "Məzmunu kopyala",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "Keçidi kopyala",
     "count-memos-in-date": "{{date}} tarixində {{count}} {{memos}}",
     "count-memos-updated-in-date": "{{date}} tarixində yenilənən {{count}} {{memos}}",

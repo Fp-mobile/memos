@@ -450,6 +450,10 @@
       "view-all-count_other": "{{count}} yorumun tümünü gör"
     },
     "copy-content": "İçeriği Kopyala",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "Bağlantıyı Kopyala",
     "count-memos-in-date": "{{date}} tarihinde {{count}} {{memos}}",
     "delete-confirm": "Bu notu silmek istediğine emin misin?",

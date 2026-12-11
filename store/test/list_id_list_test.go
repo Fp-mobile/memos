@@ -16,6 +16,7 @@ import (
 func TestListsAcceptLongIDLists(t *testing.T) {
 	ctx := context.Background()
 	ts := NewTestingStore(ctx, t)
+	t.Cleanup(func() { require.NoError(t, ts.Close()) })
 	user, err := createTestingHostUser(ctx, ts)
 	require.NoError(t, err)
 	space, err := ts.CreateSpace(ctx, &store.Space{UID: "long-lists", Title: "Long lists"}, user.ID)

@@ -415,6 +415,10 @@
       "view-all-count_other": "Переглянути всі {{count}} коментаря"
     },
     "copy-content": "Копіювати вміст",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "Скопіювати посилання",
     "count-memos-in-date": "{{count}} {{memos}} в {{date}}",
     "delete-confirm": "Ви впевнені, що хочете видалити цю нотатку? ЦЯ ДІЯ Є НЕВІДКЛИКНОЮ",

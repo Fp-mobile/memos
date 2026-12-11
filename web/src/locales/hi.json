@@ -370,6 +370,10 @@
       "view-all-count_other": "सभी {{count}} टिप्पणियाँ देखें"
     },
     "copy-content": "सामग्री कॉपी करें",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "लिंक कॉपी करें",
     "count-memos-in-date": "{{count}} {{memos}} {{date}} को",
     "delete-confirm": "क्या आप इस मेमो को हटाने के लिए सुनिश्चित हैं? यह कार्रवाई वापस नहीं की जा सकती।",

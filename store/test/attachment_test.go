@@ -757,6 +757,7 @@ func TestAttachmentStorageUsage(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
 	ts := NewTestingStore(ctx, t)
+	t.Cleanup(func() { require.NoError(t, ts.Close()) })
 	creator, err := createTestingHostUser(ctx, ts)
 	require.NoError(t, err)
 

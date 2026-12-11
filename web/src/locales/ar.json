@@ -374,6 +374,10 @@
       "view-all-count_other": "عرض كل التعليقات ({{count}})"
     },
     "copy-content": "نسخ المحتوى",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "نسخ الرابط",
     "count-memos-in-date": "{{count}} {{memos}} في {{date}}",
     "delete-confirm": "هل أنت متأكد أنك تريد حذف هذه المذكرة؟\n\nهذا الإجراء لا رجعة فيه",

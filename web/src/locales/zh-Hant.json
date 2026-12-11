@@ -493,6 +493,10 @@
       "view-all-count_other": "查看全部 {{count}} 則評論"
     },
     "copy-content": "複製內容",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "複製連結",
     "count-memos-in-date": "{{count}} 條{{memos}}於 {{date}}",
     "count-memos-updated-in-date": "{{count}} 條{{memos}}更新於 {{date}}",

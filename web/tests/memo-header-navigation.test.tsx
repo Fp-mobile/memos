@@ -10,6 +10,10 @@ const state = vi.hoisted(() => ({
   isEditing: false,
 }));
 
+vi.mock("@/components/MemoVersionHistoryDialog", () => ({
+  default: () => null,
+}));
+
 vi.mock("@/components/RelativeTime", () => ({
   default: () => <>time</>,
 }));
@@ -43,6 +47,7 @@ vi.mock("@/contexts/NewMemoContext", () => ({
 
 vi.mock("@/i18n", () => ({
   default: { language: "en" },
+  locales: ["en"],
 }));
 
 vi.mock("@/components/MemoView/MemoViewContext", () => ({
@@ -67,6 +72,8 @@ vi.mock("@/components/MemoView/MemoViewContext", () => ({
 }));
 
 vi.mock("@/utils/i18n", () => ({
+  findNearestMatchedLanguage: (language: string) => language || "en",
+  getLocaleDisplayName: (locale: string) => locale,
   useTranslate: () => (key: string) => key,
 }));
 

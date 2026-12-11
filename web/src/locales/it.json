@@ -414,6 +414,10 @@
       "view-all-count_other": "Visualizza tutti i {{count}} commenti"
     },
     "copy-content": "Copia contenuto",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "Copia link",
     "count-memos-in-date": "{{count}} {{memos}} in data {{date}}",
     "delete-confirm": "Confermi di voler eliminare questo memo?",

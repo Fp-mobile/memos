@@ -415,6 +415,10 @@
       "view-all-count_other": "Zobrazit všech {{count}} komentářů"
     },
     "copy-content": "Kopírovat obsah",
+    "version-history": "Version History",
+    "version-history-loading": "Loading version history…",
+    "version-history-empty": "No previous versions are available.",
+    "version-history-error": "Could not load version history.",
     "copy-link": "Kopírovat odkaz",
     "count-memos-in-date": "{{count}} {{memos}} v {{date}}",
     "delete-confirm": "Opravdu chcete smazat tuto poznámku?",
